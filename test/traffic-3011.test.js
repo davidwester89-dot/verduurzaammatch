@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dateFields, readSitemap } from '../scripts/l7check.mjs';
-import { STIJL_PADEN } from './nuchter-datums-helper.mjs';
+import { STIJL_PADEN, revisieDatum } from './nuchter-datums-helper.mjs';
 
 execSync('node build.mjs', { stdio: 'ignore' });
 const html = (pad) => readFileSync('dist' + pad + 'index.html', 'utf8');
@@ -38,10 +38,13 @@ test('traffic 30-11: vloer en glas op het niveau van de andere kostengidsen, met
     assert.equal(STIJL_PADEN.has(pad), false, pad);
     const f = dateFields(html(pad));
     // Wk49 (push 2-12): vloer kreeg het blok 'Terugverdientijd vloerisolatie' en staat op 2026-12-02.
-    const dag = pad === '/vloerisolatie-kosten/' ? '2026-12-02' : DAG;
-    assert.equal(f.visible, dag, pad);
-    assert.equal(sm.get(pad), dag, pad);
-    for (const d of [...f.ld, ...f.og]) assert.equal(d, dag, pad + ' ' + d);
+    // Golf 1 (push 8-12) tilt dakisolatie via revisieDatum; lastmod gaat nooit terug.
+    const basis = pad === '/vloerisolatie-kosten/' ? '2026-12-02' : DAG;
+    const exp = revisieDatum(pad, basis);
+    assert.ok(exp >= basis, pad);
+    assert.equal(f.visible, exp, pad);
+    assert.equal(sm.get(pad), exp, pad);
+    for (const d of [...f.ld, ...f.og]) assert.equal(d, exp, pad + ' ' + d);
     assert.match(main(pad), /<a href="\/blog\/huis-isoleren-kosten\/">huis isoleren kosten<\/a>/);
     assert.ok(words(pad) >= 1000, pad + ' ' + words(pad));
   }

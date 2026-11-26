@@ -14,4 +14,7 @@ export const STIJL_PADEN = new Set([
   "/subsidie-isde/",
   "/vergelijken/"
 ]);
-export const revisieDatum = (pad, vorige) => STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
+// 8-12 (AEO + CRO Golf 1): direct antwoord + directe VerduurzaamMatch/ISDE-CTA op spouw- en dakisolatie.
+// Rebase op 9b5ffef: zonneboiler en vloerisolatie vallen af (traffic-PR #10 gaf die al een kort antwoord en FAQ).
+export const AEO_GOLF1_PADEN = new Set(['/spouwmuurisolatie-kosten/', '/dakisolatie-kosten/']);
+export const revisieDatum = (pad, vorige) => AEO_GOLF1_PADEN.has(pad) ? '2026-12-08' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
