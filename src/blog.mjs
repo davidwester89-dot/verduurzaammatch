@@ -13,11 +13,16 @@ export const blogPages = POSTS.map((b) => ({
   schema: [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: b.title, description: b.description, mainEntityOfPage: `${SITE.domain}/blog/${b.slug}/`, image: `${SITE.domain}/og/${b.image || 'home'}.png`, datePublished: b.date, dateModified: b.updated || b.date, author: AUTHOR, publisher: ORG, inLanguage: 'nl' }],
   body: `<article><h1>${esc(b.h1 || b.title)}</h1>${b.image ? `<div class="hero-img"><img src="/img/${b.image}-1200.webp" srcset="/img/${b.image}-600.webp 600w, /img/${b.image}-1200.webp 1200w" sizes="(max-width:760px) 100vw, 740px" width="1200" height="630" alt="${esc(b.alt || b.title)}" fetchpriority="high"></div>` : ''}<p class="src">Door ${esc(b.author || 'Redactie VerduurzaamMatch')} · ${datum(b.date)}</p>${b.body}${cta}</article>`,
 }));
-// Hubdatum volgt alleen de eigen body (stijlbesluit 10-11): de kaarten tonen de publicatiedatum, dus een latere update van een post tilt /blog/ niet.
+// Hubdatum volgt de eigen body (stijlbesluit 10-11). Kaarten tonen publicatiedatum, titel en meta:
+// een latere post-body tilt /blog/ niet, gewijzigde kaarttekst wel. Laatste eigen kaarttekst: 2026-11-30
+// (title/meta van huis-verduurzamen-waar-beginnen en zonneboiler-kosten).
+const nieuwstePublicatie = POSTS.length ? POSTS.map((b) => b.date).sort().at(-1) : undefined;
+const HUB_TEKST = '2026-11-30';
+const hubDatum = [nieuwstePublicatie, POSTS.length ? HUB_TEKST : undefined].filter(Boolean).sort().at(-1);
 export const blogHub = {
-  path: '/blog/', title: 'Verduurzamen nieuws en subsidie | VerduurzaamMatch', h1: 'Blog', crumb: 'Blog', og: 'home', lastmod: POSTS.length ? POSTS.map((b) => b.date).sort().at(-1) : undefined, stamp: POSTS.length ? { updated: POSTS.map((b) => b.date).sort().at(-1) } : null, noindex: POSTS.length === 0,
+  path: '/blog/', title: 'Verduurzamen nieuws en subsidie | VerduurzaamMatch', h1: 'Blog', crumb: 'Blog', og: 'home', lastmod: hubDatum, stamp: hubDatum ? { updated: hubDatum } : null, noindex: POSTS.length === 0,
   description: 'Wekelijks nieuws en uitleg over isoleren, warmtepompen, zonnepanelen, thuisbatterijen en subsidie zoals de ISDE.',
-  // L7 (SEO 23-11): elke lastmod-lift ook als dateModified in JSON-LD; hub-dateModified = lastmod = zichtbare stempel (nieuwste publicatiedatum).
-  schema: POSTS.length ? [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Blog', url: `${SITE.domain}/blog/`, dateModified: POSTS.map((b) => b.date).sort().at(-1), publisher: ORG, inLanguage: 'nl' }] : [],
+  // L7: dateModified = lastmod = zichtbare stempel. Eigen kaarttekst 30-11 is nieuwer dan de nieuwste publicatiedatum.
+  schema: POSTS.length ? [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Blog', url: `${SITE.domain}/blog/`, dateModified: hubDatum, publisher: ORG, inLanguage: 'nl' }] : [],
   body: `<h1>Blog</h1>${POSTS.length ? `<div class="grid">${POSTS.map((b) => `<a class="card link" href="/blog/${b.slug}/">${b.image ? `<img src="/img/${b.image}-600.webp" width="600" height="315" alt="${esc(b.alt || b.title)}" loading="lazy">` : ''}<h2 class="h3">${esc(b.title)}</h2><p>${datum(b.date)} · ${esc(b.description)}</p></a>`).join('')}</div>` : '<p>Binnenkort verschijnt hier elke week een nieuw artikel. Lees intussen de <a href="/gidsen/">gidsen</a>.</p>'}`,
 };

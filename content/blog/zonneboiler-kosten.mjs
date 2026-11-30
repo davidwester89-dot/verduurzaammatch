@@ -1,9 +1,10 @@
 export default {
   slug: 'zonneboiler-kosten',
-  title: 'Zonneboiler kosten 2026: prijs, subsidie, terugverdientijd',
+  title: 'Kosten zonneboiler 2026: € 4.100, subsidie € 1.200',
   h1: 'Zonneboiler kosten in 2026: prijs, subsidie en terugverdientijd',
-  description: 'Wat kost een zonneboiler in 2026? Prijs per type en gezinsgrootte, inclusief installatie, met de ISDE-subsidie en hoe snel je hem terugverdient.',
+  description: 'Wat kost een zonneboiler in 2026? Voor 3 personen ongeveer € 4.100 inclusief installatie en ongeveer € 1.200 ISDE. Met subsidie terug in 13 tot 16 jaar.',
   date: '2026-10-27',
+  updated: '2026-11-30',
   checked: '2026-10-27',
   author: 'Redactie VerduurzaamMatch',
   image: 'zonneboiler-kosten',

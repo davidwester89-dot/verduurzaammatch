@@ -17,9 +17,11 @@ test('techronde 19-11: bronpagina\'s dragen pushdatum 2026-11-25, /blog/ houdt z
     assert.equal(sm.get(pad), '2026-11-25', pad + ': sitemap');
     for (const d of [...f.ld, ...f.og]) assert.equal(d, '2026-11-25', pad + ': dateModified');
   }
-  // /blog/ volgt alleen de nieuwste publicatiedatum (vanaf wk48: energielabel-post 26-11), nooit een bronpagina-update.
-  assert.equal(sm.get('/blog/'), '2026-11-26', '/blog/: lastmod');
-  assert.equal(dateFields(html('/blog/')).visible, '2026-11-26', '/blog/: zichtbaar');
+  // /blog/ volgt de eigen kaarttekst, niet een bronpagina-update. Nieuwste publicatie blijft 26-11; de kaarttitels/meta's
+  // zijn op 30-11 eigen body (huis-verduurzamen en zonneboiler), dus de hubdatum is die pushdatum.
+  assert.equal(sm.get('/blog/'), '2026-11-30', '/blog/: lastmod');
+  assert.equal(dateFields(html('/blog/')).visible, '2026-11-30', '/blog/: zichtbaar');
+  assert.equal(dateFields(html('/blog/')).ld[0], '2026-11-30', '/blog/: dateModified');
   assert.equal(sm.get('/gidsen/'), '2026-11-05', '/gidsen/: lastmod (bodyOnlyHub, spouw-update tilt hem niet)');
   assert.equal(dateFields(html('/gidsen/')).visible, '2026-11-05', '/gidsen/: zichtbaar');
 });

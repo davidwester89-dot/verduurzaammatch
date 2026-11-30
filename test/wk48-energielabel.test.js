@@ -16,13 +16,18 @@ test('wk48 energielabel: title, meta, byline als Organization, geen persoonsnaam
   assert.doesNotMatch(h, /reddit/i);
   assert.match(h, /href="\/verduurzaam-match\/"/);
 });
-test('wk48 energielabel: L7 26-11 op nieuwe post, bronpost en /blog/', () => {
+test('wk48 energielabel: L7 26-11 op de nieuwe post; bronpost en /blog/ later op 30-11', () => {
   const sm = readSitemap('dist');
-  for (const pad of [P, '/blog/huis-verduurzamen-waar-beginnen/', '/blog/']) {
-    const f = dateFields(html(pad));
-    assert.equal(f.visible, '2026-11-26', pad + ': zichtbaar');
-    assert.equal(sm.get(pad), '2026-11-26', pad + ': sitemap');
-    for (const d of [...f.ld, ...f.og]) assert.equal(d, '2026-11-26', pad + ': dateModified');
+  const f = dateFields(html(P));
+  assert.equal(f.visible, '2026-11-26', P + ': zichtbaar');
+  assert.equal(sm.get(P), '2026-11-26', P + ': sitemap');
+  for (const d of [...f.ld, ...f.og]) assert.equal(d, '2026-11-26', P + ': dateModified');
+  // Stijlronde 30-11 herschrijft de bronpost en de kaarttekst op /blog/; die eigen wijziging draagt de pushdatum.
+  for (const pad of ['/blog/huis-verduurzamen-waar-beginnen/', '/blog/']) {
+    const g = dateFields(html(pad));
+    assert.equal(g.visible, '2026-11-30', pad + ': zichtbaar');
+    assert.equal(sm.get(pad), '2026-11-30', pad + ': sitemap');
+    for (const d of [...g.ld, ...g.og]) assert.equal(d, '2026-11-30', pad + ': dateModified');
   }
   assert.match(html('/blog/huis-verduurzamen-waar-beginnen/'), /Wat een beter label kost, lees je in <a href="\/blog\/energielabel-verbeteren-kosten\/">energielabel verbeteren: kosten<\/a>\./);
 });
