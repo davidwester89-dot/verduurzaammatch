@@ -1,11 +1,29 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
-import { GA_ID_RE } from './lib/consent.js';
+import { GA_ID_RE, CONSENT_KEY, CONSENT_VERSION, MAX_AGE_DAYS } from './lib/consent.js';
 import { networkFor } from './network.mjs';
 
 export const GA_ID = (process.env.GA_ID ?? GA_CONFIG).trim();
 if (GA_ID && !GA_ID_RE.test(GA_ID)) throw new Error(`Ongeldige GA_ID "${GA_ID}"`);
 const G = GA_ID ? { script: ' https://www.googletagmanager.com', connect: ' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com', img: ' https://*.google-analytics.com https://www.googletagmanager.com' } : { script: '', connect: '', img: '' };
+
+const sha256 = (s) => createHash('sha256').update(s).digest('base64');
+/** Consent Mode v2-default (denied) plus een klasse als er al een geldige keuze staat, zodat de muur niet flitst. */
+function consentBoot() {
+  const maxMs = MAX_AGE_DAYS * 864e5;
+  const skew = 864e5;
+  return `(function(){window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=gtag;gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',false);try{var k=${JSON.stringify(CONSENT_KEY)};var raw=null;try{raw=localStorage.getItem(k);}catch(e){}if(!raw){var m=document.cookie.match(/(?:^|; )${CONSENT_KEY}=([^;]*)/);if(m){try{raw=decodeURIComponent(m[1]);}catch(e2){raw=m[1];}}}if(raw){var c=JSON.parse(raw);var t=Date.parse(c&&c.date);var age=Date.now()-t;if(c&&c.v===${CONSENT_VERSION}&&(c.choice==='granted'||c.choice==='denied')&&isFinite(t)&&age<=${maxMs}&&t-Date.now()<=${skew})document.documentElement.classList.add('consent-known');}}catch(e){}})();`;
+}
+const CONSENT_UNLOCK = `(function(){if(!document.documentElement.classList.contains('consent-known'))return;var s=document.getElementById('site');if(s)s.removeAttribute('inert');})();`;
+const CONSENT_BOOT = GA_ID ? consentBoot() : '';
+const CONSENT_UNLOCK_HTML = GA_ID ? CONSENT_UNLOCK : '';
+const scriptHashes = [CONSENT_BOOT, CONSENT_UNLOCK_HTML].filter(Boolean).map((s) => ` 'sha256-${sha256(s)}'`).join('');
+
+function consentDialog() {
+  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-text"><div class="consent-card"><h2 id="consent-title">Cookies</h2><p id="consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Meer over privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn essential" data-c="no">Alleen essentieel</button></div></div></div>
+<p class="consent-status sr" role="status"></p>`;
+}
 
 export const SITE = {
   name: 'VerduurzaamMatch', domain: 'https://verduurzaammatch.nl', email: 'info@verduurzaammatch.nl',
@@ -58,11 +76,11 @@ export function layout(p) {
   const hasCta = !p.noCta && p.path !== '/verduurzaam-match/' && p.path !== '/404.html';
   const og = `${SITE.domain}/og/${p.og || 'home'}.png`;
   return `<!doctype html>
-<html lang="nl">
+<html lang="nl"${GA_ID ? ' class="needs-consent"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; connect-src 'self'${G.connect}; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${scriptHashes}${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; connect-src 'self'${G.connect}; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
@@ -77,9 +95,11 @@ ${p.article ? `<meta property="article:published_time" content="${p.article.date
 <meta name='impact-site-verification' value='5b4a9b36-7093-47ee-9ea3-4f706059276e'>
 <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>${CSS}</style>
+${CONSENT_BOOT ? `<script>${CONSENT_BOOT}</script>` : ''}
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body${hasCta ? ' class="has-cta"' : ''}${GA_ID ? ` data-ga="${GA_ID}"` : ''}>
+<div id="site"${GA_ID ? ' inert' : ''}>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="/">${LOGO}<span>${LOGO_TEXT}</span></a>
@@ -106,6 +126,9 @@ ${networkFooter()}
 <p class="fine">© 2026 ${SITE.name}. Via sommige links kunnen we een vergoeding krijgen; dat heeft nooit invloed op het advies of de volgorde.</p>
 </div></footer>
 ${hasCta ? `<a class="stickycta" href="/verduurzaam-match/" data-cta="sticky_check">Doe de check in 2 minuten</a>` : ''}
+</div>
+${CONSENT_UNLOCK_HTML ? `<script>${CONSENT_UNLOCK_HTML}</script>` : ''}
+${GA_ID ? consentDialog() : ''}
 ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
 </body>
 </html>`;

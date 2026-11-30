@@ -23,7 +23,16 @@ test('build: privacyblok, tabellen, menu-Escape, cookieknoppen', () => {
     if (f.endsWith('.html') && s.includes('<body')) assert.ok(s.includes('<script type="module" src="/js/menu.js"></script>') || /http-equiv="refresh"/.test(s), f + ': menu.js');
     for (const m of s.matchAll(/<div class="(table-wrap|tbl)"[^>]*>\s*<table/g)) assert.match(m[0], /tabindex="0" role="region" aria-label="[^"]+"/, f + ': tabel niet focusbaar');
     assert.ok(!/<th( scope="col")?><\/th>/.test(s), f + ': lege kopcel');
-    assert.ok(!/consent-btn\[data-c=no\]\{background/.test(s), f + ': Weigeren anders gestyled');
+    assert.ok(!/consent-btn\[data-c=no\]\{background/.test(s), f + ': essentiële knop anders gestyled');
+    assert.ok(!/body\.has-consent\{[^}]*padding/.test(s), f + ': consent mag de pagina niet omlaag duwen');
+    if (s.includes('data-ga=')) {
+      assert.match(s, /role="dialog"/, f + ': dialoog');
+      assert.match(s, /aria-modal="true"/, f + ': aria-modal');
+      assert.match(s, /<button type="button" class="consent-btn" data-c="yes">Accepteren<\/button>/, f);
+      assert.match(s, /<button type="button" class="consent-btn essential" data-c="no">Alleen essentieel<\/button>/, f);
+      assert.match(s, /\.consent-btn\{[^}]*min-height:48px[^}]*min-width:140px/, f + ': gelijke knopmaat');
+      assert.ok(!/\.consent-btn\.essential\{[^}]*(?:min-height|min-width|font-size|padding|display)/.test(s), f + ': essentiële knop wijkt in maat af');
+    }
   }
   assert.match(readFileSync('dist/js/menu.js', 'utf8'), /Escape/);
 });

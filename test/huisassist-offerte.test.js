@@ -78,9 +78,11 @@ test('quiz gebruikt het offerteblok uit partnerlinks.js; privacy noemt Daisycon'
   assert.doesNotMatch(partnerNetwerk('VerduurzaamMatch', PARTNERLINKS), /Impact/);
 });
 
-test('privacy: lastmod in de sitemap = PRIVACY_UPDATED (2026-10-23), niet SITE.updated', async () => {
+test('privacy: lastmod in de sitemap = PRIVACY_UPDATED (2026-11-30), niet SITE.updated', async () => {
   const { PRIVACY_UPDATED } = await import('../src/privacy-avg.mjs');
-  assert.equal(PRIVACY_UPDATED, '2026-10-23');
+  const { SITE } = await import('../src/layout.mjs');
+  assert.equal(PRIVACY_UPDATED, '2026-11-30');
+  assert.notEqual(PRIVACY_UPDATED, SITE.updated);
   assert.match(readFileSync('src/pages.mjs', 'utf8'), /path: '\/privacy\/'[^\n]*lastmod: PRIVACY_UPDATED/);
-  if (existsSync('dist/sitemap.xml')) assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /<loc>https:\/\/verduurzaammatch\.nl\/privacy\/<\/loc><lastmod>2026-10-23<\/lastmod>/);
+  if (existsSync('dist/sitemap.xml')) assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /<loc>https:\/\/verduurzaammatch\.nl\/privacy\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
 });
