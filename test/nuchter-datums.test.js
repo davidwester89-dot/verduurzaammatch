@@ -16,12 +16,12 @@ test('stijlrelease 13-11: exacte bijgewerkt-/lastmod-/dateModified-datums, uitsl
 });
 
 import { nuchterDatum } from '../src/nuchter-datums.mjs';
-// /verduurzaam-match/ verliet de stijlpin: quiz.js toont nieuwe partnerlinks (client-side, push 27-11).
-test('verduurzaam-match: offerteblok-wijziging draagt pushdatum 2026-11-27, zonder dateModified in dit template', () => {
+// /verduurzaam-match/ verliet de stijlpin: quiz.js toont nieuwe partnerlinks. Squash naar main op 30-11.
+test('verduurzaam-match: offerteblok-wijziging draagt pushdatum 2026-11-30, zonder dateModified in dit template', () => {
   assert.equal(STIJL_PADEN.has('/verduurzaam-match/'), false);
   const fields = dateFields(readFileSync('dist/verduurzaam-match/index.html', 'utf8'));
-  assert.equal(fields.visible, '2026-11-27');
-  assert.equal(readSitemap('dist').get('/verduurzaam-match/'), '2026-11-27');
+  assert.equal(fields.visible, '2026-11-30');
+  assert.equal(readSitemap('dist').get('/verduurzaam-match/'), '2026-11-30');
   assert.deepEqual(fields.ld, []);
   assert.deepEqual(fields.og, []);
 });
