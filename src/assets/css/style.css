@@ -1,11 +1,14 @@
-/* VerduurzaamMatch: teal/groen, serif koppen, rechte kaarten met groene rand. Geen externe fonts. */
-:root{--bg:#f2f7f4;--card:#fff;--ink:#14302c;--muted:#4b625d;--teal:#0e6b63;--teal-d:#0a4f49;--leaf:#3c9a5f;--mint:#dcefe6;--sun:#f2b632;--line:#cfe0d8}
-@font-face{font-family:Inter;font-style:normal;font-weight:700 900;font-display:swap;src:url(/fonts/inter-800.woff2) format("woff2")}
+/* VerduurzaamMatch: teal/groen, Inter (zelf gehost, zoals de andere match-sites), rechte kaarten met groene rand. Geen externe fonts. */
+:root{--bg:#f2f7f4;--card:#fff;--ink:#14302c;--muted:#4b625d;--teal:#0e6b63;--teal-d:#0a4f49;--leaf:#3c9a5f;--mint:#dcefe6;--sun:#f2b632;--line:#cfe0d8;--sans:Inter,"Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--head:Inter,"Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 @font-face{font-family:"Inter Fallback";src:local("Arial");ascent-override:90.49%;descent-override:22.56%;line-gap-override:0%;size-adjust:107.06%}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:500 650;font-display:swap;src:url(/fonts/inter-600.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:700 900;font-display:swap;src:url(/fonts/inter-800.woff2) format("woff2")}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"DejaVu Serif",serif;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);font-feature-settings:"cv11"}
+button,input,select,textarea{font-family:inherit}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.01em}
 h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:.3em 0 .35em}
 h1,h2{overflow-wrap:break-word;hyphens:auto}
 @media(max-width:400px){h1{font-size:clamp(1.6rem,7.5vw,1.875rem)}}
@@ -19,7 +22,7 @@ img{max-width:100%;height:auto;display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 header.site{background:var(--teal-d);color:#fff}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
-.logo{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:800 1.2rem/1 Inter,"Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-.01em;min-height:48px}
+.logo{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:800 1.2rem/1 var(--head);letter-spacing:-.01em;min-height:48px}
 .logo svg{width:34px;height:34px;flex:none}
 .logo b{color:var(--sun);font-weight:800}
 footer .logo b,.hero .brand b{color:var(--leaf)}
@@ -30,7 +33,7 @@ nav.main a.nav-cta{background:var(--sun);color:#1b2a1f;font-weight:700;border-ra
 .crumbs{font-size:15px;color:var(--muted);margin:16px 0 0}.crumbs a{display:inline-block;padding:12px 0}
 main{padding-bottom:40px}
 .hero{padding:34px 0 10px}
-.hero .brand{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"DejaVu Serif",serif;letter-spacing:-.01em;font-weight:700;line-height:1.15;font-size:clamp(26px,7.4vw,58px);margin:.3em 0 .05em}
+.hero .brand{font-family:var(--head);letter-spacing:-.01em;font-weight:700;line-height:1.15;font-size:clamp(26px,7.4vw,58px);margin:.3em 0 .05em}
 .hero .brand b{font-weight:800}
 .tagline{line-height:1.35;font-size:clamp(19px,3.5vw,24px);color:var(--teal-d);margin:0 0 18px;font-weight:600}
 .lead{font-size:19px;color:var(--muted);max-width:680px}
@@ -60,7 +63,7 @@ th{background:var(--mint);font-weight:700}
 article{max-width:740px}
 /* Quiz */
 .quiz fieldset{border:0;margin:0 0 18px;padding:0}
-.quiz legend{font-weight:700;font-size:19px;margin-bottom:8px;font-family:"Iowan Old Style",Palatino,Georgia,serif}
+.quiz legend{font-weight:700;font-size:19px;margin-bottom:8px;font-family:var(--head)}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts label{display:inline-flex;align-items:center;min-height:48px;padding:8px 16px;background:#fff;border:2px solid var(--line);border-radius:4px;cursor:pointer}
 .opts input{position:absolute;opacity:0}
@@ -146,7 +149,7 @@ body.has-consent .stickycta{display:none}
 .checks input,.chk input{width:20px;height:20px;accent-color:var(--teal)}
 .out{margin:16px 0}
 .tools{background:var(--mint);padding:14px 16px;border-radius:2px 10px 10px 2px;margin:20px 0}.tools ul{margin:4px 0 0;padding-left:20px}.tools .fh{font-weight:700;margin:0}
-table.sort th button{all:unset;cursor:pointer;font-weight:700;display:flex;align-items:center;min-height:44px}
+table.sort th button{all:unset;cursor:pointer;font-family:inherit;font-weight:700;display:flex;align-items:center;min-height:44px}
 table.sort th button:focus-visible{outline:3px solid var(--sun)}
 table.sort th[aria-sort=ascending] button:after{content:" ▲"}table.sort th[aria-sort=descending] button:after{content:" ▼"}
 table.sort tbody th{font-weight:600;white-space:nowrap}table.sort tbody th a{display:inline-flex;gap:6px;align-items:center;padding:4px 0;min-height:44px}
@@ -161,7 +164,7 @@ table.sort tbody th{font-weight:600;white-space:nowrap}table.sort tbody th a{dis
 .btn[hidden]{display:none}
 table.sort tbody th,table.sort thead th:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--line)}table.sort thead th:first-child{background:var(--mint)}
 @media(max-width:600px){table.sort tbody th{white-space:normal;min-width:150px}}
-/* ===== Redesign v1 (20-10-2026): frisse opbouw zoals ToolMatch, in de eigen VM-stijl (teal, blad, zon, serif koppen, kaarten met groene rand) ===== */
+/* ===== Redesign v1 (20-10-2026): frisse opbouw zoals ToolMatch, in de eigen VM-stijl (teal, blad, zon, Inter, kaarten met groene rand) ===== */
 :root{--tint:#e8f3ed;--warm:#fdf7e8;--deep:#0b2f2b;--r:14px}
 body{font-size:18px;line-height:1.65;background:#fff}
 .wrap{max-width:1200px;padding:0 24px}
@@ -219,7 +222,7 @@ main.full .report{margin:0;padding:24px 0 40px;border:0}
 @media(min-width:860px){.how{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
 .how li{counter-increment:how;position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:2px var(--r) var(--r) 2px;padding:28px 24px 26px;font-size:1.05rem;font-weight:600;transition:transform .18s,box-shadow .18s}
 .how li:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(11,47,43,.35)}
-.how li::after{content:counter(how);position:absolute;right:18px;top:4px;font:700 5rem/1 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,"DejaVu Serif",serif;color:var(--tint)}
+.how li::after{content:counter(how);position:absolute;right:18px;top:4px;font:700 5rem/1 var(--head);color:var(--tint)}
 .how .hi{position:relative;z-index:1;display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:var(--mint);color:var(--teal-d);margin-bottom:16px}
 .how li:nth-child(2) .hi{background:#fdecc0;color:#6b4a00}
 .how .ico.big{width:30px;height:30px;margin:0;color:inherit}
@@ -239,7 +242,7 @@ ol.steps>li:nth-child(even)::before{background:var(--sun);color:#1b2a1f}
 .faq h2{text-align:center;margin:0 0 32px}
 .faq details{border-bottom:1px solid var(--line)}
 .faq details:first-of-type{border-top:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;min-height:72px;padding:14px 4px;font-weight:700;font-size:1.12rem;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"DejaVu Serif",serif}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;min-height:72px;padding:14px 4px;font-weight:700;font-size:1.12rem;font-family:var(--head)}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a4f49' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg);background-color:#fdecc0}
@@ -273,7 +276,7 @@ footer.site .fine{color:#cfe3dc;border-top:1px solid rgba(255,255,255,.12);margi
 @media(min-width:1040px){.wrap.narrow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:72px;align-items:start}.wrap.narrow>*{grid-column:2;max-width:none}.wrap.narrow>h2{grid-column:1;grid-row:span 3;margin-top:0;font-size:2.1rem;hyphens:manual;overflow-wrap:normal}.wrap.narrow>h2:not(:first-child),.wrap.narrow>h2:not(:first-child)+*{margin-top:48px}.wrap.narrow>.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 nav.main a.nav-cta[aria-current]{background:var(--sun);color:#1b2a1f;box-shadow:inset 0 0 0 2px #fff}
 main:not(.full){background:linear-gradient(180deg,#eef6f1 0,#fff 440px)}
-.quiz{background:#fff;border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:2px var(--r) var(--r) 2px;padding:24px;max-width:900px;box-shadow:0 18px 40px -28px rgba(11,47,43,.35)}
+.quiz{background:#fff;border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:2px var(--r) var(--r) 2px;padding:24px;max-width:900px;box-shadow:0 18px 40px -28px rgba(11,47,43,.35);font-family:var(--sans)}
 @media(min-width:700px){.quiz{padding:32px 36px}}
 .opts label{border-radius:12px;transition:border-color .15s,background .15s}
 .opts label:hover{border-color:var(--leaf)}
