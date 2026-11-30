@@ -1,15 +1,15 @@
 export default {
   slug: 'huis-verduurzamen-waar-beginnen',
-  title: 'Huis verduurzamen: waar beginnen? Zo kies je stap 1',
+  title: 'Huis verduurzamen: welke maatregel eerst?',
   h1: 'Huis verduurzamen: welke maatregel eerst?',
-  description: 'Waar begin je met verduurzamen? De slimste volgorde: eerst isoleren, dan pas warmtepomp of zonnepanelen. Met kosten, subsidie en jouw eerste stap.',
+  description: 'Eerst isoleren en ventileren, daarna een (hybride) warmtepomp, zonnepanelen als aanvulling. Volgens Milieu Centraal, met kosten en subsidie per stap.',
   date: '2026-10-17',
-  updated: '2026-11-26',
+  updated: '2026-11-30',
   checked: '2026-10-17',
   author: 'Redactie VerduurzaamMatch',
   image: 'huis-verduurzamen-waar-beginnen',
   alt: 'Huis met genummerde stappen: 1 dakisolatie, 2 ventilatie, 3 warmtepomp en 4 zonnepanelen',
-  body: `<p>Je huis verduurzamen, maar waar begin je? Isoleren, een warmtepomp, zonnepanelen, een thuisbatterij: iedereen roept iets anders. En het zijn grote bedragen, dus je wilt niet met de verkeerde stap beginnen. Gelukkig is de basis simpel.</p>
+  body: `<p>Eerst isoleren en ventileren, daarna een (hybride) warmtepomp, zonnepanelen als aanvulling. Die volgorde volgt Milieu Centraal. Hieronder staan de kosten en de subsidie per stap.</p>
 <p><strong>Kort gezegd:</strong> eerst isoleren en ventileren, dan zuinig verwarmen met een (hybride) warmtepomp, en zonnepanelen als aanvulling. Een thuisbatterij komt als laatste, als hij al zinvol is.</p>
 <p>Wil je weten wat bij jouw huis eerst komt? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
 <h2>Huis verduurzamen: waarom de volgorde uitmaakt</h2>
