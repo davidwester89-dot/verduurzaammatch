@@ -11,7 +11,28 @@ test('geen noindex behalve 404, canonicals aanwezig', () => {
 test('H1 home = tagline, logo geen H1', () => { const h = r('/index.html'); assert.match(h, /<p class="brand">Verduurzaam<b>Match<\/b>\.nl<\/p><h1 class="tagline">Verduurzamen\? Begin bij de juiste stap\.<\/h1>/); assert.equal((h.match(/<h1[\s>]/g) || []).length, 1); });
 test('titels < 60 tekens', () => { for (const p of ['/index.html', '/verduurzaam-match/index.html', '/subsidie-isde/index.html', '/spouwmuurisolatie-kosten/index.html', '/dakisolatie-kosten/index.html', '/vloerisolatie-kosten/index.html', '/hybride-warmtepomp-kosten/index.html', '/zonnepanelen-na-2027/index.html']) { const t = r(p).match(/<title>(.*?)<\/title>/)[1]; assert.ok(t.length < 60, `${p}: ${t}`); } });
 test('sitemap, robots, CNAME', () => { assert.ok(r('/sitemap.xml').includes('/spouwmuurisolatie-kosten/')); assert.ok(r('/robots.txt').includes('Sitemap:')); assert.equal(r('/CNAME').trim(), 'verduurzaammatch.nl'); });
-test('netwerkfooter: boekhoudmatch, shopmatch en kassamatch, geen goodfellas', () => { const h = r('/index.html'); assert.ok(h.includes('Ook van ons')); assert.ok(h.includes('https://boekhoudmatch.nl/')); assert.ok(h.includes('https://shopmatch.nl/')); assert.ok(h.includes('https://warmtepompenmatch.nl/')); assert.ok(h.includes('https://thuisaccumatch.nl/')); assert.ok(h.includes('https://kassamatch.nl/')); assert.ok(!/goodfellas/i.test(h)); });
+test('netwerkfooter: alle zustersites, niet deze site, geen goodfellas of vanlangenart', () => {
+  const h = r('/index.html');
+  const net = h.slice(h.indexOf('<div class="net">'), h.indexOf('</footer>'));
+  const want = [
+    ['https://boekhoudmatch.nl/', 'Boekhoud<b>Match</b>.nl', 'Boekhoudprogramma kiezen'],
+    ['https://shopmatch.nl/', 'Shop<b>Match</b>.nl', 'Webshopplatform kiezen'],
+    ['https://warmtepompenmatch.nl/', 'Warmtepompen<b>Match</b>.nl', 'Warmtepomp kiezen'],
+    ['https://thuisaccumatch.nl/', 'Thuisaccu<b>Match</b>.nl', 'Thuisaccu kiezen'],
+    ['https://kassamatch.nl/', 'Kassa<b>Match</b>.nl', 'Kassasysteem kiezen'],
+    ['https://toolmatch.nl/', 'Tool<b>Match</b>.nl', 'AI-tools kiezen'],
+    ['https://simracingmatch.com/', 'Simracing<b>Match</b>.com', 'Simrace-setup kiezen'],
+  ];
+  assert.ok(net.startsWith('<div class="net"><p class="fh">Ook van ons</p>'));
+  for (const [url, logo, wat] of want) assert.ok(net.includes(`<li><a href="${url}">${logo}</a> <span>· ${wat}</span></li>`), url);
+  assert.equal((net.match(/<li>/g) || []).length, want.length);
+  assert.ok(!net.includes('verduurzaammatch.nl'));
+  assert.ok(!/rel=/.test(net));
+  assert.ok(!/goodfellas/i.test(h));
+  assert.ok(!/vanlangenart/i.test(h));
+  const deep = r('/spouwmuurisolatie-kosten/index.html');
+  assert.ok(deep.includes(net.slice(0, net.indexOf('</div>') + 6)));
+});
 test('geen GA zonder ID, en og-afbeeldingen bestaan', () => { assert.ok(!r('/index.html').includes('gtag/js')); assert.ok(r('/index.html').includes('data-ga="G-RE5YBMSK4D"')); for (const s of ['home', 'match', 'subsidie-isde', 'spouwmuurisolatie-kosten']) assert.ok(existsSync(`dist/og/${s}.png`)); });
 test('met GA_ID: consent-script en CSP, geen gtag.js in HTML', () => {
   const h = execSync(`node --input-type=module -e "const {layout}=await import('./src/layout.mjs');const P=await import('./src/pages.mjs');process.stdout.write(layout(P.home))"`, { env: { ...process.env, GA_ID: 'G-TEST1234' } }).toString();
