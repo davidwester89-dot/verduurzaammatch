@@ -4,14 +4,13 @@
 // /blog/huis-verduurzamen-waar-beginnen/ kreeg op 26-11 een eigen bodywijziging (wk48, inlink energielabel); zie test/wk48-energielabel.test.js.
 // /verduurzaam-match/ kreeg Daisycon-partnerlinks in het offerteblok. Squash naar main op 30-11, dus de stempel is die pushdatum; zie test/nuchter-datums.test.js.
 // / kreeg op 30-11 een eigen bodywijziging (ISDE-2027-bedragen in de alinea). /blog/zonneboiler-kosten/ kreeg die dag een title/meta. Zie test/stijl-3011.test.js.
+// /dakisolatie-kosten/ en /glasisolatie-kosten/ kregen op 30-11 een eigen bodywijziging (inlink huis-isoleren, glas uitgediept). Zie test/traffic-3011.test.js.
 export const STIJL_PADEN = new Set([
   "/blog/energiebelasting-2027-isoleren/",
   "/blog/gevelisolatie-kosten/",
   "/blog/isde-isolatie-aanvragen/",
   "/blog/warmtepomp-of-isolatie-eerst/",
   "/blog/zonnepanelen-kosten-2026/",
-  "/dakisolatie-kosten/",
-  "/glasisolatie-kosten/",
   "/subsidie-isde/",
   "/vergelijken/"
 ]);

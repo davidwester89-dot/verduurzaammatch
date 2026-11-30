@@ -9,6 +9,13 @@ export default {
   author: 'Redactie VerduurzaamMatch',
   image: 'zonneboiler-kosten',
   alt: 'Getekend huis met een zonnecollector op het dak, verbonden met een boilervat voor warm water',
+  // Zelfde feiten als de tabellen hierboven (Milieu Centraal, RVO). Geen extra bedragen.
+  faq: [
+    ['Wat kost een zonneboiler voor 3 personen?', 'Ongeveer € 4.100 inclusief installatie, met ongeveer € 1.200 subsidie. Voor 5 personen is dat € 5.800 met € 1.800 subsidie. Dat zijn de richtprijzen van Milieu Centraal.'],
+    ['Hoeveel ISDE krijg je voor een zonneboiler?', 'RVO geeft gemiddeld € 300 tot € 1.750. Het bedrag hangt af van het collectoroppervlak en de inhoud van het voorraadvat. Staat het model op de meldcodelijst, dan staat het bedrag daarbij.'],
+    ['Hoe snel verdien je een zonneboiler terug?', 'Met subsidie 16,1 jaar bij 3 personen en 12,9 jaar bij 5 personen. Dat is onze rekensom met de cijfers van Milieu Centraal: prijs min subsidie, gedeeld door de besparing per jaar. Zonder subsidie verdien je een kleine zonneboiler niet terug binnen de gemiddelde levensduur van 20 jaar.'],
+    ['Mag ik een zonneboiler zelf installeren?', 'Nee. Voor de ISDE moet een installatiebedrijf de hele installatie doen. Zelf installeren telt niet.'],
+  ],
   body: `<p>Je denkt aan een zonneboiler, maar je hebt geen idee of een offerte van een paar duizend euro redelijk is. En hoeveel krijg je terug van de subsidie? Hier lees je de kosten die Milieu Centraal voor een zonneboiler noemt, wat er in die prijs zit, hoeveel ISDE je krijgt en hoe snel je hem terugverdient.</p>
 <p><strong>Kort gezegd:</strong> een zonneboiler voor 3 personen kost ongeveer € 4.100 inclusief installatie, en je krijgt zo'n € 1.200 subsidie. Voor 5 personen is dat € 5.800 met € 1.800 subsidie. Bij een hr-ketel bespaar je ongeveer 45 procent op je kosten voor warm water. Met subsidie verdien je hem in 13 tot 16 jaar terug (onze rekensom), bij een levensduur van gemiddeld 20 jaar.</p>
 <p>Weet je nog niet of een zonneboiler bij jouw huis de beste stap is? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
