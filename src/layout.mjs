@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
 import { GA_ID_RE, CONSENT_KEY, CONSENT_VERSION, MAX_AGE_DAYS } from './lib/consent.js';
 import { networkFor } from './network.mjs';
+import { metPictogrammen } from './sectie-pictogrammen.mjs';
 
 export const GA_ID = (process.env.GA_ID ?? GA_CONFIG).trim();
 if (GA_ID && !GA_ID_RE.test(GA_ID)) throw new Error(`Ongeldige GA_ID "${GA_ID}"`);
@@ -107,11 +108,11 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(
 <details class="menu"><summary><span class="burger" aria-hidden="true"></span><span class="menu-txt">Menu</span></summary><nav aria-label="Hoofdmenu">${navLinks(p.navPath || p.path)}</nav></details>
 </div></header>
 ${p.full ? `<main id="inhoud" class="full">
-${a11yTabellen(p.body)}
+${metPictogrammen(a11yTabellen(p.body))}
 <div class="wrap">${foutGezien(url)}</div>
 </main>` : `<main id="inhoud"><div class="wrap">
 ${crumbs}
-${a11yTabellen(withStamp(p.body, p.stamp))}
+${metPictogrammen(a11yTabellen(withStamp(p.body, p.stamp)))}
 ${foutGezien(url)}
 </div></main>`}
 <footer class="site"><div class="wrap">
