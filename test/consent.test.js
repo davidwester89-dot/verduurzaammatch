@@ -229,7 +229,11 @@ test('cookiemuur in de layout: dialoog, twee knoppen, consent default denied, ge
   assert.match(home, /id="site" inert/);
   assert.match(home, /role="dialog"/);
   assert.match(home, /aria-modal="true"/);
-  assert.match(home, /aria-labelledby="consent-title"/);
+  assert.match(home, /aria-labelledby="consent-brand consent-title"/);
+  const dialog = home.slice(home.indexOf('id="consent"'), home.indexOf('class="consent-status"'));
+  const headerLogo = home.slice(home.indexOf('<header'), home.indexOf('</header>')).match(/<svg viewBox="0 0 40 40"[\s\S]*?<\/svg>/)[0];
+  assert.ok(dialog.includes(headerLogo), 'dialoog toont het headerlogo');
+  assert.match(dialog, /id="consent-brand"[\s\S]*Verduurzaam<b>Match<\/b>/);
   assert.match(home, /<button type="button" class="consent-btn" data-c="yes">Accepteren<\/button>/);
   assert.match(home, /<button type="button" class="consent-btn essential" data-c="no">Alleen essentieel<\/button>/);
   assert.match(home, /href="\/privacy\/#cookies"/);
