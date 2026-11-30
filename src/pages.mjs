@@ -58,6 +58,19 @@ const DAK_FAQ = [
   ['Heeft het zin om matige dakisolatie te verbeteren?', 'Ja, volgens Milieu Centraal. Het kost ongeveer net zoveel als een dak zonder isolatie isoleren en je bespaart ongeveer een vijfde. Bij een hoekwoning met 5 cm isolatie is dat zo\'n 70 m³ gas en € 100 per jaar. Met matige isolatie krijg je je huis straks niet warm met een warmtepomp of warmtenet op lage temperatuur.'],
   ['Krijgt een VvE subsidie voor dakisolatie?', 'Voor een VvE is er de SVVE van RVO. Die vraag je aan voordat het werk begint. Voor dakisolatie is dat € 16,25 per m² bij één maatregel en € 32,50 per m² bij twee maatregelen of meer.'],
 ];
+// Vloer-deep-dive (30-11-2026): kosten, subsidie, netto en gasbesparing per woningtype van Milieu Centraal (vloerisolatie).
+// Kosten en subsidie = MAATREGELEN.vloer. Netto staat op dezelfde MC-pagina. Terugverdientijd = onze rekensom. ISDE van RVO.
+const VLOER_M3 = { tussen: 80, hoek: 130, twee: 170, vrij: 250 };
+const VLOER_NET = { tussen: 1890, hoek: 1960, twee: 2550, vrij: 3700 };
+const vloerKosten = () => { const m = MAATREGELEN.vloer; return `<div class="tbl"><table><thead><tr><th>Woning</th><th>Kosten</th><th>ISDE-subsidie</th><th>Je betaalt netto</th></tr></thead><tbody>${WON4().map(([w, n]) => `<tr><td>${n}</td><td>${eur(m.kosten[w])}</td><td>${eur(m.subsidie[w])}</td><td>${eur(VLOER_NET[w])}</td></tr>`).join('')}</tbody></table></div>`; };
+const vloerBesparing = () => { const m = MAATREGELEN.vloer; return `<div class="tbl"><table><thead><tr><th>Woning</th><th>Minder gas per jaar</th><th>Besparing per jaar</th></tr></thead><tbody>${WON4().map(([w, n]) => `<tr><td>${n}</td><td>${VLOER_M3[w]} m³</td><td>${eur(m.besparing[w])}</td></tr>`).join('')}</tbody></table></div>`; };
+const vloerTerug = () => { const m = MAATREGELEN.vloer; return WON4().map(([w, n]) => `<li>${n}: (${eur(m.kosten[w])} − ${eur(m.subsidie[w])}) / ${eur(m.besparing[w])} = ${jaarTekst((m.kosten[w] - m.subsidie[w]) / m.besparing[w])}, zonder subsidie ${jaarTekst(m.kosten[w] / m.besparing[w])}.</li>`).join(''); };
+const VLOER_FAQ = [
+  ['Kan ik vloerisolatie zelf doen?', 'Ja, als je handig bent. Materiaal voor een gemiddelde hoekwoning kost volgens Milieu Centraal € 1.100. Voor de ISDE moet een bouwbedrijf het volledige werk doen. Zelf doen telt niet.'],
+  ['Hoe hoog moet de kruipruimte zijn?', 'Minstens 35 cm onder de balken, met een luik waar je door kunt. Isolatiebedrijven verschillen in hun eisen voor hoogte en toegang. Vraag daarom meer dan één offerte.'],
+  ['Wat als de kruipruimte te laag is?', 'Dan kun je de kruipruimte laten vullen of isolatie boven op de vloer leggen. Volledig vullen adviseert Milieu Centraal alleen als isolatie aan de onderkant echt niet kan. Boven op de vloer komt de vloer hoger te liggen. Dat raakt drempels, deuren en plinten.'],
+  ['Hoeveel ISDE krijg ik per m² vloer?', '€ 5,50 per m², minimaal 20 m² en maximaal 130 m². Het nieuwe materiaal heeft minimaal Rd 3,5. Met een tweede maatregel binnen 24 maanden verdubbelt het bedrag. De biobased bonus van € 2 per m² verdubbelt niet.'],
+];
 export const GIDSEN = [
   {
     slug: 'spouwmuurisolatie-kosten', updated: '2026-11-25', checked: '2026-10-29', id: 'spouw', crumb: 'Spouwmuurisolatie',
@@ -99,7 +112,7 @@ ${matchCta}${faqHtml(SPOUW_FAQ)}
 <li><a href="https://www.volkshuisvestingnederland.nl/actueel/nieuws/2025/07/21/meer-duidelijkheid-over-isoleren-spouwmuren-door-afspraken-rijk-provincies-en-gemeenten" rel="noopener">Rijksoverheid (Volkshuisvesting Nederland) – Meer duidelijkheid over isoleren spouwmuren</a></li></ul>`,
   },
   {
-    slug: 'dakisolatie-kosten', updated: '2026-11-05', checked: '2026-11-02', id: 'dak', crumb: 'Dakisolatie',
+    slug: 'dakisolatie-kosten', updated: '2026-11-30', checked: '2026-11-02', id: 'dak', crumb: 'Dakisolatie',
     title: 'Dakisolatie kosten 2026: schuin dak, plat dak, zoldervloer',
     h1: 'Dakisolatie kosten: prijzen, subsidie en terugverdientijd',
     description: 'Dakisolatie kosten per woningtype: schuin dak, plat dak en zoldervloer. Met ISDE-subsidie, besparing en terugverdientijd. Bron: Milieu Centraal en RVO.',
@@ -108,7 +121,7 @@ ${matchCta}${faqHtml(SPOUW_FAQ)}
     body: () => `<p class="lead">Warmte stijgt op. Zonder goede dakisolatie verdwijnt een groot deel via het dak.</p>
 <p><strong>Kort gezegd:</strong> Milieu Centraal rekent voor een schuin dak laten isoleren € 6.000 tot € 10.000, afhankelijk van je woning. Een plat dak met nieuwe dakbedekking kost € 17.000 tot € 40.000, een zoldervloer € 3.100 tot € 5.500. De ISDE is € 16,25 per m² dak.</p>
 <h2>Kosten per soort dak</h2>${dakKosten()}
-<p>Gemiddelden van Milieu Centraal voor uitbesteed werk in een standaardsituatie, zonder meerwerk. Milieu Centraal rekent per woningtype met een gemiddelde grootte en baseert de kosten per m² op een kostenoverzicht van RVO (stand 1 januari 2026). De subsidie geldt voor één maatregel. Bij een plat dak zitten de kosten vooral in het nieuwe dak: het isolatiemateriaal aanbrengen is maar 25 procent van het totaal. Een plat dak van 16 m² boven een leefruimte, vaak een uitbouw, kost € 5.500.</p>
+<p>Gemiddelden van Milieu Centraal voor uitbesteed werk in een standaardsituatie, zonder meerwerk. Milieu Centraal rekent per woningtype met een gemiddelde grootte en baseert de kosten per m² op een kostenoverzicht van RVO (stand 1 januari 2026). De subsidie geldt voor één maatregel; wat dak, spouw, vloer en glas samen kosten, zie je bij <a href="/blog/huis-isoleren-kosten/">huis isoleren kosten</a>. Bij een plat dak zitten de kosten vooral in het nieuwe dak: het isolatiemateriaal aanbrengen is maar 25 procent van het totaal. Een plat dak van 16 m² boven een leefruimte, vaak een uitbouw, kost € 5.500.</p>
 <p><strong>Niet in de prijs:</strong> natuurvriendelijk isoleren. Daarvoor noemt Milieu Centraal € 300 tot € 1.000, afhankelijk van je huis.</p>
 <h3>Binnenkant of buitenkant</h3>
 <ul><li><strong>Schuin dak, binnenkant:</strong> isolatie tegen de binnenkant van het dak. Dit kun je zelf doen of laten doen.</li><li><strong>Schuin dak, buitenkant:</strong> de pannen gaan eraf, de isolatie komt op het dakbeschot. Dat isoleert zeer goed en is vooral handig als je toch nieuwe pannen nodig hebt. Altijd een klus voor een bedrijf; je dak wordt waarschijnlijk wat hoger.</li><li><strong>Plat dak:</strong> altijd aan de buitenkant, door een bedrijf. Aan de binnenzijde is geen goed idee vanwege de kans op vocht en houtrot.</li><li><strong>Zolder alleen voor opslag:</strong> isoleer de zoldervloer. Dat bespaart ongeveer net zo veel als het dak en kost minder.</li></ul>
@@ -136,19 +149,38 @@ ${matchCta}${faqHtml(DAK_FAQ)}
 <li><a href="https://www.rvo.nl/subsidies-financiering/svve/verduurzamingsmaatregelen" rel="noopener">RVO – SVVE: verduurzamingsmaatregelen voor VvE's</a></li></ul>`,
   },
   {
-    slug: 'vloerisolatie-kosten', updated: '2026-10-20', id: 'vloer', crumb: 'Vloerisolatie',
-    title: 'Vloerisolatie kosten 2026: prijs, subsidie, besparing',
-    h1: 'Vloerisolatie kosten: wat betaal en bespaar je?',
-    description: 'Vloerisolatie per woningtype: kosten, ISDE-subsidie, besparing en terugverdientijd. Plus wanneer je kruipruimte geschikt is.',
+    slug: 'vloerisolatie-kosten', updated: '2026-11-30', checked: '2026-11-30', id: 'vloer', crumb: 'Vloerisolatie',
+    title: 'Vloerisolatie kosten: € 2.150 tot € 4.200',
+    h1: 'Vloerisolatie kosten: € 2.150 tot € 4.200',
+    description: 'Vloerisolatie kost € 2.150 tot € 4.200, afhankelijk van de woning. Met ISDE per m², besparing per jaar en wanneer de kruipruimte te laag is.',
     alt: 'Kruipruimte met isolatieplaten tegen de onderkant van de vloer',
-    body: () => `<p class="lead">Isolatie onder de vloer houdt kou en vocht uit de kruipruimte tegen. Je merkt het meteen aan je voeten.</p>
-<h2>Kosten en terugverdientijd</h2>${tabel('vloer')}
-<p>Uitbesteed, naar Rd 3,5. Zelf doen kost bij een hoekwoning zo'n € 1.100 aan materiaal.</p>
-<h2>Is je kruipruimte geschikt?</h2>
-<ul><li>Minstens 35 cm hoog onder de balken.</li><li>Een luik waar je door kunt.</li><li>Lager of geen kruipruimte? Dan kan bodemisolatie of isolatie op de vloer.</li></ul>
-<h2>Subsidie</h2><p>ISDE: € 5,50 per m² vloerisolatie of € 3 per m² bodemisolatie (samen minimaal 20 m²). Samen met spouwmuurisolatie binnen 24 maanden krijg je het dubbele.</p>
+    faq: VLOER_FAQ,
+    body: () => `<p class="lead">Isolatie tegen de onderkant van de vloer houdt kou en vocht uit de kruipruimte tegen.</p>
+<p><strong>Kort gezegd:</strong> Milieu Centraal rekent voor vloerisolatie laten doen € 2.150 tot € 4.200, afhankelijk van je woning. Zelf doen kost bij een hoekwoning € 1.100 aan materiaal. De ISDE is € 5,50 per m².</p>
+<h2>Kosten per woningtype</h2>${vloerKosten()}
+<p>Gemiddelden van Milieu Centraal voor uitbesteed werk in een standaardsituatie, zonder meerwerk. Per woningtype hoort daar een gemiddelde grootte bij. De kosten per m² komen uit een kostenoverzicht van RVO (stand 1 januari 2026). De subsidie geldt voor één maatregel; wat dak, spouw, vloer en glas samen kosten, zie je bij <a href="/blog/huis-isoleren-kosten/">huis isoleren kosten</a>.</p>
+<p>Milieu Centraal noemt geen vloeroppervlak per woningtype, en dus ook geen vaste prijs per m² voor het werk zelf. Wat wel per m² vastligt, is de ISDE. Hieronder staat een rekenvoorbeeld.</p>
+<p><strong>Niet in de prijs:</strong> natuurvriendelijk isoleren. Daarvoor noemt Milieu Centraal € 300 tot € 1.000, afhankelijk van je huis.</p>
+<h2>Besparing per jaar</h2>
+<p>Milieu Centraal berekent deze besparing van geen naar goede vloerisolatie (Rd 3,5):</p>${vloerBesparing()}
+<p>Voor een huis met een hr-combiketel en een gasprijs van € 1,37 per m³ (de verwachte prijs voor 2026–2040). Zit er al wat isolatie, dan is de besparing kleiner dan in deze tabel.</p>
+<p><strong>Voorbeeld (onze rekensom):</strong> prijs min subsidie, gedeeld door de besparing per jaar.</p>
+<ul>${vloerTerug()}</ul>
+<p>Milieu Centraal vergelijkt de winst met 5 procent rente op een spaarrekening. Reken je eigen offerte door met <a href="/terugverdientijd-berekenen/?m=vloer">terugverdientijd berekenen</a>, of tel meerdere maatregelen op met <a href="/besparing-berekenen/">besparing berekenen</a>.</p>
+<h2>Wat zit er in de prijs, en wanneer kan het niet?</h2>
+<p>De tabel is de prijs om het werk te laten doen. Zelf doen is bij een hoekwoning € 1.100 aan materiaal. Voor de onderkant van de vloer noemt Milieu Centraal thermoskussens, platen van kurk, hout, vlas of EPS, schuim, en glas- of steenwol. Kies minimaal Rd 3,5. Bij vloerverwarming, of als je het huis energieneutraal wilt maken, minimaal Rd 5. Heb je vloerverwarming op een nog niet geïsoleerde vloer, dan bespaar je met goede isolatie volgens Milieu Centraal 190 m³ gas, € 270 per jaar.</p>
+<p>Schapenwol raadt Milieu Centraal af: de milieubelasting is veel hoger, door methaan en ammoniak uit de schapenhouderij.</p>
+<ul><li>Kruipruimte minstens 35 cm hoog onder de balken, met een luik waar je door kunt. Dan komt het materiaal tegen de onderkant van de vloer. Dat is de manier die Milieu Centraal als eerste noemt.</li><li>Laat de ventilatiegaten van de kruipruimte open. Zonder ventilatie noemt Milieu Centraal radongas, schimmel en houtrot.</li><li>Op de bodem een dampremmende folie van kunststof, het liefst PE. Staat er water, dan noemt Milieu Centraal luchtkussenfolie die kan drijven, of een laag EPS-chips.</li><li>Te laag of geen kruipruimte: de ruimte laten vullen, of isolatie boven op de vloer. Volledig vullen is alleen zinvol als isolatie aan de onderkant echt niet kan. Bij normale bodemisolatie blijft er lucht tussen het materiaal en de vloer, en dan verlies je alsnog warmte.</li><li>Boven op een betonnen vloer: dun materiaal, bijvoorbeeld 5 cm met Rd 2,1, plus 2 cm plaatmateriaal. De vloer komt hoger te liggen. Milieu Centraal raadt dit alleen aan als je niet in de kruipruimte kunt en de vloer niet vernieuwt.</li><li>Vloer en bodem direct boven elkaar: RVO geeft subsidie voor één van de twee. In aparte ruimtes kunnen beide, samen minimaal 20 m², in dezelfde aanvraag.</li></ul>
+<h2>ISDE voor vloerisolatie</h2>
+<ul><li>€ 5,50 per m² vloer, minimaal 20 m², subsidie over maximaal 130 m². Het nieuwe materiaal heeft minimaal Rd 3,5 en zit tegen de onderkant of op de bovenkant van een bestaande vloer.</li><li>Bodemisolatie: € 3 per m², dezelfde oppervlaktegrenzen, minimale Rd of Rbf 3,5, op de bodem van de kruipruimte.</li><li>Biobased bonus: € 2 per m² vloer of € 1 per m² bodem. Die bonus verdubbelt niet.</li><li>Gespoten PIR of PUR alleen met HFK-vrije blaasmiddelen.</li></ul>
+<p><strong>Voorbeeld (onze rekensom):</strong> je laat 40 m² vloer isoleren. Dat geeft 40 × € 5,50 = € 220 subsidie, of € 440 met een tweede maatregel binnen 24 maanden. Met biobased materiaal komt er 40 × € 2 = € 80 bij.</p>
+<p>Laat je binnen 24 maanden ook je <a href="/spouwmuurisolatie-kosten/">spouwmuur</a> of <a href="/dakisolatie-kosten/">dak</a> isoleren, of een warmtepomp, zonneboiler of warmtenet plaatsen, dan verdubbelt het bedrag per m². Alle bedragen staan op <a href="/subsidie-isde/">ISDE-subsidie 2026</a>. De stappen staan in <a href="/blog/isde-isolatie-aanvragen/">ISDE-subsidie voor isolatie aanvragen</a>. Zelf doen betekent geen ISDE: RVO vraagt dat een bouwbedrijf het volledige werk uitvoert.</p>
+<h2>Offertes</h2><ol class="steps"><li>Nodig minstens twee bedrijven uit. Het energieloket van je gemeente kan je in contact brengen met bedrijven. Waar je offertes op vergelijkt, staat in <a href="/blog/isolatie-offertes-vergelijken/">isolatie-offertes vergelijken</a>.</li><li>Veert de vloer, of zie je vocht of verkleuring? Meld dat vóór het onderzoek. Reparatie vooraf kan nodig zijn.</li><li>Laat meldcode, m² en isolatiewaarde op de factuur zetten.</li></ol>
 <p>Ook voor de vloer noemt Milieu Centraal Rc 2,5 als minimum voor een all-electric warmtepomp. Is je huis nog matig geïsoleerd, dan kan een hybride. Zie <a href="https://warmtepompenmatch.nl/hybride-of-all-electric/">hybride of all-electric: wat past na het isoleren</a> op WarmtepompenMatch.</p>
-${matchCta}${src('vloer', 'isdeIsolatie')}`,
+${matchCta}${faqHtml(VLOER_FAQ)}
+<h2>Bronnen</h2>
+<ul class="src"><li><a href="${SOURCES.vloer.url}" rel="noopener">${esc(SOURCES.vloer.title)}</a></li>
+<li><a href="${SOURCES.isdeIsolatie.url}" rel="noopener">${esc(SOURCES.isdeIsolatie.title)}</a></li></ul>`,
   },
   {
     slug: 'zonnepanelen-na-2027', updated: '2026-10-22', id: 'zon', crumb: 'Zonnepanelen na 2027',
@@ -355,30 +387,69 @@ ${matchCta}<p class="src">Bron: <a href="${SOURCES.isde2027.url}" rel="noopener"
 };
 
 // ---- Glasisolatie ----
+// Deep-dive (30-11-2026): kosten, subsidie en besparing per woningtype van Milieu Centraal (hr++ in bestaande kozijnen, triple in nieuwe kozijnen).
+// Terugverdientijd = onze rekensom. ISDE-tarieven van RVO. datePublished blijft 2026-10-16.
+const GLAS_WON = [['tussen', 'Tussenwoning'], ['hoek', 'Hoekwoning'], ['twee', '2-onder-1-kap'], ['vrij', 'Vrijstaand']];
+const HR_KOST = { tussen: [4400, 500], hoek: [4700, 550], twee: [5500, 600], vrij: [7000, 750] };
+const HR_DUBBEL = { tussen: [65, 90], hoek: [70, 90], twee: [75, 100], vrij: [100, 130] };
+const HR_ENKEL = { tussen: [250, 350], hoek: [260, 350], twee: [290, 400], vrij: [370, 500] };
+const TR_KOST = { tussen: [19000, 2300], hoek: [20000, 2400], twee: [22000, 2700], vrij: [28000, 3400] };
+const TR_DUBBEL = { tussen: [100, 145], hoek: [110, 155], twee: [120, 170], vrij: [160, 210] };
+const TR_ENKEL = { tussen: [280, 390], hoek: [300, 400], twee: [340, 450], vrij: [450, 600] };
+const glasTabel = (kop, cel) => `<div class="tbl"><table><thead><tr><th>Woning</th>${kop}</tr></thead><tbody>${GLAS_WON.map(([w, n]) => `<tr><td>${n}</td>${cel(w)}</tr>`).join('')}</tbody></table></div>`;
+const glasKost = (tabel) => glasTabel('<th>Kosten</th><th>ISDE-subsidie</th><th>Je betaalt netto</th>', (w) => { const [k, s] = tabel[w]; return `<td>${eur(k)}</td><td>${eur(s)}</td><td>${eur(k - s)}</td>`; });
+const glasBes = (tabel) => glasTabel('<th>Minder gas per jaar</th><th>Besparing per jaar</th>', (w) => `<td>${tabel[w][0]} m³</td><td>${eur(tabel[w][1])}</td>`);
+const glasTv = (kosten, besp) => glasTabel('<th>Vanaf dubbel glas</th><th>Vanaf enkel glas</th>', (w) => { const [k, s] = kosten[w]; const d = besp === 'hr' ? HR_DUBBEL[w][1] : TR_DUBBEL[w][1]; const e = besp === 'hr' ? HR_ENKEL[w][1] : TR_ENKEL[w][1]; return `<td>${jaarTekst((k - s) / d)} (zonder ${jaarTekst(k / d)})</td><td>${jaarTekst((k - s) / e)} (zonder ${jaarTekst(k / e)})</td>`; });
+const GLAS_FAQ = [
+  ['Wat kost hr++-glas?', 'In bestaande kozijnen, voor alle ramen: € 4.400 bij een tussenwoning tot € 7.000 bij een vrijstaand huis. Een hoekwoning met 22 m² kost ongeveer € 4.700. Na subsidie blijft daar ongeveer € 4.150 van over. Cijfers van Milieu Centraal, subsidie voor één maatregel.'],
+  ['Wanneer past hr++-glas niet in het kozijn?', 'Als het kozijn te smal is, vooral in een draaiend raam. Dan kun je dat kozijn vervangen, of vacuümglas nemen: ongeveer 8 mm dik en volgens Milieu Centraal ongeveer € 550 per m² inclusief plaatsing. Hr- of hr+-glas in het draaiende deel isoleert minder en krijgt geen ISDE.'],
+  ['Krijg ik het triple-bedrag zonder nieuwe kozijnen?', 'Nee. RVO geeft dan het lagere bedrag van hr++-glas, € 25 per m². Met nieuwe kozijnen is triple- of vacuümglas € 111 per m² in 2026. De U-waarde van dat glas is maximaal 0,7.'],
+  ['Moet ik enkel glas altijd vervangen?', 'Milieu Centraal adviseert enkel glas te vervangen, ook in een onverwarmde ruimte die aan een verwarmde kamer grenst. Uitzondering: een onverwarmde serre die je kunt afsluiten, die grotendeels uit glas bestaat en aan de zonkant ligt. Daar blijft enkel glas; tussen huis en serre komt wel hr++-glas.'],
+];
+const glasFaqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: GLAS_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 export const glasisolatie = {
-  schema: [redactieArticle('/glasisolatie-kosten/', 'Glasisolatie kosten: hr++ of triple glas?', 'glasisolatie-kosten', '2026-10-16', '2026-10-16')],
-  path: '/glasisolatie-kosten/', title: 'Glasisolatie kosten 2026: hr++ of triple glas?', h1: 'Glasisolatie kosten', crumb: 'Glasisolatie', og: 'glasisolatie-kosten', lastmod: '2026-10-16', stamp: { checked: '2026-10-16', updated: '2026-10-16' },
-  description: 'Wat kost hr++-glas, wat bespaar je en hoeveel ISDE krijg je in 2026 en 2027? Hr++ of triple glas, met cijfers van Milieu Centraal en RVO.',
+  schema: [redactieArticle('/glasisolatie-kosten/', 'Glasisolatie kosten: hr++ of triple glas?', 'glasisolatie-kosten', '2026-10-16', '2026-11-30'), glasFaqSchema],
+  path: '/glasisolatie-kosten/', title: 'Glasisolatie kosten 2026: hr++ of triple glas?', h1: 'Glasisolatie kosten: hr++ of triple glas?', crumb: 'Glasisolatie', og: 'glasisolatie-kosten', lastmod: '2026-11-30', stamp: { checked: '2026-11-30', updated: '2026-11-30' },
+  description: 'Hr++-glas kost € 4.400 tot € 7.000 per woningtype. Triple glas in nieuwe kozijnen € 19.000 tot € 28.000. Met ISDE. Bron: Milieu Centraal en RVO.',
   body: `<article><h1>Glasisolatie kosten: hr++ of triple glas?</h1>${BYLINE}
-<p class="lead">Nog enkel of oud dubbel glas? Dan levert nieuw glas comfort en een lagere energierekening op.</p>
-<h2>Kosten en besparing hr++-glas</h2>
-<p>Milieu Centraal rekent voor hr++-glas in bestaande kozijnen voor alle ramen van een gemiddelde hoekwoning (22 m²) ongeveer <strong>€ 4.700</strong>. Na subsidie blijft er ongeveer € 4.150 over.</p>
-<div class="tbl"><table><thead><tr><th>Je had</th><th>Besparing gas per jaar</th><th>Besparing per jaar</th></tr></thead><tbody>
-<tr><td>Dubbel glas</td><td>ca. 70 m³</td><td>ca. € 90</td></tr>
-<tr><td>Enkel glas</td><td>ca. 260 m³</td><td>ca. € 350</td></tr>
-</tbody></table></div>
-<p>Bij een gasprijs van € 1,37 per m³. Vervang je maar een deel van het glas, dan zijn kosten en subsidie ongeveer naar rato.</p>
-<h2>Hr++, triple of vacuüm?</h2>
-<ul><li><strong>Kozijnen nog goed:</strong> kies hr++-glas. Het is net zo duur als gewoon dubbel glas.</li><li><strong>Nieuwe kozijnen:</strong> triple glas. Kozijnen met triple glas zijn zo'n 4,5% duurder dan met hr++, maar de subsidie is veel hoger.</li><li><strong>Monument of smal kozijn:</strong> vacuümglas isoleert als triple, maar is een stuk duurder.</li><li>Enkel glas raadt Milieu Centraal aan altijd te vervangen.</li></ul>
+<p class="lead">Hr++-glas vervangt het glas in kozijnen die nog goed zijn. Triple glas hoort bij nieuwe kozijnen.</p>
+<p><strong>Kort gezegd:</strong> hr++-glas in bestaande kozijnen kost € 4.400 tot € 7.000, afhankelijk van je woning. Een hoekwoning met 22 m² kost ongeveer € 4.700, na subsidie ongeveer € 4.150. Triple glas in nieuwe isolerende kozijnen kost € 19.000 tot € 28.000.</p>
+<h2>Kosten hr++-glas per woningtype</h2>${glasKost(HR_KOST)}
+<p>Gemiddelden van Milieu Centraal voor alle ramen in bestaande kozijnen, uitbesteed, in een standaardsituatie zonder meerwerk. Per woningtype hoort een gemiddelde glasoppervlakte. Alleen voor de hoekwoning noemt Milieu Centraal die oppervlakte: 22 m². De kosten per m² komen uit een kostenoverzicht van RVO (stand 1 januari 2026). De subsidie geldt voor één maatregel; wat dak, spouw, vloer en glas samen kosten, zie je bij <a href="/blog/huis-isoleren-kosten/">huis isoleren kosten</a>.</p>
+<p>Hr++-glas is net zo duur als gewoon dubbel glas. Er is geen reden om nieuw dubbel glas te nemen.</p>
+<p><strong>Niet in de prijs:</strong> natuurvriendelijk isoleren. Daarvoor noemt Milieu Centraal € 300 tot € 1.000, afhankelijk van je huis. Zwaarder glas betekent vaak ook nieuwe scharnieren. Dat staat niet als apart bedrag bij Milieu Centraal.</p>
+<p>De rekentool op deze site rekent hr++-glas met de hoekwoning: € 4.700, subsidie € 550 en € 90 besparing per jaar vanaf dubbel glas.</p>
+<h2>Besparing hr++-glas</h2>
+<p>Van dubbel glas naar hr++-glas, voor het hele huis, bij een gasprijs van € 1,37 per m³ (verwachting 2026–2040):</p>${glasBes(HR_DUBBEL)}
+<p>Van enkel glas naar hr++-glas:</p>${glasBes(HR_ENKEL)}
+<p>Vervang je niet alle ramen, bijvoorbeeld alleen de woonkamer en een deel van de slaapkamers, dan zijn kosten en subsidie volgens Milieu Centraal ongeveer de helft. De besparing is niet precies de helft, omdat de woonkamer vaker verwarmd wordt.</p>
+<p><strong>Terugverdientijd (onze rekensom):</strong> prijs min subsidie, gedeeld door de besparing per jaar. Tussen haakjes de tijd zonder subsidie.</p>${glasTv(HR_KOST, 'hr')}
+<p>Vanaf dubbel glas duurt het lang. Milieu Centraal noemt vervangen in verwarmde ruimtes toch zinvol, vanwege comfort en een lagere energierekening. In onverwarmde ruimtes is dubbel glas vervangen financieel alleen de moeite als je de kozijnen toch vernieuwt.</p>
+<h2>Wanneer de ruit of het kozijn niet past</h2>
+<ul><li><strong>Kozijnen nog goed en van hout:</strong> hr++-glas. Sponningen uitfrezen en glaslatten plaatsen kan vaak. Hr++-glas is ongeveer 24 mm dik, enkel glas 5 mm, gewoon dubbel glas 18 mm.</li><li><strong>Draaiend deel te dun:</strong> hr++ waar het past, en in het draaiende deel hr+ of hr. Die laatste twee krijgen geen ISDE en isoleren minder. Milieu Centraal raadt aan dat te beperken. Het kozijn van het raam dat open kan, vervangen kan ook.</li><li><strong>Kunststof, aluminium of staal:</strong> laat adviseren. Dubbel glas in kunststof of aluminium kan soms naar hr+ of hr++. Stalen kozijnen zijn soms te karakteristiek om te vervangen.</li><li><strong>Nergens hr++:</strong> kozijnen in verwarmde ruimtes vervangen, zeker als ze binnen 10 jaar toch aan de beurt zijn. Triple glas in nieuwe kozijnen krijgt een hogere subsidie.</li><li><strong>Monument of smal kozijn:</strong> vacuümglas is ongeveer 8 mm dik en isoleert volgens Milieu Centraal als triple (U-waarde 0,4 tot 0,7). Het kost ongeveer € 550 per m², inclusief plaatsing en btw. Voorzetramen, raamfolie of monumentenglas adviseert Milieu Centraal alleen als hr++ echt niet kan, bijvoorbeeld in een monument of een huurwoning. De besparing daarvan is vergelijkbaar met gewoon dubbel glas.</li><li><strong>Onverwarmde serre</strong> die je kunt afsluiten, grotendeels van glas, aan de zonkant: laat daar enkel glas zitten. Tussen huis en serre wel hr++. Verwarm je de serre, dan het enkele glas wel vervangen.</li><li><strong>Enkel glas</strong> in de rest van het huis, ook in een onverwarmde ruimte die aan een verwarmde kamer grenst: vervangen.</li></ul>
+<p>Per m² raam bespaar je ten opzichte van enkel glas volgens Milieu Centraal gemiddeld 14 m³ gas met vacuümglas in een bestaand kozijn of met triple glas in een nieuw kozijn, 12 m³ met hr++-glas in een bestaand kozijn en 9 m³ met gewoon dubbel glas. Dat is een gemiddelde van verwarmde en onverwarmde ruimtes. De U-waarde: hoe lager, hoe beter. Enkel glas is 5,8. Triple glas noemt Milieu Centraal 0,4 tot 0,9. Voor het hogere ISDE-bedrag eist RVO maximaal 0,7.</p>
+<h2>Triple glas in nieuwe kozijnen</h2>${glasKost(TR_KOST)}
+<p>In deze prijs zitten de nieuwe isolerende kozijnen. Die zijn volgens Milieu Centraal ongeveer 4,5 procent duurder met triple glas dan met hr++. De subsidie op triple glas in nieuwe kozijnen is bijna 4,5 keer zo hoog als die op hr++.</p>
+<p>Besparing als het hele huis nu dubbel glas heeft:</p>${glasBes(TR_DUBBEL)}
+<p>En als het hele huis nu enkel glas heeft:</p>${glasBes(TR_ENKEL)}
+<p><strong>Voorbeeld (onze rekensom), hoekwoning:</strong> (€ 20.000 − € 2.400) / € 155 = ${jaarTekst((20000 - 2400) / 155)} vanaf dubbel glas, en (€ 20.000 − € 2.400) / € 400 = ${jaarTekst((20000 - 2400) / 400)} vanaf enkel glas. De nieuwe kozijnen zitten in die € 20.000. Kies kozijnen met dubbele kierdichting en een U-waarde van maximaal 1,3. Bij aluminium of staal hoort een thermische onderbreking.</p>
+<p>Op het noorden is triple glas volgens Milieu Centraal de betere keuze: daar komt weinig zon binnen. Op oost, west en zuid laat hr++-glas iets meer zonnewarmte binnen in het voor- en naseizoen. In de zomer is buitenzonwering bij beide nodig.</p>
 <h2>ISDE-subsidie voor glas</h2>
 <div class="tbl"><table><thead><tr><th>Glas</th><th>2026</th><th>2027 (voorgenomen)</th></tr></thead><tbody>
-<tr><td>Hr++-glas (of triple/vacuüm zonder nieuwe kozijnen)</td><td>€ 25 per m²</td><td>€ 30 per m²</td></tr>
+<tr><td>Hr++-glas, of triple/vacuüm zonder nieuwe kozijnen</td><td>€ 25 per m²</td><td>€ 30 per m²</td></tr>
 <tr><td>Triple- of vacuümglas in nieuwe kozijnen</td><td>€ 111 per m²</td><td>€ 55 per m²</td></tr>
 </tbody></table></div>
-<ul><li>Minimaal 3 m², maximaal 45 m² glas.</li><li>Hr++: U-waarde maximaal 1,2. Triple en vacuüm: maximaal 0,7.</li><li>Je mag twee keer subsidie voor glas aanvragen, binnen 24 maanden na het eerste glas.</li><li>Triple glas in nieuwe kozijnen uiterlijk 31 december 2026 gekocht en in 2027 geplaatst? Dan geldt nog € 111 per m². Zie <a href="/isde-2027/">ISDE 2027</a>.</li></ul>
-<h2>Offertes</h2><ol class="steps"><li>Nodig minstens twee bedrijven uit voor advies bij je thuis.</li><li>Vraag of je kozijnen geschikt zijn voor het dikkere glas.</li><li>Laat meldcode en m² op de factuur zetten (zie de <a href="/subsidie-isde/">ISDE-voorwaarden</a>).</li></ol>
+<ul><li>Minimaal 3 m², subsidie over maximaal 45 m². Meet aan de binnenkant, inclusief het kozijn. Tel eerst op en rond het totaal vanaf 0,5 m² naar boven af.</li><li>Hr++: U-waarde maximaal 1,2. Triple en vacuüm voor het hogere bedrag: maximaal 0,7, én nieuwe kozijnen. Zonder nieuwe kozijnen geldt het bedrag van hr++.</li><li>Vacuümglas mét nieuwe kozijnen: het bedrag van triple, met meldcode overig.</li><li>Alleen glas dat oud glas, een oud paneel of een oude deur vervangt. Een nieuwe opening telt niet.</li><li>Je mag twee keer subsidie voor glas aanvragen, binnen 24 maanden na het eerste glas. De tweede keer moet er weer hr++, triple of vacuüm bij zitten.</li><li>Triple of vacuüm in nieuwe kozijnen uiterlijk 31 december 2026 gekocht en in 2027 geplaatst? Dan geldt nog € 111 per m². Zie <a href="/isde-2027/">ISDE 2027</a>.</li><li>Een tweede isolatiemaatregel, of een warmtepomp, zonneboiler of warmtenet, binnen 24 maanden verdubbelt het bedrag. Alleen ventileren ernaast verdubbelt niets.</li></ul>
+<p><strong>Voorbeeld (onze rekensom), hoekwoning, 22 m² hr++:</strong> 22 × € 25 = € 550. Dat is de subsidie in de tabel van Milieu Centraal. Met een tweede maatregel: 2 × € 550 = € 1.100.</p>
+<p>Alle bedragen staan op <a href="/subsidie-isde/">ISDE-subsidie 2026</a>. Reken een andere oppervlakte uit met <a href="/isde-subsidie-berekenen/">ISDE-subsidie berekenen</a>.</p>
+<h2>Offertes</h2><ol class="steps"><li>Nodig minstens twee bedrijven uit voor advies bij je thuis.</li><li>Vraag of de kozijnen het dikkere glas aankunnen, of de scharnieren vervangen moeten, en of er ventilatieroosters nodig zijn. Die zijn niet nodig bij balansventilatie.</li><li>Vraag glas met KIWA- of KOMO-keurmerk. Laat meldcode en m² op de factuur zetten (zie de <a href="/subsidie-isde/">ISDE-voorwaarden</a>).</li></ol>
 <p>Hr++-glas hoort bij het minimum dat Milieu Centraal noemt voor een all-electric warmtepomp, samen met dak-, vloer- en spouwisolatie. Op WarmtepompenMatch staan <a href="https://warmtepompenmatch.nl/is-mijn-huis-geschikt-voor-een-warmtepomp/">de isolatie-eisen voor een warmtepomp per bouwjaar</a>.</p>
-${matchCta}${src('glas', 'isdeIsolatie', 'isde2027')}${toolLinks('glas')}</article>`,
+${matchCta}${faqHtml(GLAS_FAQ)}
+<h2>Bronnen</h2>
+<ul class="src"><li><a href="${SOURCES.glas.url}" rel="noopener">${esc(SOURCES.glas.title)}</a></li>
+<li><a href="${SOURCES.isdeIsolatie.url}" rel="noopener">${esc(SOURCES.isdeIsolatie.title)}</a></li>
+<li><a href="${SOURCES.isde2027.url}" rel="noopener">${esc(SOURCES.isde2027.title)}</a></li></ul>
+${toolLinks('glas')}</article>`,
 };
 
 // ---- Statisch ----
