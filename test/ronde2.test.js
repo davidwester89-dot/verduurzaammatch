@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { isde, besparing, terugverdientijd, overzicht, sorteer, MET_CIJFERS, jaarTekst } from '../src/lib/rekenen.js';
 import { MAATREGELEN } from '../src/lib/maatregelen.js';
 import { match, voorlopig } from '../src/lib/match.js';
-import { icoon, PADEN } from '../src/lib/iconen.js';
+import { icoon, PADEN, woningIcoon } from '../src/lib/iconen.js';
 import { GIDSEN } from '../src/pages.mjs';
 execSync('node build.mjs', { stdio: 'ignore' });
 const r = (p) => readFileSync('dist' + p, 'utf8');
@@ -70,6 +70,33 @@ test('iconen: één set, inline, decoratief, geen externe requests', () => {
   const h = r('/verduurzaam-match/index.html');
   assert.equal((h.match(/<legend><svg class="ico"/g) || []).length, 5);
   assert.doesNotMatch(h, /<img[^>]+\.svg/); assert.ok(Object.keys(PADEN).length >= 20);
+});
+test('woningvraag: pictogram per type links van het label, radiowaarden gelijk', () => {
+  assert.throws(() => woningIcoon('appartement'));
+  const paden = ['tussen', 'hoek', 'twee', 'vrij', 'app'].map((id) => {
+    const svg = woningIcoon(id);
+    assert.match(svg, /^<svg class="ico woning" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"/);
+    assert.match(svg, /fill="none" stroke="currentColor" stroke-width="1\.8"/);
+    assert.doesNotMatch(svg, /fill="#[0-9a-f]/i);
+    return svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  });
+  assert.equal(new Set(paden).size, 5);
+  assert.ok(paden.every((p) => p !== PADEN.huis));
+  const h = r('/verduurzaam-match/index.html');
+  const woning = h.match(/<fieldset data-q="woning"[\s\S]*?<\/fieldset>/)[0];
+  for (const [value, label] of [['tussen', 'Tussenwoning'], ['hoek', 'Hoekwoning'], ['twee', '2-onder-1-kap'], ['vrij', 'Vrijstaand'], ['app', 'Appartement']]) {
+    assert.match(woning, new RegExp(`<label><input type="radio" name="woning" value="${value}" required><span class="woning-opt"><svg class="ico woning"[^>]*>[\\s\\S]*?</svg>${label}</span></label>`), value);
+  }
+  assert.equal((woning.match(/<svg class="ico woning"/g) || []).length, 5);
+  assert.match(woning, /<legend><svg class="ico" viewBox="0 0 24 24"/);
+  const bouwjaar = h.match(/<fieldset data-q="bouwjaar"[\s\S]*?<\/fieldset>/)[0];
+  assert.doesNotMatch(bouwjaar, /woning-opt|class="ico woning"/);
+  assert.match(bouwjaar, /<span>Voor 1975<\/span>/);
+  assert.match(h, /\.ico\.woning\{[^}]*width:28px;height:28px;[^}]*color:var\(--leaf\)/);
+  for (const p of ['/glasisolatie-kosten/index.html', '/besparing-berekenen/index.html', '/vergelijken/index.html']) {
+    const main = r(p).match(/<main\b[\s\S]*<\/main>/)[0];
+    assert.doesNotMatch(main, /class="ico woning"|class="woning-opt"/, p);
+  }
 });
 test('check stap voor stap: tussenadvies en vorige-knop in HTML, zonder JS alle vragen zichtbaar', () => {
   const h = r('/verduurzaam-match/index.html');

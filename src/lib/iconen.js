@@ -28,7 +28,20 @@ export const PADEN = {
   vink: '<path d="M4 12l5 5L20 6"/>',
   pijl: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   vraag: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+  // Woningtypen voor de quizopties. Zelfde lijnstijl; de optie toont ze op 28px via .ico.woning.
+  appartement: '<path d="M5 21.2V2.2h14V21.2H14.3V17.4H9.7V21.2H5"/><path d="M5 8.6h14M5 15h14"/><path d="M9.7 2.2V17.4M14.3 2.2V17.4"/>',
+  tussenwoning: '<path d="M1.2 8.2 6 14.2 12 6.2 18 14.2 22.8 8.2"/><path d="M1.2 8.2V21M6 14.2V21M18 14.2V21M22.8 8.2V21"/><path d="M1.2 21h21.6"/><path d="M10.7 21v-4.2h2.6V21"/>',
+  hoekwoning: '<path d="M1.2 8.2 5.8 14.2 13.2 6.2 20.6 14.2"/><path d="M1.2 8.2V21M5.8 14.2V21M20.6 14.2V21"/><path d="M1.2 21h19.4"/><path d="M14 21v-4.2h2.8V21"/>',
+  tweeonderkap: '<path d="M2 14 7.2 6.2 12 14 16.8 6.2 22 14"/><path d="M3.6 12.4V21h16.8V12.4"/><path d="M12 14V21"/><path d="M5.5 21v-3.8h2.4V21M16.1 21v-3.8h2.4V21"/>',
+  vrijstaand: '<path d="M4.2 12.6 12 4.4l7.8 8.2"/><path d="M6.4 11.8V21h11.2V11.8"/><path d="M9.2 21v-5.2h3.1V21"/><path d="M14.2 14h2.5v2.5h-2.5z"/><path d="M15.6 4.4h2M16.6 4.4v4.6"/>',
 };
+const WONING_ICOON = { tussen: 'tussenwoning', hoek: 'hoekwoning', twee: 'tweeonderkap', vrij: 'vrijstaand', app: 'appartement' };
+/** Pictogram links van een woningoptie. Zelfde svg als icoon(), klasse .ico.woning voor 28px. */
+export function woningIcoon(id) {
+  const naam = WONING_ICOON[id];
+  if (!naam) throw new Error(`Onbekend woningtype ${id}`);
+  return icoon(naam, 'ico woning');
+}
 /** Inline SVG, decoratief (aria-hidden). */
 export function icoon(naam, cls = 'ico') {
   const p = PADEN[naam];
