@@ -21,7 +21,7 @@ const CONSENT_UNLOCK_HTML = GA_ID ? CONSENT_UNLOCK : '';
 const scriptHashes = [CONSENT_BOOT, CONSENT_UNLOCK_HTML].filter(Boolean).map((s) => ` 'sha256-${sha256(s)}'`).join('');
 
 function consentDialog() {
-  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-text"><div class="consent-card"><h2 id="consent-title">Cookies</h2><p id="consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Meer over privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn essential" data-c="no">Alleen essentieel</button></div></div></div>
+  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-brand consent-title" aria-describedby="consent-text"><div class="consent-card"><p class="logo consent-brand" id="consent-brand">${LOGO}<span>${LOGO_TEXT}</span></p><h2 id="consent-title">Cookies</h2><p id="consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Meer over privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn essential" data-c="no">Alleen essentieel</button></div></div></div>
 <p class="consent-status sr" role="status"></p>`;
 }
 
