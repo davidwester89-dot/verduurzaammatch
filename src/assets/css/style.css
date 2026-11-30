@@ -229,8 +229,17 @@ main.full .report{margin:0;padding:24px 0 40px;border:0}
 @media(min-width:900px){.sec{padding:100px 0}}
 .sec.tint{background:var(--tint)}.sec.warm{background:var(--warm)}
 .wrap.narrow>*{max-width:780px}
-.wrap.narrow>.steps,.wrap.narrow>.grid{max-width:none}
+.wrap.narrow>.sec-blok{max-width:none}
+.wrap.narrow>.steps,.wrap.narrow>.grid,.sec-body>.steps,.sec-body>.grid{max-width:none}
+.sec-kop,.sec-body>*:not(.steps):not(.grid){max-width:780px}
+.sec-blok{min-width:0}
+.sec-blok+.sec-blok{margin-top:28px}
+.sec-kop{display:flex;flex-direction:row;align-items:center;gap:12px;min-width:0}
+.sec-pic{flex:0 0 auto;width:64px;height:64px;color:var(--teal-d);pointer-events:none}
+.sec-pic svg{display:block;width:100%;height:100%}
+.sec-body{min-width:0}
 .sec h2{border:0;padding:0;margin:1.4em 0 .5em;font-size:clamp(1.7rem,3.4vw,2.35rem)}
+.sec .sec-kop h2{margin:0;flex:1 1 auto;min-width:0;overflow-wrap:break-word}
 .sec .wrap>h2:first-child,.sec .sec-head h2{margin-top:0}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
 .eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--sun)}
@@ -294,7 +303,40 @@ footer .net li{max-width:100%;min-width:0}
 footer .net li a{color:#fff}
 footer .net li span{white-space:nowrap}
 footer.site .fine{color:#cfe3dc;border-top:1px solid rgba(255,255,255,.12);margin-top:24px;padding-top:20px;font-size:.95rem}
-@media(min-width:1040px){.wrap.narrow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:72px;align-items:start}.wrap.narrow>*{grid-column:2;max-width:none}.wrap.narrow>h2{grid-column:1;grid-row:span 3;margin-top:0;font-size:2.1rem;hyphens:manual;overflow-wrap:normal}.wrap.narrow>h2:not(:first-child),.wrap.narrow>h2:not(:first-child)+*{margin-top:48px}.wrap.narrow>.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){
+.sec-blok{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:72px;align-items:start}
+.sec-blok+.sec-blok{margin-top:48px}
+.sec-kop{position:sticky;top:88px;align-self:start;flex-direction:column;align-items:flex-start;gap:0}
+.sec-pic{order:2;width:160px;height:160px;align-self:center}
+.sec .sec-kop h2{margin:0 0 20px;font-size:2.1rem;hyphens:manual}
+.wrap.narrow .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@keyframes sec-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes sec-spin{to{transform:rotate(360deg)}}
+@keyframes sec-drop{0%{transform:translateY(-12px);opacity:0}20%{opacity:1}68%{transform:translateY(6px);opacity:1}100%{transform:translateY(12px);opacity:0}}
+@keyframes sec-fill{0%,100%{transform:scaleY(.42)}50%{transform:scaleY(1)}}
+@keyframes sec-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes sec-wave{0%,100%{opacity:.35}50%{opacity:1}}
+.sec-ico .ani-spin,.sec-ico .ani-pulse,.sec-ico .ani-fill{transform-box:fill-box;transform-origin:center}
+.sec-ico .ani-fill{transform-origin:center bottom}
+.ani-d1{animation-delay:.5s}
+.ani-d2{animation-delay:1s}
+@media (prefers-reduced-motion: no-preference) {
+.sec-ico .ani-float{animation:sec-float 5.5s ease-in-out infinite}
+.sec-ico .ani-spin{animation:sec-spin 22s linear infinite}
+.sec-ico .ani-drop{animation:sec-drop 3.6s ease-in infinite}
+.sec-ico .ani-fill{animation:sec-fill 3.8s ease-in-out infinite}
+.sec-ico .ani-pulse{animation:sec-pulse 4.2s ease-in-out infinite}
+.sec-ico .ani-wave{animation:sec-wave 4s ease-in-out infinite}
+}
+@media (prefers-reduced-motion: reduce) {
+.sec-ico .ani-float,
+.sec-ico .ani-spin,
+.sec-ico .ani-drop,
+.sec-ico .ani-fill,
+.sec-ico .ani-pulse,
+.sec-ico .ani-wave{animation:none}
+}
 nav.main a.nav-cta[aria-current]{background:var(--sun);color:#1b2a1f;box-shadow:inset 0 0 0 2px #fff}
 main:not(.full){background:linear-gradient(180deg,#eef6f1 0,#fff 440px)}
 .quiz{background:#fff;border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:2px var(--r) var(--r) 2px;padding:24px;max-width:900px;box-shadow:0 18px 40px -28px rgba(11,47,43,.35);font-family:var(--sans)}
