@@ -149,7 +149,7 @@ ${matchCta}${faqHtml(DAK_FAQ)}
 <li><a href="https://www.rvo.nl/subsidies-financiering/svve/verduurzamingsmaatregelen" rel="noopener">RVO – SVVE: verduurzamingsmaatregelen voor VvE's</a></li></ul>`,
   },
   {
-    slug: 'vloerisolatie-kosten', updated: '2026-11-30', checked: '2026-11-30', id: 'vloer', crumb: 'Vloerisolatie',
+    slug: 'vloerisolatie-kosten', updated: '2026-12-02', checked: '2026-11-30', id: 'vloer', crumb: 'Vloerisolatie',
     title: 'Vloerisolatie kosten: € 2.150 tot € 4.200',
     h1: 'Vloerisolatie kosten: € 2.150 tot € 4.200',
     description: 'Vloerisolatie kost € 2.150 tot € 4.200, afhankelijk van de woning. Met ISDE per m², besparing per jaar en wanneer de kruipruimte te laag is.',
@@ -164,7 +164,9 @@ ${matchCta}${faqHtml(DAK_FAQ)}
 <h2>Besparing per jaar</h2>
 <p>Milieu Centraal berekent deze besparing van geen naar goede vloerisolatie (Rd 3,5):</p>${vloerBesparing()}
 <p>Voor een huis met een hr-combiketel en een gasprijs van € 1,37 per m³ (de verwachte prijs voor 2026–2040). Zit er al wat isolatie, dan is de besparing kleiner dan in deze tabel.</p>
-<p><strong>Voorbeeld (onze rekensom):</strong> prijs min subsidie, gedeeld door de besparing per jaar.</p>
+<h2>Terugverdientijd vloerisolatie</h2>
+<p>Vloerisolatie verdien je in 11 tot 17 jaar terug. Bij een hoekwoning, 2-onder-1-kap of vrijstaand huis is dat ongeveer 11 jaar, bij een tussenwoning ruim 17 jaar. Dat komt uit onze rekensom met de bedragen hierboven: prijs min ISDE, gedeeld door de besparing per jaar. Zonder subsidie duurt het 1,5 tot 2,3 jaar langer.</p>
+<p><strong>Rekenvoorbeeld per woningtype:</strong> prijs min subsidie, gedeeld door de besparing per jaar.</p>
 <ul>${vloerTerug()}</ul>
 <p>Milieu Centraal vergelijkt de winst met 5 procent rente op een spaarrekening. Reken je eigen offerte door met <a href="/terugverdientijd-berekenen/?m=vloer">terugverdientijd berekenen</a>, of tel meerdere maatregelen op met <a href="/besparing-berekenen/">besparing berekenen</a>.</p>
 <h2>Wat zit er in de prijs, en wanneer kan het niet?</h2>

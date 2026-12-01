@@ -37,9 +37,11 @@ test('traffic 30-11: vloer en glas op het niveau van de andere kostengidsen, met
   for (const pad of ['/vloerisolatie-kosten/', '/glasisolatie-kosten/', '/dakisolatie-kosten/']) {
     assert.equal(STIJL_PADEN.has(pad), false, pad);
     const f = dateFields(html(pad));
-    assert.equal(f.visible, DAG, pad);
-    assert.equal(sm.get(pad), DAG, pad);
-    for (const d of [...f.ld, ...f.og]) assert.equal(d, DAG, pad + ' ' + d);
+    // Wk49 (push 2-12): vloer kreeg het blok 'Terugverdientijd vloerisolatie' en staat op 2026-12-02.
+    const dag = pad === '/vloerisolatie-kosten/' ? '2026-12-02' : DAG;
+    assert.equal(f.visible, dag, pad);
+    assert.equal(sm.get(pad), dag, pad);
+    for (const d of [...f.ld, ...f.og]) assert.equal(d, dag, pad + ' ' + d);
     assert.match(main(pad), /<a href="\/blog\/huis-isoleren-kosten\/">huis isoleren kosten<\/a>/);
     assert.ok(words(pad) >= 1000, pad + ' ' + words(pad));
   }
@@ -66,4 +68,15 @@ test('traffic 30-11: vloer en glas op het niveau van de andere kostengidsen, met
   assert.equal(sm.get('/gidsen/'), '2026-11-05');
   assert.equal(dateFields(html('/gidsen/')).visible, '2026-11-05');
   assert.doesNotMatch(vloer + glas, /Hanneke|Albertine|slimste/i);
+});
+
+test('wk49: vloer heeft een H2 terugverdientijd met direct antwoord, rekenvoorbeeld en link naar de rekenhulp', () => {
+  const vloer = main('/vloerisolatie-kosten/');
+  const m = vloer.match(/<h2>Terugverdientijd vloerisolatie<\/h2>\n<p>([^<]+)<\/p>/);
+  assert.ok(m, 'blok ontbreekt');
+  const n = m[1].split(/\s+/).filter(Boolean).length;
+  assert.ok(n >= 40 && n <= 60, 'direct antwoord ' + n + ' woorden');
+  const blok = vloer.split('<h2>Terugverdientijd vloerisolatie</h2>')[1].split('<h2>')[0];
+  assert.match(blok, /Hoekwoning: \(€ 2\.240 − € 280\) \/ € 180 = 10,9 jaar/);
+  assert.match(blok, /<a href="\/terugverdientijd-berekenen\/\?m=vloer">/);
 });
