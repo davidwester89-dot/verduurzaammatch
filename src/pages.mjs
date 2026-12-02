@@ -327,11 +327,12 @@ ${src('spouw', 'dak', 'vloer', 'glas', 'hybride', 'allelectric', 'zon', 'batteri
 const redactieArticle = (path, headline, og, datePublished, dateModified) => ({ '@context': 'https://schema.org', '@type': 'Article', headline, mainEntityOfPage: SITE.domain + path, image: `${SITE.domain}/og/${og}.png`, datePublished, dateModified, author: AUTHOR, publisher: ORG, inLanguage: 'nl' });
 const BYLINE = `<p class="src">Door ${SITE.owner}</p>`;
 export const subsidie = {
-  schema: [redactieArticle('/subsidie-isde/', 'ISDE-subsidie isolatie 2026', 'subsidie-isde', '2026-10-15', '2026-10-29')],
-  path: '/subsidie-isde/', title: 'ISDE-subsidie isolatie 2026: bedragen en voorwaarden', h1: 'ISDE-subsidie isolatie 2026', crumb: 'ISDE-subsidie', og: 'subsidie-isde', lastmod: '2026-10-29', stamp: { checked: '2026-10-26', updated: '2026-10-29' },
+  schema: [redactieArticle('/subsidie-isde/', 'ISDE-subsidie isolatie 2026', 'subsidie-isde', '2026-10-15', '2026-12-02')],
+  path: '/subsidie-isde/', title: 'ISDE-subsidie isolatie 2026: bedragen en voorwaarden', h1: 'ISDE-subsidie isolatie 2026', crumb: 'ISDE-subsidie', og: 'subsidie-isde', lastmod: '2026-12-02', stamp: { checked: '2026-10-26', updated: '2026-12-02' },
   description: 'ISDE-subsidie 2026 voor isolatie en glas: bedragen per m², de verdubbeling bij twee maatregelen, voorwaarden en hoe je aanvraagt. Bron: RVO.',
   body: `<article><h1>ISDE-subsidie isolatie 2026</h1>${img('subsidie-isde', 'Huis met een euroteken en een vinkje voor subsidie')}${BYLINE}
 <p class="lead">Met de ISDE krijg je als eigenaar-bewoner geld terug voor isolatie, een warmtepomp of een zonneboiler. Je vraagt het aan ná de installatie, binnen 24 maanden.</p>
+<p><strong>Kort gezegd:</strong> in 2026 krijg je voor isolatie een bedrag per m², bijvoorbeeld € 16,25 voor je dak en € 5,50 voor je vloer. Doe je binnen 24 maanden twee maatregelen, dan verdubbelt het isolatiebedrag. Een lucht-waterwarmtepomp levert minimaal € 500 op, een zonneboiler gemiddeld € 300 tot € 1.750. Alle bedragen komen van RVO.</p>
 <h2>Isolatie</h2>
 <p>Dit zijn de ISDE-bedragen van RVO voor isolatie die je in 2025 of later laat uitvoeren, dus ook in 2026.</p>
 <div class="tbl"><table><thead><tr><th>Maatregel</th><th>Per m²</th><th>Biobased bonus per m²</th><th>Oppervlak</th></tr></thead><tbody>
