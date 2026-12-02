@@ -349,3 +349,5 @@ table{background:#fff}
 
 /* Partnerzin per blok met partnerlinks (vervangt het label per knop) */
 .pnoot{font-size:.875rem;color:var(--muted);margin:6px 0 0}
+/* Amazon.nl-blok (2-12-2026): productlink + verplichte Amazon-zin */
+.amz{margin:16px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px}.amz p{margin:0}.amz a{overflow-wrap:anywhere}
