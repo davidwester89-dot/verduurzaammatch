@@ -1,5 +1,5 @@
-// Cookiemuur en Google Analytics 4. Doet niets als er geen Metings-ID is (data-ga op <body> ontbreekt).
-// gtag.js wordt pas geladen na "Accepteren". De muur staat in de layout; dit script bedient hem.
+// Cookiebanner en Google Analytics 4. Doet niets als er geen Metings-ID is (data-ga op <body> ontbreekt).
+// gtag.js wordt pas geladen na "Accepteren". De banner staat in de layout; dit script bedient hem.
 // Logica: ./lib/consent.js (getest).
 import { createConsent } from './lib/consent.js';
 
@@ -19,13 +19,13 @@ export const track = (name, params) => consent.track(name, params);
 const TOOLS = { '/verduurzaam-match/': 'verduurzaam_match' };
 
 const wall = document.getElementById('consent');
-const site = document.getElementById('site');
 let returnFocus = null;
 
 function lockPage(on) {
   document.documentElement.classList.toggle('consent-known', !on);
-  if (site) { if (on) site.setAttribute('inert', ''); else site.removeAttribute('inert'); }
+  // Banner, geen muur: niets wordt inert. Alleen ruimte onderaan zodat de footer bereikbaar blijft.
   if (wall) wall.hidden = !on;
+  if (on && wall) document.documentElement.style.setProperty('--consent-h', `${wall.offsetHeight}px`);
 }
 
 function close() {
@@ -62,26 +62,10 @@ function choose(ok) {
   close();
 }
 
-function focusables() {
-  return [...wall.querySelectorAll('a[href], button:not([disabled])')];
-}
-
 function onKey(e) {
-  if (!wall || wall.hidden) return;
-  if (e.key === 'Escape') {
-    // Eerste bezoek: niet sluiten zonder keuze. Na een keuze (opnieuw geopend) mag Escape wel.
-    if (consent.choice()) { e.preventDefault(); close(); }
-    return;
-  }
-  if (e.key !== 'Tab') return;
-  const f = focusables();
-  if (!f.length) return;
-  const first = f[0];
-  const last = f[f.length - 1];
-  const active = document.activeElement;
-  if (!wall.contains(active)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
-  if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
-  else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+  if (!wall || wall.hidden || e.key !== 'Escape') return;
+  // Opnieuw geopend (er is al een keuze): Escape sluit. Eerste bezoek: Escape doet niets; de banner blokkeert ook niets.
+  if (consent.choice()) { e.preventDefault(); close(); }
 }
 
 if (consent.enabled) {
@@ -94,6 +78,7 @@ if (consent.enabled) {
       if (b && wall.contains(b)) choose(b.dataset.c === 'yes');
     });
     document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', () => { if (!wall.hidden) document.documentElement.style.setProperty('--consent-h', `${wall.offsetHeight}px`); });
   }
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-consent-open], a[data-vendor], a[data-tool]');

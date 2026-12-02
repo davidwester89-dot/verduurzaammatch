@@ -16,13 +16,11 @@ function consentBoot() {
   const skew = 864e5;
   return `(function(){window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=gtag;gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',false);try{var k=${JSON.stringify(CONSENT_KEY)};var raw=null;try{raw=localStorage.getItem(k);}catch(e){}if(!raw){var m=document.cookie.match(/(?:^|; )${CONSENT_KEY}=([^;]*)/);if(m){try{raw=decodeURIComponent(m[1]);}catch(e2){raw=m[1];}}}if(raw){var c=JSON.parse(raw);var t=Date.parse(c&&c.date);var age=Date.now()-t;if(c&&c.v===${CONSENT_VERSION}&&(c.choice==='granted'||c.choice==='denied')&&isFinite(t)&&age<=${maxMs}&&t-Date.now()<=${skew})document.documentElement.classList.add('consent-known');}}catch(e){}})();`;
 }
-const CONSENT_UNLOCK = `(function(){if(!document.documentElement.classList.contains('consent-known'))return;var s=document.getElementById('site');if(s)s.removeAttribute('inert');})();`;
 const CONSENT_BOOT = GA_ID ? consentBoot() : '';
-const CONSENT_UNLOCK_HTML = GA_ID ? CONSENT_UNLOCK : '';
-const scriptHashes = [CONSENT_BOOT, CONSENT_UNLOCK_HTML].filter(Boolean).map((s) => ` 'sha256-${sha256(s)}'`).join('');
+const scriptHashes = [CONSENT_BOOT].filter(Boolean).map((s) => ` 'sha256-${sha256(s)}'`).join('');
 
 function consentDialog() {
-  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-brand consent-title" aria-describedby="consent-text"><div class="consent-card"><p class="logo consent-brand" id="consent-brand">${LOGO}<span>${LOGO_TEXT}</span></p><h2 id="consent-title">Cookies</h2><p id="consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Meer over privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn essential" data-c="no">Alleen essentieel</button></div></div></div>
+  return `<section class="consent" id="consent" aria-labelledby="consent-title" aria-describedby="consent-text"><div class="consent-in"><p id="consent-text"><strong id="consent-title">Cookies</strong> Mogen we bezoeken meten met Google Analytics? Zonder toestemming plaatsen we geen statistiekcookies. <a href="/privacy/#cookies">Meer over privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="no">Alleen essentieel</button><button type="button" class="consent-btn" data-c="yes">Accepteren</button></div></div></section>
 <p class="consent-status sr" role="status"></p>`;
 }
 
@@ -100,7 +98,7 @@ ${CONSENT_BOOT ? `<script>${CONSENT_BOOT}</script>` : ''}
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body${hasCta ? ' class="has-cta"' : ''}${GA_ID ? ` data-ga="${GA_ID}"` : ''}>
-<div id="site"${GA_ID ? ' inert' : ''}>
+<div id="site">
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="/">${LOGO}<span>${LOGO_TEXT}</span></a>
@@ -128,7 +126,6 @@ ${networkFooter()}
 </div></footer>
 ${hasCta ? `<a class="stickycta" href="/verduurzaam-match/" data-cta="sticky_check">Doe de check in 2 minuten</a>` : ''}
 </div>
-${CONSENT_UNLOCK_HTML ? `<script>${CONSENT_UNLOCK_HTML}</script>` : ''}
 ${GA_ID ? consentDialog() : ''}
 ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
 </body>

@@ -223,19 +223,13 @@ const render = (gaId) => execFileSync(process.execPath, ['--input-type=module', 
   process.stdout.write(layout(S.home) + '\\n@@@\\n' + layout(S.privacy));
 `], { env: { ...process.env, GA_ID: gaId }, cwd: new URL('..', import.meta.url) }).toString();
 
-test('cookiemuur in de layout: dialoog, twee knoppen, consent default denied, geen gtag.js', () => {
+test('cookiebanner in de layout: geen muur, twee gelijke knoppen, consent default denied, geen gtag.js', () => {
   const [home, privacy] = render(ID).split('\n@@@\n');
   assert.match(home, /class="needs-consent"/);
-  assert.match(home, /id="site" inert/);
-  assert.match(home, /role="dialog"/);
-  assert.match(home, /aria-modal="true"/);
-  assert.match(home, /aria-labelledby="consent-brand consent-title"/);
-  const dialog = home.slice(home.indexOf('id="consent"'), home.indexOf('class="consent-status"'));
-  const headerLogo = home.slice(home.indexOf('<header'), home.indexOf('</header>')).match(/<svg viewBox="0 0 40 40"[\s\S]*?<\/svg>/)[0];
-  assert.ok(dialog.includes(headerLogo), 'dialoog toont het headerlogo');
-  assert.match(dialog, /id="consent-brand"[\s\S]*Verduurzaam<b>Match<\/b>/);
-  assert.match(home, /<button type="button" class="consent-btn" data-c="yes">Accepteren<\/button>/);
-  assert.match(home, /<button type="button" class="consent-btn essential" data-c="no">Alleen essentieel<\/button>/);
+  assert.match(home, /<div id="site">/);
+  assert.doesNotMatch(home, /role="dialog"|aria-modal|\binert\b/);
+  assert.match(home, /<section class="consent" id="consent" aria-labelledby="consent-title"/);
+  assert.match(home, /<button type="button" class="consent-btn" data-c="no">Alleen essentieel<\/button><button type="button" class="consent-btn" data-c="yes">Accepteren<\/button>/);
   assert.match(home, /href="\/privacy\/#cookies"/);
   assert.doesNotMatch(home, /Weigeren/);
   assert.doesNotMatch(home, /gtag\/js/);
@@ -244,7 +238,7 @@ test('cookiemuur in de layout: dialoog, twee knoppen, consent default denied, ge
   assert.match(home, /ad_user_data:'denied'/);
   assert.match(home, /ad_personalization:'denied'/);
   assert.doesNotMatch(home, /analytics_storage:'granted'/);
-  assert.match(home, /\.consent-btn\{[^}]*min-height:48px[^}]*min-width:140px/);
+  assert.match(home, /\.consent \.consent-btn\{[^}]*min-height:48px/);
   assert.doesNotMatch(home, /consent-btn\[data-c=no\]\{background/);
   assert.doesNotMatch(home, /body\.has-consent\{[^}]*padding/);
   for (const body of home.matchAll(/<script>([\s\S]*?)<\/script>/g)) {

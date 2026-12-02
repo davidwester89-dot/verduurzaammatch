@@ -26,11 +26,10 @@ test('build: privacyblok, tabellen, menu-Escape, cookieknoppen', () => {
     assert.ok(!/consent-btn\[data-c=no\]\{background/.test(s), f + ': essentiële knop anders gestyled');
     assert.ok(!/body\.has-consent\{[^}]*padding/.test(s), f + ': consent mag de pagina niet omlaag duwen');
     if (s.includes('data-ga=')) {
-      assert.match(s, /role="dialog"/, f + ': dialoog');
-      assert.match(s, /aria-modal="true"/, f + ': aria-modal');
-      assert.match(s, /<button type="button" class="consent-btn" data-c="yes">Accepteren<\/button>/, f);
-      assert.match(s, /<button type="button" class="consent-btn essential" data-c="no">Alleen essentieel<\/button>/, f);
-      assert.match(s, /\.consent-btn\{[^}]*min-height:48px[^}]*min-width:140px/, f + ': gelijke knopmaat');
+      // Cookiebanner (2-12-2026), geen muur: geen dialoog, aria-modal of inert; beide knoppen dezelfde class en maat.
+      assert.ok(!/role="dialog"|aria-modal|\binert\b/.test(s), f + ': muur-markup');
+      assert.match(s, /<button type="button" class="consent-btn" data-c="no">Alleen essentieel<\/button><button type="button" class="consent-btn" data-c="yes">Accepteren<\/button>/, f);
+      assert.match(s, /\.consent \.consent-btn\{[^}]*min-height:48px/, f + ': gelijke knopmaat');
       assert.ok(!/\.consent-btn\.essential\{[^}]*(?:min-height|min-width|font-size|padding|display)/.test(s), f + ': essentiële knop wijkt in maat af');
     }
   }

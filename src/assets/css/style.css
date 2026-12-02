@@ -92,27 +92,21 @@ footer .net ul{display:flex;flex-wrap:wrap;gap:4px 22px}
 footer .net b{color:var(--sun)}
 /* Cookiemuur: vast over het hele scherm, geen padding die de pagina verschuift.
    Accepteren en Alleen essentieel even groot (AP: geen nudge). Merkkleur mag op Accepteren. */
-.consent{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,47,43,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+/* Cookiebanner (gedeeld ontwerp, alle Matchcheck-sites): onderaan, geen overlay, pagina blijft bruikbaar. "Alleen essentieel" (weigeren) en "Accepteren" even groot (min. 48px). */
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:80;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none}
 .consent[hidden]{display:none!important}
 html.consent-known .consent{display:none}
-html.needs-consent:not(.consent-known){overflow:hidden}
-html.needs-consent:not(.consent-known) #site{filter:blur(6px);pointer-events:none;user-select:none}
+.consent-in{pointer-events:auto;box-sizing:border-box;max-width:60rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 28px rgba(0,0,0,.2);padding:14px 16px}
+.consent-in p{flex:1 1 22rem;margin:0;font-size:.95rem;line-height:1.45;color:inherit}
+.consent-in a{color:var(--teal-d);font-weight:600}
+.consent-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:0 0 auto}
+.consent .consent-btn{box-sizing:border-box;width:100%;min-height:48px;min-width:9rem;margin:0;padding:10px 18px;border:2px solid var(--teal);border-radius:10px;background:var(--teal);color:#fff;font:inherit;font-weight:700;line-height:1.2;cursor:pointer}
+.consent .consent-btn:hover{background:var(--teal-d);border-color:var(--teal-d);color:#fff}
+.consent .consent-btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+html.needs-consent:not(.consent-known) body{padding-bottom:var(--consent-h,0px)}
+@media(max-width:599px){.consent-btns{flex:1 1 100%}.consent .consent-btn{min-width:0;padding:10px 8px;font-size:.95rem}}
+@media print{.consent{display:none!important}}
 html.needs-consent:not(.consent-known) .stickycta{display:none}
-.consent-card{width:min(560px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;color:var(--ink);border-radius:12px;border-top:6px solid var(--teal);box-shadow:0 18px 60px rgba(0,0,0,.3);padding:18px 24px 22px}
-.consent-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px;min-height:0;min-width:0;max-width:100%;padding:10px 12px;background:var(--teal-d);color:#fff;border-radius:8px}
-.consent-brand span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.consent-card h2{margin:0 0 8px;padding:0;border:0;font-size:1.15rem;line-height:1.2}
-.consent-card p{margin:0 0 18px}
-@media(max-width:480px){.consent-card{padding:14px 16px 18px}.consent-brand{gap:8px;padding:8px 10px;font-size:1.05rem}.consent-brand svg{width:30px;height:30px}}
-.consent-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:420px){.consent-btns{grid-template-columns:1fr}}
-.consent-btn{min-height:48px;min-width:140px;width:100%;padding:12px 16px;font-size:16px;font-weight:700;line-height:1.2;border-radius:4px;border:2px solid var(--teal);cursor:pointer;font-family:inherit}
-.consent-btn[data-c=yes]{background:var(--teal);color:#fff}
-.consent-btn.essential{background:#fff;color:var(--ink)}
-.consent-btn:hover,.consent-btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.consent-btn[data-c=yes]:hover{background:var(--teal-d)}
-.consent-btn.essential:hover{background:var(--mint)}
-.consent a{display:inline;padding:0}
 /* Mobiel menu: menuknop (details.menu) zoals de andere match-sites, i.p.v. een scrollstrook die links verbergt */
 header.site{position:relative}
 details.menu{display:none}
@@ -146,7 +140,7 @@ details.menu{flex:none}
 .report{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 .stickycta{display:none}
 @media(max-width:899px){.stickycta{display:flex;justify-content:center;align-items:center;position:fixed;left:10px;right:10px;bottom:10px;min-height:52px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:99px;font-size:17px;box-shadow:0 8px 24px rgba(10,40,30,.25);z-index:5}.stickycta:hover,.stickycta:focus{background:var(--teal-d);color:#fff}body.has-cta{padding-bottom:76px}}
-@media print{.stickycta,.report,.consent{display:none}html.needs-consent{overflow:visible}#site{filter:none!important;pointer-events:auto!important}}
+@media print{.stickycta,.report,.consent{display:none}}
 /* Ronde 2: iconen, rekentools, vergelijking, stap-voor-stap-check */
 .ico{width:22px;height:22px;flex:none;vertical-align:-4px;color:var(--teal)}
 .ico.h{width:36px;height:36px;vertical-align:-5px}.ico.big{width:40px;height:40px;margin-bottom:6px}
