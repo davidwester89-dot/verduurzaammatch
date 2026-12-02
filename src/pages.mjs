@@ -73,7 +73,7 @@ const VLOER_FAQ = [
 ];
 export const GIDSEN = [
   {
-    slug: 'spouwmuurisolatie-kosten', updated: '2026-12-08', checked: '2026-10-29', id: 'spouw', crumb: 'Spouwmuurisolatie',
+    slug: 'spouwmuurisolatie-kosten', updated: '2026-12-02', checked: '2026-10-29', id: 'spouw', crumb: 'Spouwmuurisolatie',
     title: 'Spouwmuurisolatie kosten 2026: per woningtype en m²',
     h1: 'Spouwmuurisolatie kosten 2026: per woningtype en m²',
     description: 'Wat kost spouwmuurisolatie in 2026? Kosten per woningtype en per m², ISDE-subsidie, terugverdientijd en wanneer je een vleermuizenonderzoek nodig hebt.',
@@ -114,7 +114,7 @@ ${matchCta}${faqHtml(SPOUW_FAQ)}
 <li><a href="https://www.volkshuisvestingnederland.nl/actueel/nieuws/2025/07/21/meer-duidelijkheid-over-isoleren-spouwmuren-door-afspraken-rijk-provincies-en-gemeenten" rel="noopener">Rijksoverheid (Volkshuisvesting Nederland) – Meer duidelijkheid over isoleren spouwmuren</a></li></ul>`,
   },
   {
-    slug: 'dakisolatie-kosten', updated: '2026-12-08', checked: '2026-11-02', id: 'dak', crumb: 'Dakisolatie',
+    slug: 'dakisolatie-kosten', updated: '2026-12-02', checked: '2026-11-02', id: 'dak', crumb: 'Dakisolatie',
     title: 'Dakisolatie kosten 2026: schuin dak, plat dak, zoldervloer',
     h1: 'Dakisolatie kosten: prijzen, subsidie en terugverdientijd',
     description: 'Dakisolatie kosten per woningtype: schuin dak, plat dak en zoldervloer. Met ISDE-subsidie, besparing en terugverdientijd. Bron: Milieu Centraal en RVO.',

@@ -13,7 +13,7 @@ test('techronde 19-11: bronpagina\'s dragen pushdatum 2026-11-25, /blog/ houdt z
   const sm = readSitemap('dist');
   for (const pad of ['/blog/isolatie-offertes-vergelijken/', '/blog/huis-isoleren-kosten/', '/spouwmuurisolatie-kosten/']) {
     const f = dateFields(html(pad));
-    // Golf 1 (push 8-12) geeft spouw een eigen bodywijziging; laagongevoelig: minstens 25-11 en overal gelijk.
+    // Golf 1 (push 2-12) geeft spouw een eigen bodywijziging; laagongevoelig: minstens 25-11 en overal gelijk.
     const dag = pad === '/spouwmuurisolatie-kosten/' ? f.visible : '2026-11-25';
     assert.ok(dag >= '2026-11-25', pad + ': ' + dag);
     assert.equal(f.visible, dag, pad + ': zichtbaar');

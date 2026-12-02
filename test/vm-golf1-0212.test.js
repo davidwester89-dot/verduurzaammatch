@@ -1,4 +1,4 @@
-// AEO + CRO Golf 1 (push di 8-12-2026): alleen spouw- en dakisolatie. Direct antwoord onder de H1 en een note-CTA ernaast.
+// AEO + CRO Golf 1 (push wo 2-12-2026): alleen spouw- en dakisolatie. Direct antwoord onder de H1 en een note-CTA ernaast.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
@@ -8,7 +8,7 @@ import { dateFields, readSitemap } from '../scripts/l7check.mjs';
 execSync('node build.mjs', { stdio: 'ignore' });
 const html = (pad) => readFileSync('dist' + pad + 'index.html', 'utf8');
 const main = (pad) => { const h = html(pad); return h.slice(h.indexOf('<main'), h.indexOf('</main>')); };
-const GOLF1 = '2026-12-08';
+const GOLF1 = '2026-12-02';
 
 test('golf 1: spouw en dak hebben een direct antwoord van 40 tot 60 woorden en een note-CTA naar match en ISDE-rekenhulp', () => {
   for (const [pad, label] of [['/spouwmuurisolatie-kosten/', 'Direct checken'], ['/dakisolatie-kosten/', 'Direct rekenen of kiezen']]) {
@@ -28,7 +28,7 @@ test('golf 1: spouw en dak hebben een direct antwoord van 40 tot 60 woorden en e
   assert.match(main('/dakisolatie-kosten/'), /€ 6\.000 tot € 10\.000[\s\S]*€ 3\.100 tot € 5\.500[\s\S]*€ 17\.000 tot € 40\.000[\s\S]*€ 16,25 per m²/);
 });
 
-test('golf 1: alleen spouw en dak gaan naar 2026-12-08; vloer, glas, zonneboiler en hubs blijven staan', () => {
+test('golf 1: alleen spouw en dak gaan naar 2026-12-02; vloer, glas, zonneboiler en hubs blijven staan', () => {
   const sm = readSitemap('dist');
   for (const pad of ['/spouwmuurisolatie-kosten/', '/dakisolatie-kosten/']) {
     const f = dateFields(html(pad));
