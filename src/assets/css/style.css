@@ -353,3 +353,6 @@ ul.src li,article ul li,.wrap>ul>li{margin:0}ul.src li>a,article ul li>a:only-ch
 footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}table a{padding:12px 0;margin:-12px 0}
 .crumbs a{min-height:44px;line-height:44px}
 }
+
+/* Conversie-design (2-12-2026): op mobiel geen hero-illustratie, de keuzehulp staat direct in beeld */
+@media(max-width:699px){.hero-art{display:none}}
