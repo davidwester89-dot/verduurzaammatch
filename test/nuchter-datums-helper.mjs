@@ -11,7 +11,7 @@ export const STIJL_PADEN = new Set([
   "/blog/isde-isolatie-aanvragen/",
   "/blog/warmtepomp-of-isolatie-eerst/",
   "/blog/zonnepanelen-kosten-2026/",
-  "/subsidie-isde/",
   "/vergelijken/"
 ]);
-export const revisieDatum = (pad, vorige) => STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
+// /subsidie-isde/ kreeg op 2-12 een eigen bodywijziging (direct antwoord, plan verkeer); zie test/tech-2910.test.js.
+export const revisieDatum = (pad, vorige) => pad === '/subsidie-isde/' ? '2026-12-02' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
