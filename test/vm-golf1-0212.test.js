@@ -1,0 +1,43 @@
+// AEO + CRO Golf 1 (push wo 2-12-2026): alleen spouw- en dakisolatie. Direct antwoord onder de H1 en een note-CTA ernaast.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { dateFields, readSitemap } from '../scripts/l7check.mjs';
+
+execSync('node build.mjs', { stdio: 'ignore' });
+const html = (pad) => readFileSync('dist' + pad + 'index.html', 'utf8');
+const main = (pad) => { const h = html(pad); return h.slice(h.indexOf('<main'), h.indexOf('</main>')); };
+const GOLF1 = '2026-12-02';
+
+test('golf 1: spouw en dak hebben een direct antwoord van 40 tot 60 woorden en een note-CTA naar match en ISDE-rekenhulp', () => {
+  for (const [pad, label] of [['/spouwmuurisolatie-kosten/', 'Direct checken'], ['/dakisolatie-kosten/', 'Direct rekenen of kiezen']]) {
+    const m = main(pad);
+    const lead = m.match(/<p class="lead">([^<]+)<\/p>/);
+    assert.ok(lead, pad + ': lead');
+    const n = lead[1].split(/\s+/).filter(Boolean).length;
+    assert.ok(n >= 40 && n <= 60, pad + ': ' + n + ' woorden');
+    const note = m.match(/<p class="lead">[^<]+<\/p>\n<p class="note"><strong>([^<]+):<\/strong>([\s\S]*?)<\/p>/);
+    assert.ok(note, pad + ': note-CTA direct onder het lead');
+    assert.equal(note[1], label);
+    assert.match(note[2], /<a href="\/verduurzaam-match\/">/);
+    assert.match(note[2], /<a href="\/isde-subsidie-berekenen\/">/);
+    assert.doesNotMatch(note[2], /https?:\/\//, pad + ': geen externe of affiliate-link in de CTA');
+  }
+  assert.match(main('/spouwmuurisolatie-kosten/'), /€ 800 tot € 2\.700[\s\S]*€ 200 tot € 700[\s\S]*€ 240 tot € 800/);
+  assert.match(main('/dakisolatie-kosten/'), /€ 6\.000 tot € 10\.000[\s\S]*€ 3\.100 tot € 5\.500[\s\S]*€ 17\.000 tot € 40\.000[\s\S]*€ 16,25 per m²/);
+});
+
+test('golf 1: alleen spouw en dak gaan naar 2026-12-02; vloer, glas, zonneboiler en hubs blijven staan', () => {
+  const sm = readSitemap('dist');
+  for (const pad of ['/spouwmuurisolatie-kosten/', '/dakisolatie-kosten/']) {
+    const f = dateFields(html(pad));
+    assert.equal(f.visible, GOLF1, pad);
+    assert.equal(sm.get(pad), GOLF1, pad);
+    for (const d of [...f.ld, ...f.og]) assert.equal(d, GOLF1, pad + ' ' + d);
+  }
+  assert.equal(sm.get('/vloerisolatie-kosten/'), '2026-12-02');
+  assert.equal(sm.get('/glasisolatie-kosten/'), '2026-11-30');
+  assert.equal(sm.get('/blog/zonneboiler-kosten/'), '2026-11-30');
+  assert.equal(sm.get('/gidsen/'), '2026-11-05');
+});

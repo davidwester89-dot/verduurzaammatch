@@ -38,7 +38,10 @@ test('traffic 30-11: vloer en glas op het niveau van de andere kostengidsen, met
     assert.equal(STIJL_PADEN.has(pad), false, pad);
     const f = dateFields(html(pad));
     // Wk49 (push 2-12): vloer kreeg het blok 'Terugverdientijd vloerisolatie' en staat op 2026-12-02.
-    const dag = pad === '/vloerisolatie-kosten/' ? '2026-12-02' : DAG;
+    // Golf 1 (push 2-12): dak krijgt een eigen bodywijziging. Laagongevoelig: de datum is minstens de basis en overal gelijk.
+    const basis = pad === '/vloerisolatie-kosten/' ? '2026-12-02' : DAG;
+    const dag = pad === '/dakisolatie-kosten/' ? f.visible : basis;
+    assert.ok(dag >= basis, pad + ' ' + dag);
     assert.equal(f.visible, dag, pad);
     assert.equal(sm.get(pad), dag, pad);
     for (const d of [...f.ld, ...f.og]) assert.equal(d, dag, pad + ' ' + d);
