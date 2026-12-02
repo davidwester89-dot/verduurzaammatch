@@ -351,3 +351,11 @@ table{background:#fff}
 .pnoot{font-size:.875rem;color:var(--muted);margin:6px 0 0}
 /* Amazon.nl-blok (2-12-2026): productlink + verplichte Amazon-zin */
 .amz{margin:16px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px}.amz p{margin:0}.amz a{overflow-wrap:anywhere}
+/* Tapdoelen op touchschermen minimaal 44x44 px (mobiel-optimalisatie 2-12-2026). Alleen layout. */
+@media (pointer:coarse){
+.report a,.tools li>a,.wrap>p>a:only-child,.sec>p>a:only-child{display:inline-block;padding:12px 0;margin:-12px 0}
+.src a{padding:12px 0}
+ul.src li,article ul li,.wrap>ul>li{margin:0}ul.src li>a,article ul li>a:only-child,.wrap>ul>li>a:only-child,.tools li>a{display:block;padding:10px 0;margin:0}
+footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}table a{padding:12px 0;margin:-12px 0}
+.crumbs a{min-height:44px;line-height:44px}
+}
