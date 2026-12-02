@@ -73,13 +73,15 @@ const VLOER_FAQ = [
 ];
 export const GIDSEN = [
   {
-    slug: 'spouwmuurisolatie-kosten', updated: '2026-11-25', checked: '2026-10-29', id: 'spouw', crumb: 'Spouwmuurisolatie',
+    slug: 'spouwmuurisolatie-kosten', updated: '2026-12-08', checked: '2026-10-29', id: 'spouw', crumb: 'Spouwmuurisolatie',
     title: 'Spouwmuurisolatie kosten 2026: per woningtype en m²',
     h1: 'Spouwmuurisolatie kosten 2026: per woningtype en m²',
     description: 'Wat kost spouwmuurisolatie in 2026? Kosten per woningtype en per m², ISDE-subsidie, terugverdientijd en wanneer je een vleermuizenonderzoek nodig hebt.',
     alt: 'Doorsnede van een spouwmuur die wordt gevuld met isolatiemateriaal',
     faq: SPOUW_FAQ,
-    body: () => `<p class="lead">Een isolatiebedrijf blaast via kleine gaatjes in de voegen isolatie in de spouw. Klaar in één dag, zonder rommel binnen.</p>
+    body: () => `<p class="lead">Spouwmuurisolatie kost volgens Milieu Centraal € 800 tot € 2.700, afhankelijk van je woningtype. De ISDE-subsidie is € 200 tot € 700: € 5,25 per m², dubbel bij een tweede maatregel. Je bespaart € 240 tot € 800 per jaar en hebt het met subsidie in ongeveer 2,5 jaar terugverdiend.</p>
+<p class="note"><strong>Direct checken:</strong> is spouwmuurisolatie de beste eerste stap voor jouw huis? <a href="/verduurzaam-match/">Doe de VerduurzaamMatch</a> of reken je subsidie uit met <a href="/isde-subsidie-berekenen/">ISDE-subsidie berekenen</a>.</p>
+<p>Een isolatiebedrijf blaast via kleine gaatjes in de voegen isolatie in de spouw. Klaar in één dag, zonder rommel binnen.</p>
 <h2>Kosten per woningtype</h2>${spouwKosten()}
 <p>Milieu Centraal geeft gemiddelden voor uitbesteed werk in een standaardsituatie, zonder meerwerk, en baseert de prijs op een kostenoverzicht van RVO (stand 1 januari 2026). Per woningtype hoort daar een gemiddelde gevelgrootte bij. Voor een appartement is er geen apart bedrag.</p><p>Verbeterjehuis legt de spouwmuurisolatie bij een appartement bij de VvE.</p>
 <p>De subsidie in de tabel geldt voor één maatregel; wat meerdere maatregelen samen kosten, zie je bij <a href="/blog/huis-isoleren-kosten/">huis isoleren kosten</a>. Laat je binnen 24 maanden ook je <a href="/vloerisolatie-kosten/">vloer</a> of <a href="/dakisolatie-kosten/">dak</a> isoleren, dan verdubbelt hij: bij een hoekwoning € 900 in plaats van € 450 (onze rekensom).</p>
@@ -112,14 +114,15 @@ ${matchCta}${faqHtml(SPOUW_FAQ)}
 <li><a href="https://www.volkshuisvestingnederland.nl/actueel/nieuws/2025/07/21/meer-duidelijkheid-over-isoleren-spouwmuren-door-afspraken-rijk-provincies-en-gemeenten" rel="noopener">Rijksoverheid (Volkshuisvesting Nederland) – Meer duidelijkheid over isoleren spouwmuren</a></li></ul>`,
   },
   {
-    slug: 'dakisolatie-kosten', updated: '2026-11-30', checked: '2026-11-02', id: 'dak', crumb: 'Dakisolatie',
+    slug: 'dakisolatie-kosten', updated: '2026-12-08', checked: '2026-11-02', id: 'dak', crumb: 'Dakisolatie',
     title: 'Dakisolatie kosten 2026: schuin dak, plat dak, zoldervloer',
     h1: 'Dakisolatie kosten: prijzen, subsidie en terugverdientijd',
     description: 'Dakisolatie kosten per woningtype: schuin dak, plat dak en zoldervloer. Met ISDE-subsidie, besparing en terugverdientijd. Bron: Milieu Centraal en RVO.',
     alt: 'Schuin dak met een dikke laag isolatie onder de pannen',
     faq: DAK_FAQ,
-    body: () => `<p class="lead">Warmte stijgt op. Zonder goede dakisolatie verdwijnt een groot deel via het dak.</p>
-<p><strong>Kort gezegd:</strong> Milieu Centraal rekent voor een schuin dak laten isoleren € 6.000 tot € 10.000, afhankelijk van je woning. Een plat dak met nieuwe dakbedekking kost € 17.000 tot € 40.000, een zoldervloer € 3.100 tot € 5.500. De ISDE is € 16,25 per m² dak.</p>
+    body: () => `<p class="lead">Een schuin dak isoleren kost volgens Milieu Centraal € 6.000 tot € 10.000, een zoldervloer € 3.100 tot € 5.500 en een plat dak met nieuwe dakbedekking € 17.000 tot € 40.000. De ISDE is € 16,25 per m² dak. Een schuin dak bespaart € 460 tot € 750 per jaar, met subsidie terug in 11 tot 12 jaar.</p>
+<p class="note"><strong>Direct rekenen of kiezen:</strong> reken je subsidie uit met <a href="/isde-subsidie-berekenen/">ISDE-subsidie berekenen</a>, of kijk met de <a href="/verduurzaam-match/">VerduurzaamMatch</a> of het dak de beste eerste stap is voor jouw huis.</p>
+<p>Warmte stijgt op. Zonder goede dakisolatie verdwijnt een groot deel via het dak.</p>
 <h2>Kosten per soort dak</h2>${dakKosten()}
 <p>Gemiddelden van Milieu Centraal voor uitbesteed werk in een standaardsituatie, zonder meerwerk. Milieu Centraal rekent per woningtype met een gemiddelde grootte en baseert de kosten per m² op een kostenoverzicht van RVO (stand 1 januari 2026). De subsidie geldt voor één maatregel; wat dak, spouw, vloer en glas samen kosten, zie je bij <a href="/blog/huis-isoleren-kosten/">huis isoleren kosten</a>. Bij een plat dak zitten de kosten vooral in het nieuwe dak: het isolatiemateriaal aanbrengen is maar 25 procent van het totaal. Een plat dak van 16 m² boven een leefruimte, vaak een uitbouw, kost € 5.500.</p>
 <p><strong>Niet in de prijs:</strong> natuurvriendelijk isoleren. Daarvoor noemt Milieu Centraal € 300 tot € 1.000, afhankelijk van je huis.</p>

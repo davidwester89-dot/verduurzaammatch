@@ -13,9 +13,12 @@ test('techronde 19-11: bronpagina\'s dragen pushdatum 2026-11-25, /blog/ houdt z
   const sm = readSitemap('dist');
   for (const pad of ['/blog/isolatie-offertes-vergelijken/', '/blog/huis-isoleren-kosten/', '/spouwmuurisolatie-kosten/']) {
     const f = dateFields(html(pad));
-    assert.equal(f.visible, '2026-11-25', pad + ': zichtbaar');
-    assert.equal(sm.get(pad), '2026-11-25', pad + ': sitemap');
-    for (const d of [...f.ld, ...f.og]) assert.equal(d, '2026-11-25', pad + ': dateModified');
+    // Golf 1 (push 8-12) geeft spouw een eigen bodywijziging; laagongevoelig: minstens 25-11 en overal gelijk.
+    const dag = pad === '/spouwmuurisolatie-kosten/' ? f.visible : '2026-11-25';
+    assert.ok(dag >= '2026-11-25', pad + ': ' + dag);
+    assert.equal(f.visible, dag, pad + ': zichtbaar');
+    assert.equal(sm.get(pad), dag, pad + ': sitemap');
+    for (const d of [...f.ld, ...f.og]) assert.equal(d, dag, pad + ': dateModified');
   }
   // /blog/ volgt de eigen kaarttekst, niet een bronpagina-update. Nieuwste publicatie blijft 26-11; de kaarttitels/meta's
   // zijn op 30-11 eigen body (huis-verduurzamen en zonneboiler), dus de hubdatum is die pushdatum.
