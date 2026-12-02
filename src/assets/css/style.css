@@ -392,3 +392,6 @@ footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}table a{p
 .ov{overflow-x:auto}.ov-t th,.ov-t td{vertical-align:middle}.ov-t th[scope=row]{white-space:nowrap}
 .btn.sm{min-height:44px;padding:8px 16px;font-size:.95rem;white-space:nowrap;box-shadow:none}
 @media(max-width:699px){.ov-t thead{display:none}.ov-t,.ov-t tbody,.ov-t tr,.ov-t th,.ov-t td{display:block}.ov-t tr{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:#fff}.ov-t th[scope=row]{white-space:normal;border:0;padding:0 0 6px;font-size:1.05rem}.ov-t td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px}.ov-t td[data-l]::before{content:attr(data-l);color:var(--muted)}.ov-t td:last-child{padding-top:10px}.ov-t td:last-child .btn{width:100%}}
+
+/* Partnertag: label "Official Partner" (3-12) */
+.ptag::before{content:"Official";margin-right:.25em}
