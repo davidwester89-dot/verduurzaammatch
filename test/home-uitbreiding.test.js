@@ -16,5 +16,7 @@ test('home: uitgebreid, ISDE 2027 als voorgenomen (RVO), FAQ zichtbaar + FAQPage
   assert.ok(faq && faq.mainEntity.length === 4);
   for (const q of faq.mainEntity) assert.ok(main.includes(q.name), q.name);
   for (const p of ['/blog/huis-verduurzamen-waar-beginnen/', '/subsidie-isde/', '/isde-2027/', '/blog/energiebespaarlening-warmtefonds/', '/zonnepanelen-na-2027/', '/besparing-berekenen/', '/terugverdientijd-berekenen/', '/verduurzaam-match/']) assert.ok(main.includes(`href="${p}"`), p);
-  assert.ok(!/partnerlink|sponsored/.test(main));
+  // 2-12: home heeft offerteknoppen (stappen + overzicht). Partnerlinks staan alleen in offerteblokken, elk met de partnerzin.
+  assert.ok(!/partnerlink/.test(main.replace(/<p class="pnoot">[^<]*<\/p>/g, '')));
+  assert.equal((main.match(/class="pnoot"/g) || []).length, 2);
 });

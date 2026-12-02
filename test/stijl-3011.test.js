@@ -13,7 +13,8 @@ const title = (pad) => html(pad).match(/<title>([^<]*)<\/title>/)[1];
 const meta = (pad) => html(pad).match(/<meta name="description" content="([^"]*)"/)[1];
 
 const DAG = '2026-11-30';
-const GEWIJZIGD = ['/', '/blog/huis-verduurzamen-waar-beginnen/', '/blog/zonneboiler-kosten/', '/blog/'];
+// '/' is op 2-12 opnieuw herzien (homevolgorde zoals BoekhoudMatch); die datum test home-volgorde-0212.
+const GEWIJZIGD = ['/blog/huis-verduurzamen-waar-beginnen/', '/blog/zonneboiler-kosten/', '/blog/'];
 
 test('stijl 30-11: title en meta, zonder hype of een dode "hierboven"', () => {
   const hv = '/blog/huis-verduurzamen-waar-beginnen/';
