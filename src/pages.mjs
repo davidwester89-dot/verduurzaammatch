@@ -6,6 +6,7 @@ import { toolLinks } from './tools.mjs';
 import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten } from './privacy-avg.mjs';
 import { PARTNERLINKS, AANBIEDERS, partnerUrl, uitgaand, metNoot } from './lib/partnerlinks.js';
 import { amazonBlok } from './amazon.mjs';
+import { leadCta, privacyOffertes } from './offerte.mjs';
 import { HERO_ART } from './hero-art.mjs';
 import { jaarTekst } from './lib/rekenen.js';
 const ICOON_VRAAG = { woning: 'huis', bouwjaar: 'kalender', label: 'label', budget: 'euro', doel: 'doel' };
@@ -226,7 +227,7 @@ export const gidsPages = GIDSEN.map((g) => ({
   article: { date: '2026-10-15', updated: g.updated }, stamp: { checked: g.checked || CHECKED, updated: g.updated },
   schema: [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, image: `${SITE.domain}/og/${g.slug}.png`, datePublished: '2026-10-15', dateModified: g.updated, author: AUTHOR, publisher: ORG, inLanguage: 'nl' }]
     .concat(g.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
-  body: `<article><h1>${esc(g.h1)}</h1>${img(g.slug, g.alt)}<p class="src">Door ${SITE.owner} · 15 oktober 2026</p>${g.body()}${offerteGids(g.id, g.crumb)}<p>Weet je nog niet welke stap eerst? Lees <a href="/blog/huis-verduurzamen-waar-beginnen/">Huis verduurzamen: welke maatregel eerst?</a></p>${toolLinks(g.id)}</article>`,
+  body: `<article><h1>${esc(g.h1)}</h1>${img(g.slug, g.alt)}<p class="src">Door ${SITE.owner} · 15 oktober 2026</p>${g.body()}${leadCta(g.id, `gids_${g.id}`)}${offerteGids(g.id, g.crumb)}<p>Weet je nog niet welke stap eerst? Lees <a href="/blog/huis-verduurzamen-waar-beginnen/">Huis verduurzamen: welke maatregel eerst?</a></p>${toolLinks(g.id)}</article>`,
 }));
 
 export const gidsHub = {
@@ -558,6 +559,7 @@ export const privacy = {
 <h3>Welke cookies en opslag?</h3>${cookieTabel(GA_ID || 'G-RE5YBMSK4D', 'vm-consent')}
 <h2>Links naar aanbieders</h2><p>Klik je door naar een aanbieder of vraag je daar een offerte aan, dan geldt de privacyverklaring van die aanbieder.</p>
 ${partnerNetwerk(SITE.name, PARTNERLINKS)}
+${privacyOffertes()}
 ${grondslag()}
 ${doorgifte()}
 ${bewaartermijnen(14)}
@@ -580,3 +582,5 @@ export const notfound = {
   description: 'Deze pagina bestaat niet.',
   body: `<h1>Deze pagina bestaat niet</h1><div class="actions"><a class="btn sun" href="/verduurzaam-match/">Doe de match</a><a class="btn ghost" href="/gidsen/">Naar de gidsen</a><a class="btn ghost" href="/">Homepage</a></div>`,
 };
+// Offerteblok (offertemodule) op de glasgids; leeg zolang er geen offertepartner actief is.
+glasisolatie.body = glasisolatie.body.replace(/<\/article>$/, `${leadCta('glas', 'gids_glas')}</article>`);

@@ -5,10 +5,12 @@ import { layout, SITE } from './src/layout.mjs';
 import * as P from './src/pages.mjs';
 import { blogHub, blogPages } from './src/blog.mjs';
 import { toolPages } from './src/tools.mjs';
+import { offertePages } from './src/offerte.mjs';
+import { LEADS, ROUTING, LEADS_PREVIEW } from './src/leads.config.mjs';
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
 const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, s); };
-export const pages = [P.home, P.quiz, P.subsidie, P.isde2027, P.glasisolatie, P.gidsHub, ...P.gidsPages, blogHub, ...blogPages, ...toolPages, P.over, P.bronnen, P.privacy, P.disclaimer, P.notfound].map(nuchterDatum);
+export const pages = [P.home, P.quiz, P.subsidie, P.isde2027, P.glasisolatie, P.gidsHub, ...P.gidsPages, blogHub, ...blogPages, ...toolPages, ...offertePages, P.over, P.bronnen, P.privacy, P.disclaimer, P.notfound].map(nuchterDatum);
 // GitHub Pages kent geen server-side 301: oude URL's krijgen een doorverwijspagina (meta refresh 0 + canonical + noindex), buiten de sitemap.
 export const REDIRECTS = [
   ['/thuisbatterij-terugverdienen/', 'https://thuisaccumatch.nl/thuisaccu-terugverdientijd/', 'Thuisaccu terugverdientijd op ThuisaccuMatch'],
@@ -31,8 +33,15 @@ const redirectHtml = (to, label) => `<!doctype html>
 `;
 for (const [from, to, label] of REDIRECTS) write(join(OUT, from, 'index.html'), redirectHtml(to, label));
 for (const p of pages) write(p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html'), layout(p));
-cpSync('src/assets/js', join(OUT, 'js'), { recursive: true });
-cpSync('src/lib', join(OUT, 'js/lib'), { recursive: true });
+// Offertemodule uit (geen offertepagina's): offerte.js en offerte-bedankt.js niet publiceren (geen slapende scripts).
+const OFFERTE_AAN = offertePages.length > 0;
+cpSync('src/assets/js', join(OUT, 'js'), { recursive: true, filter: (p) => OFFERTE_AAN || !/[\\/]offerte(-bedankt)?\.js$/.test(p) });
+cpSync('src/lib', join(OUT, 'js/lib'), { recursive: true, filter: (p) => OFFERTE_AAN || !/[\\/]leads\.js$/.test(p) });
+// Offertepartners voor de browser (leeg = geen offerteknoppen). Alleen velden die de browser nodig heeft.
+if (OFFERTE_AAN) {
+  const pub = Object.fromEntries(Object.entries(LEADS).map(([id, x]) => [id, { naam: x.naam, type: x.type, url: x.url, origin: x.origin, privacy: x.privacy, max: x.max, prefill: x.prefill, subidParam: x.subidParam, klaar: x.klaar, script: x.script, product: x.product, producten: x.producten }]));
+  write(join(OUT, 'js/lib/leads.config.js'), `// Gegenereerd door build.mjs${LEADS_PREVIEW ? ' (LEADS_PREVIEW)' : ''}. Niet bewerken.\nexport const LEADS = ${JSON.stringify(pub)};\nexport const ROUTING = ${JSON.stringify(ROUTING)};\n`);
+}
 cpSync('src/assets/img', join(OUT, 'img'), { recursive: true });
 cpSync('src/assets/og', join(OUT, 'og'), { recursive: true });
 cpSync('src/assets/icons', OUT, { recursive: true });

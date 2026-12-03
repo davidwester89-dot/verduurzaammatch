@@ -397,3 +397,16 @@ footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}table a{p
 .ptag::before{content:"Official";margin-right:.25em}
 /* 3-12-2026: geen kleine bron-/uitlegtekstjes zichtbaar (bronregels, Bronnen-blokken, onderschriften). */
 .bronregel,ul.src,h2:has(+ ul.src),.sources,h2:has(+ .sources),figcaption{display:none!important}
+/* Offertemodule (alleen zichtbaar met een actieve offertepartner) */
+.leadcta{display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:2px var(--r) var(--r) 2px;padding:16px 18px;margin:20px 0}
+.leadcta .fh{font-weight:800;font-size:1.1rem;margin:0 0 2px}.leadcta p{margin:0}.leadcta .src{grid-column:1/-1}
+@media(max-width:600px){.leadcta{grid-template-columns:1fr}.leadcta .btn{width:100%}}
+.leadlabel{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:8px;max-width:740px}
+.lead .opts label small{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+.lead .field label{display:block;font-weight:600;margin-bottom:6px}.lead .field .hint{display:block;font-weight:400;color:var(--muted)}
+.lead .field input{min-height:48px;font:inherit;padding:8px 12px;border:2px solid var(--line);border-radius:8px;max-width:12rem;margin-bottom:10px}
+.fout{color:#b42318;font-weight:600;margin:4px 0 10px}.fout[hidden]{display:none}
+.leadstap{max-width:740px;margin:12px 0 24px}.toestemming{padding:12px 0}
+.check{display:flex;gap:10px;align-items:flex-start;min-height:48px;cursor:pointer}.check input{margin-top:4px;width:22px;height:22px;accent-color:var(--teal);flex:none}
+.leadstap .actions{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 12px}
+.pembed{margin-top:14px}
