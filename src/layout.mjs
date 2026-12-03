@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
 import { GA_ID_RE, CONSENT_KEY, CONSENT_VERSION, MAX_AGE_DAYS } from './lib/consent.js';
 import { networkFor } from './network.mjs';
+import { FRAMES, EMBEDS, LEADS_PREVIEW } from './leads.config.mjs';
+const EMB = EMBEDS.length ? ' ' + EMBEDS.join(' ') : ''; // embed-partner (Slimster): alleen op /offerte/ in de CSP
 import { metPictogrammen } from './sectie-pictogrammen.mjs';
 
 export const GA_ID = (process.env.GA_ID ?? GA_CONFIG).trim();
@@ -74,16 +76,17 @@ export function layout(p) {
   // Vaste mobiele knop naar de check (niet op de check zelf en niet op de 404).
   const hasCta = !p.noCta && p.path !== '/verduurzaam-match/' && p.path !== '/404.html';
   const og = `${SITE.domain}/og/${p.og || 'home'}.png`;
+  const emb = p.path === '/offerte/' ? EMB : '';
   return `<!doctype html>
 <html lang="nl"${GA_ID ? ' class="needs-consent"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${scriptHashes}${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; connect-src 'self'${G.connect} https://klikteller.matchteller.workers.dev; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${scriptHashes}${G.script}${emb}; style-src 'self' 'unsafe-inline'${emb}; img-src 'self' data:${G.img}${emb};${emb ? ` font-src 'self'${emb};` : ''} connect-src 'self'${G.connect} https://klikteller.matchteller.workers.dev${emb}; base-uri 'self'; form-action 'self'${emb}; object-src 'none'${FRAMES.length ? `; frame-src ${FRAMES.join(' ')}` : ''}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
-${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+${p.noindex || LEADS_PREVIEW ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 <meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="nl_NL"><meta property="og:type" content="${p.ogType || 'website'}">
 <meta property="og:title" content="${esc(p.ogTitle || p.title)}"><meta property="og:description" content="${esc(p.description)}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(p.ogAlt || p.h1 || p.title)}">
