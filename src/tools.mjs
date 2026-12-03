@@ -7,7 +7,7 @@ import { fmtDate } from './layout.mjs';
 
 export const ICOON_MAATREGEL = { spouw: 'muur', dak: 'dak', vloer: 'vloer', glas: 'glas', hybride: 'warmtepomp', allelectric: 'stekker', zon: 'zon', batterij: 'batterij' };
 const eur = (n) => '€ ' + Math.round(n).toLocaleString('nl-NL');
-const bron = (keys, datum, extra = []) => `<p class="src">Bron: ${[...keys.map((k) => `<a href="${SOURCES[k].url}" rel="noopener">${esc(SOURCES[k].title)}</a>`), ...extra.map((s) => `<a href="${s.url}" rel="noopener">${esc(s.title)}</a>`)].join(' · ')}. Gecontroleerd op <time datetime="${datum}">${fmtDate(datum)}</time>.</p>`;
+const bron = (keys, datum, extra = []) => `<p class="src bronregel">Bron: ${[...keys.map((k) => `<a href="${SOURCES[k].url}" rel="noopener">${esc(SOURCES[k].title)}</a>`), ...extra.map((s) => `<a href="${s.url}" rel="noopener">${esc(s.title)}</a>`)].join(' · ')}. Gecontroleerd op <time datetime="${datum}">${fmtDate(datum)}</time>.</p>`;
 const ISDE_2026_BRON = { title: 'RVO – ISDE: wat is er gewijzigd vanaf 2026?', url: 'https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2026' };
 const UPDATED = '2026-10-19';
 const woningSelect = (id, def = 'tussen') => `<label class="fld"><span>${icoon('huis')} Woningtype</span><select id="${id}" name="woning">${Object.entries(WONINGEN).map(([k, v]) => `<option value="${k}"${k === def ? ' selected' : ''}>${v}</option>`).join('')}</select></label>`;
