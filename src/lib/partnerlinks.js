@@ -6,12 +6,12 @@
 export const HUISASSIST_ISOLATIE = 'https://glp8.net/c/?si=22344&li=1962824&wi=438420&ws=&dl=isolatie%2Fvergelijk%2F';
 // Daisycon-trackinglink, deeplink /warmtepomp/vergelijk/ (huisassist.nl/warmtepomp/vergelijk/).
 export const HUISASSIST_WARMTEPOMP = 'https://glp8.net/c/?si=22344&li=1962824&wi=438420&ws=&dl=warmtepomp%2Fvergelijk%2F';
-// HomeWizard: Daisycon 18407, media VerduurzaamMatch 438420. Eén trackinglink; geldt voor batterij (`voor`).
-export const HOMEWIZARD_URL = 'https://partner.homewizard.com/c/?si=18407&li=1796814&wi=438420&ws=';
+// HomeWizard: Daisycon 18407, media 438420. Deeplink (li 1795784) naar de Plug-In Battery (3-12-2026: partnerlink = productpagina).
+export const HOMEWIZARD_URL = 'https://partner.homewizard.com/c/?si=18407&li=1795784&wi=438420&ws=&dl=nl%2Fplug-in-battery%2F';
 // Essent Isolatie: Daisycon 19832, media VerduurzaamMatch 438420. Eén trackinglink; geldt voor spouw, dak, vloer en glas (`voor`).
 export const ESSENT_ISOLATIE_URL = 'https://glp8.net/c/?si=19832&li=1847641&wi=438420&ws=';
-// energiedirect: Daisycon 924, media VerduurzaamMatch 438420. Eén trackinglink bij zonnepanelen (energiecontract).
-export const ENERGIEDIRECT_URL = 'https://lt45.net/c/?si=924&li=1782260&wi=438420&ws=';
+// energiedirect: Daisycon 924, media 438420. Deeplink (li 55221) naar /zonnepanelen (3-12-2026: partnerlink = productpagina).
+export const ENERGIEDIRECT_URL = 'https://lt45.net/c/?si=924&li=55221&wi=438420&ws=&dl=zonnepanelen';
 export const PARTNERLINKS = {
   huisassist: { spouw: HUISASSIST_ISOLATIE, dak: HUISASSIST_ISOLATIE, vloer: HUISASSIST_ISOLATIE, hybride: HUISASSIST_WARMTEPOMP, allelectric: HUISASSIST_WARMTEPOMP },
   essent_isolatie: ESSENT_ISOLATIE_URL,

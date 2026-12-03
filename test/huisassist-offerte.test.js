@@ -38,17 +38,18 @@ test('offerteblok: rel sponsored, juiste deeplink, precies één partnerzin; lee
 });
 
 test('HomeWizard, Essent Isolatie en energiedirect: exacte Daisycon-URL, alleen in hun maatregel', () => {
-  for (const [id, url, si, host, maten] of [
-    ['homewizard', HOMEWIZARD_URL, '18407', 'partner.homewizard.com', ['batterij']],
-    ['essent_isolatie', ESSENT_ISOLATIE_URL, '19832', 'glp8.net', ['spouw', 'dak', 'vloer', 'glas']],
-    ['energiedirect', ENERGIEDIRECT_URL, '924', 'lt45.net', ['zon']],
+  // dl = productpagina (3-12-2026); Essent Isolatie staat geen deeplinks toe en landt zelf op de isolatiepagina.
+  for (const [id, url, si, host, maten, dl] of [
+    ['homewizard', HOMEWIZARD_URL, '18407', 'partner.homewizard.com', ['batterij'], 'nl/plug-in-battery/'],
+    ['essent_isolatie', ESSENT_ISOLATIE_URL, '19832', 'glp8.net', ['spouw', 'dak', 'vloer', 'glas'], null],
+    ['energiedirect', ENERGIEDIRECT_URL, '924', 'lt45.net', ['zon'], 'zonnepanelen'],
   ]) {
     const x = new URL(url);
     assert.equal(x.hostname, host);
     assert.equal(x.searchParams.get('si'), si);
     assert.equal(x.searchParams.get('wi'), '438420');
     assert.equal(x.searchParams.get('ws'), '');
-    assert.equal(x.searchParams.get('dl'), null);
+    assert.equal(x.searchParams.get('dl'), dl);
     assert.equal(partnerUrl(id, maten[0]), url);
     assert.equal(uitgaand(id, PARTNERLINKS, maten[0]).rel, 'sponsored nofollow noopener');
     assert.equal(uitgaand(id, PARTNERLINKS, maten[0]).partner, true);
