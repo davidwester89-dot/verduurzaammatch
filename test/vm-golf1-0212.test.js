@@ -37,7 +37,7 @@ test('golf 1: alleen spouw en dak gaan naar 2026-12-02; vloer, glas, zonneboiler
     for (const d of [...f.ld, ...f.og]) assert.equal(d, GOLF1, pad + ' ' + d);
   }
   assert.equal(sm.get('/vloerisolatie-kosten/'), '2026-12-02');
-  assert.equal(sm.get('/glasisolatie-kosten/'), '2026-11-30');
+  assert.equal(sm.get('/glasisolatie-kosten/'), '2026-12-03'); // 3-12: ISDE 2027 definitief
   assert.equal(sm.get('/blog/zonneboiler-kosten/'), '2026-11-30');
   assert.equal(sm.get('/gidsen/'), '2026-11-05');
 });

@@ -39,7 +39,8 @@ test('traffic 30-11: vloer en glas op het niveau van de andere kostengidsen, met
     const f = dateFields(html(pad));
     // Wk49 (push 2-12): vloer kreeg het blok 'Terugverdientijd vloerisolatie' en staat op 2026-12-02.
     // Golf 1 (push 2-12): dak krijgt een eigen bodywijziging. Laagongevoelig: de datum is minstens de basis en overal gelijk.
-    const basis = pad === '/vloerisolatie-kosten/' ? '2026-12-02' : DAG;
+    // Prijzencheck (push 3-12): glas noemt ISDE 2027 nu definitief en staat op 2026-12-03.
+    const basis = pad === '/vloerisolatie-kosten/' ? '2026-12-02' : pad === '/glasisolatie-kosten/' ? '2026-12-03' : DAG;
     const dag = pad === '/dakisolatie-kosten/' ? f.visible : basis;
     assert.ok(dag >= basis, pad + ' ' + dag);
     assert.equal(f.visible, dag, pad);
