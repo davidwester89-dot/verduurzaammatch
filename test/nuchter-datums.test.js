@@ -55,16 +55,16 @@ test('ongewijzigde rekentools behouden alle eigen datumvelden van 19 oktober', (
 });
 
 // Wk47: H2 'Subsidie warmtepomp berekenen' op /isde-subsidie-berekenen/ = eigen bodywijziging, dus pushdatum 2026-11-24.
-test('ISDE-rekenhulp: warmtepomp-H2 met RVO-bedragen, gelabeld rekenvoorbeeld en datum 2026-11-24', () => {
+test('ISDE-rekenhulp: warmtepomp-H2 met RVO-bedragen, gelabeld rekenvoorbeeld en datum 2026-12-03 (ISDE 2027 definitief, prijzencheck 3-12)', () => {
   const html = readFileSync('dist/isde-subsidie-berekenen/index.html', 'utf8');
   const fields = dateFields(html);
-  assert.equal(fields.visible, '2026-11-24');
-  assert.equal(readSitemap('dist').get('/isde-subsidie-berekenen/'), '2026-11-24');
-  assert.deepEqual(fields.ld, ['2026-11-24']);
+  assert.equal(fields.visible, '2026-12-03');
+  assert.equal(readSitemap('dist').get('/isde-subsidie-berekenen/'), '2026-12-03');
+  assert.deepEqual(fields.ld, ['2026-12-03']);
   const apps = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
     .map((m) => JSON.parse(m[1])).filter((j) => j['@type'] === 'WebApplication');
   assert.equal(apps.length, 1);
-  assert.equal(apps[0].dateModified, '2026-11-24');
+  assert.equal(apps[0].dateModified, '2026-12-03');
   assert.equal('datePublished' in apps[0], false);
   assert.match(html, /<h2>Subsidie warmtepomp berekenen<\/h2>/);
   assert.match(html, /Rekenvoorbeeld van VerduurzaamMatch/);
