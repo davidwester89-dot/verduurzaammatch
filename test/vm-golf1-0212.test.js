@@ -9,6 +9,7 @@ execSync('node build.mjs', { stdio: 'ignore' });
 const html = (pad) => readFileSync('dist' + pad + 'index.html', 'utf8');
 const main = (pad) => { const h = html(pad); return h.slice(h.indexOf('<main'), h.indexOf('</main>')); };
 const GOLF1 = '2026-12-02';
+const OFFERTE_3_12 = '2026-12-03';
 
 test('golf 1: spouw en dak hebben een direct antwoord van 40 tot 60 woorden en een note-CTA naar match en ISDE-rekenhulp', () => {
   for (const [pad, label] of [['/spouwmuurisolatie-kosten/', 'Direct checken'], ['/dakisolatie-kosten/', 'Direct rekenen of kiezen']]) {
@@ -32,11 +33,12 @@ test('golf 1: alleen spouw en dak gaan naar 2026-12-02; vloer, glas, zonneboiler
   const sm = readSitemap('dist');
   for (const pad of ['/spouwmuurisolatie-kosten/', '/dakisolatie-kosten/']) {
     const f = dateFields(html(pad));
-    assert.equal(f.visible, GOLF1, pad);
-    assert.equal(sm.get(pad), GOLF1, pad);
-    for (const d of [...f.ld, ...f.og]) assert.equal(d, GOLF1, pad + ' ' + d);
+    // 3-12 (optimalisatieronde): offerteblok op spouw, dak en vloer, datum naar 2026-12-03.
+    assert.equal(f.visible, OFFERTE_3_12, pad);
+    assert.equal(sm.get(pad), OFFERTE_3_12, pad);
+    for (const d of [...f.ld, ...f.og]) assert.equal(d, OFFERTE_3_12, pad + ' ' + d);
   }
-  assert.equal(sm.get('/vloerisolatie-kosten/'), '2026-12-02');
+  assert.equal(sm.get('/vloerisolatie-kosten/'), OFFERTE_3_12);
   assert.equal(sm.get('/glasisolatie-kosten/'), '2026-12-03'); // 3-12: ISDE 2027 definitief
   assert.equal(sm.get('/blog/zonneboiler-kosten/'), '2026-11-30');
   assert.equal(sm.get('/gidsen/'), '2026-11-05');

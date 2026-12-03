@@ -74,7 +74,7 @@ const VLOER_FAQ = [
 ];
 export const GIDSEN = [
   {
-    slug: 'spouwmuurisolatie-kosten', updated: '2026-12-02', checked: '2026-10-29', id: 'spouw', crumb: 'Spouwmuurisolatie',
+    slug: 'spouwmuurisolatie-kosten', updated: '2026-12-03', checked: '2026-10-29', id: 'spouw', crumb: 'Spouwmuurisolatie',
     title: 'Spouwmuurisolatie kosten 2026: per woningtype en m²',
     h1: 'Spouwmuurisolatie kosten 2026: per woningtype en m²',
     description: 'Wat kost spouwmuurisolatie in 2026? Kosten per woningtype en per m², ISDE-subsidie, terugverdientijd en wanneer je een vleermuizenonderzoek nodig hebt.',
@@ -115,7 +115,7 @@ ${matchCta}${faqHtml(SPOUW_FAQ)}
 <li><a href="https://www.volkshuisvestingnederland.nl/actueel/nieuws/2025/07/21/meer-duidelijkheid-over-isoleren-spouwmuren-door-afspraken-rijk-provincies-en-gemeenten" rel="noopener">Rijksoverheid (Volkshuisvesting Nederland) – Meer duidelijkheid over isoleren spouwmuren</a></li></ul>`,
   },
   {
-    slug: 'dakisolatie-kosten', updated: '2026-12-02', checked: '2026-11-02', id: 'dak', crumb: 'Dakisolatie',
+    slug: 'dakisolatie-kosten', updated: '2026-12-03', checked: '2026-11-02', id: 'dak', crumb: 'Dakisolatie',
     title: 'Dakisolatie kosten 2026: schuin dak, plat dak, zoldervloer',
     h1: 'Dakisolatie kosten: prijzen, subsidie en terugverdientijd',
     description: 'Dakisolatie kosten per woningtype: schuin dak, plat dak en zoldervloer. Met ISDE-subsidie, besparing en terugverdientijd. Bron: Milieu Centraal en RVO.',
@@ -153,7 +153,7 @@ ${matchCta}${faqHtml(DAK_FAQ)}
 <li><a href="https://www.rvo.nl/subsidies-financiering/svve/verduurzamingsmaatregelen" rel="noopener">RVO – SVVE: verduurzamingsmaatregelen voor VvE's</a></li></ul>`,
   },
   {
-    slug: 'vloerisolatie-kosten', updated: '2026-12-02', checked: '2026-11-30', id: 'vloer', crumb: 'Vloerisolatie',
+    slug: 'vloerisolatie-kosten', updated: '2026-12-03', checked: '2026-11-30', id: 'vloer', crumb: 'Vloerisolatie',
     title: 'Vloerisolatie kosten: € 2.150 tot € 4.200',
     h1: 'Vloerisolatie kosten: € 2.150 tot € 4.200',
     description: 'Vloerisolatie kost € 2.150 tot € 4.200, afhankelijk van de woning. Met ISDE per m², besparing per jaar en wanneer de kruipruimte te laag is.',
@@ -210,13 +210,23 @@ ${matchCta}${src('zon', 'saldering')}`,
   },
 ];
 
+// Offerteblok op kostengidsen (3-12-2026, optimalisatieronde): de gidsen met het meeste zoekverkeer hadden geen partnerknop.
+// Alle aanbieders met een goedgekeurde partnerlink voor deze maatregel, in vaste AANBIEDERS-volgorde. Geen partner = geen blok.
+const OFFERTE_GIDSEN = ['spouw', 'dak', 'vloer'];
+const offerteGids = (mid, crumb) => {
+  if (!OFFERTE_GIDSEN.includes(mid)) return '';
+  const ps = Object.keys(AANBIEDERS).filter((a) => AANBIEDERS[a].voor.includes(mid) && partnerUrl(a, mid));
+  if (!ps.length) return '';
+  const knop = (a) => { const l = uitgaand(a, PARTNERLINKS, mid); return `<a class="btn" href="${l.href}" rel="${l.rel}" target="_blank" data-vendor="${a}" data-cta="gids_offerte">Offerte bij ${esc(l.naam)}</a>`; };
+  return `<div class="note offerteblok gids-offerte"><p><strong>${esc(crumb)} laten doen?</strong> Vraag offertes aan en vergelijk de prijs per m² met de bedragen hierboven.</p><p class="gids-knoppen">${ps.map(knop).join(' ')}</p></div>`;
+};
 for (const g of GIDSEN) if (g.faq) GIDSEN_FAQ[g.id] = g.faq;
 export const gidsPages = GIDSEN.map((g) => ({
   path: `/${g.slug}/`, title: g.title, h1: g.h1, crumb: g.crumb, description: g.description, og: g.slug, parents: [['/gidsen/', 'Gidsen']], navPath: '/gidsen/', ogType: 'article', ogAlt: g.alt, lastmod: g.updated,
   article: { date: '2026-10-15', updated: g.updated }, stamp: { checked: g.checked || CHECKED, updated: g.updated },
   schema: [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, image: `${SITE.domain}/og/${g.slug}.png`, datePublished: '2026-10-15', dateModified: g.updated, author: AUTHOR, publisher: ORG, inLanguage: 'nl' }]
     .concat(g.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
-  body: `<article><h1>${esc(g.h1)}</h1>${img(g.slug, g.alt)}<p class="src">Door ${SITE.owner} · 15 oktober 2026</p>${g.body()}<p>Weet je nog niet welke stap eerst? Lees <a href="/blog/huis-verduurzamen-waar-beginnen/">Huis verduurzamen: welke maatregel eerst?</a></p>${toolLinks(g.id)}</article>`,
+  body: `<article><h1>${esc(g.h1)}</h1>${img(g.slug, g.alt)}<p class="src">Door ${SITE.owner} · 15 oktober 2026</p>${g.body()}${offerteGids(g.id, g.crumb)}<p>Weet je nog niet welke stap eerst? Lees <a href="/blog/huis-verduurzamen-waar-beginnen/">Huis verduurzamen: welke maatregel eerst?</a></p>${toolLinks(g.id)}</article>`,
 }));
 
 export const gidsHub = {
