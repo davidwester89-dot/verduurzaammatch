@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { LEADPARTNERS, KLAAR, metProducten, actievePartners, routing, embedOrigins, categorieVan } from '../src/lib/leads.js';
 
-test('offertemodule: uit zonder partner, Slimster klaargezet met productcode per categorie', () => {
-  assert.deepEqual(LEADPARTNERS, {});
-  assert.throws(() => actievePartners({ partners: { slimster: metProducten(KLAAR.slimster) } }), /productcode/);
+test('offertemodule: Slimster actief voor isolatie (Isolation) en glas (Glazier), niet voor zonnepanelen (4-12)', () => {
+  assert.deepEqual(routing(LEADPARTNERS), { isolatie: 'slimster', glas: 'slimster' });
+  assert.deepEqual(LEADPARTNERS.slimster.producten, { isolatie: 'Isolation', glas: 'Glazier', zonnepanelen: '' });
+  assert.throws(() => actievePartners({ partners: { slimster: metProducten({ ...KLAAR.slimster, producten: { isolatie: '', glas: '', zonnepanelen: '' } }) } }), /productcode/);
   const p = actievePartners({ partners: { slimster: metProducten({ ...KLAAR.slimster, producten: { isolatie: 'Iso', glas: '', zonnepanelen: 'Zon' } }) } });
   assert.deepEqual(routing(p), { isolatie: 'slimster', zonnepanelen: 'slimster' });
   assert.deepEqual(embedOrigins(p), ['https://slimster.nl', 'https://*.slimster.nl']);
