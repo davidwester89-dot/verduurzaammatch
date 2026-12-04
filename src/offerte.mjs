@@ -22,11 +22,14 @@ const radios = (name, opts, req = true) => `<div class="opts">${Object.entries(o
 const maatOpts = Object.fromEntries(Object.entries(CATEGORIEEN).filter(([k]) => ROUTING[k]).map(([k, c]) => [k, `${esc(c.naam)} <small>${esc(c.kort)}</small>`]));
 const opts = (id) => VRAGEN[id].opties;
 
+// Alleen de categorieën met een actieve partner noemen (4-12: isolatie en isolatieglas; zonnepanelen nog niet).
+const lijstTekst = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} of ${xs.at(-1)}` : xs[0] || '');
+const ACTIEF = lijstTekst(Object.keys(CATEGORIEEN).filter((k) => ROUTING[k]).map((k) => CATEGORIEEN[k].naam.toLowerCase()));
 const pages = [];
 if (LEADS_AAN) {
   pages.push({
-    path: '/offerte/', title: `Offertes voor isolatie of zonnepanelen | ${SITE.name}`, h1: 'Offertes aanvragen', crumb: 'Offertes aanvragen', og: 'home', noindex: true, noCta: true,
-    description: 'Vergelijk gratis offertes voor isolatie, isolatieglas of zonnepanelen van vakbedrijven bij jou in de buurt.',
+    path: '/offerte/', title: `Offertes voor ${ACTIEF} | ${SITE.name}`, h1: 'Offertes aanvragen', crumb: 'Offertes aanvragen', og: 'home', noindex: true, noCta: true,
+    description: `Vergelijk gratis offertes voor ${ACTIEF} van vakbedrijven bij jou in de buurt. Vijf korte vragen, daarna het formulier van de partner.`,
     scripts: ['/js/offerte.js'],
     body: `${LEADS_PREVIEW ? '<p class="alert"><strong>Preview, niet live.</strong> Het formulier van de offertepartner is hier een voorbeeld dat niets verstuurt of bewaart.</p>' : ''}<h1>Offertes aanvragen</h1>
 <p class="lead">Vergelijk vrijblijvend offertes van vakbedrijven bij jou in de buurt. Vijf korte vragen, daarna vul je je gegevens in bij onze offertepartner.</p>
@@ -70,7 +73,7 @@ if (LEADS_AAN) {
 <h2>Wat gebeurt er nu?</h2>
 <ol class="steps"><li>De offertepartner controleert je aanvraag.</li><li>Vakbedrijven bij jou in de buurt nemen contact op voor een afspraak of offerte.</li><li>Vergelijk de offertes rustig. Je zit nergens aan vast.</li></ol>
 <h2>Handig bij het vergelijken</h2>
-<ul><li><a href="/subsidie-isde/">ISDE-subsidie isolatie</a>: hoeveel je terugkrijgt en wat op de factuur moet.</li><li><a href="/blog/zonnepanelen-kosten-2026/">Zonnepanelen kosten in 2026</a>: wat een installatie nu kost.</li></ul>`,
+<ul><li><a href="/subsidie-isde/">ISDE-subsidie isolatie</a>: hoeveel je terugkrijgt en wat op de factuur moet.</li><li><a href="/glasisolatie-kosten/">Glasisolatie kosten</a>: hr++ of triple glas, en wat je per woning betaalt.</li></ul>`,
   });
 }
 export const offertePages = pages;
