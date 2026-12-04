@@ -40,8 +40,9 @@ test('traffic 30-11: vloer en glas op het niveau van de andere kostengidsen, met
     // Wk49 (push 2-12): vloer kreeg het blok 'Terugverdientijd vloerisolatie' en staat op 2026-12-02.
     // Golf 1 (push 2-12): dak krijgt een eigen bodywijziging. Laagongevoelig: de datum is minstens de basis en overal gelijk.
     // Optimalisatieronde 3-12: offerteblok op vloer, vloer staat op 2026-12-03.
+    // 4-12: offerteformulier (Slimster) actief op vloer en glas, datum naar 2026-12-04.
     // Prijzencheck (push 3-12): glas noemt ISDE 2027 nu definitief en staat op 2026-12-03.
-    const basis = pad === '/vloerisolatie-kosten/' ? '2026-12-03' : pad === '/glasisolatie-kosten/' ? '2026-12-03' : DAG;
+    const basis = pad === '/vloerisolatie-kosten/' ? '2026-12-04' : pad === '/glasisolatie-kosten/' ? '2026-12-04' : DAG;
     const dag = pad === '/dakisolatie-kosten/' ? f.visible : basis;
     assert.ok(dag >= basis, pad + ' ' + dag);
     assert.equal(f.visible, dag, pad);
@@ -72,7 +73,7 @@ test('traffic 30-11: vloer en glas op het niveau van de andere kostengidsen, met
   }
   assert.equal(sm.get('/gidsen/'), '2026-11-05');
   assert.equal(dateFields(html('/gidsen/')).visible, '2026-11-05');
-  assert.doesNotMatch(vloer + glas, /Hanneke|Albertine|slimste/i);
+  assert.doesNotMatch(vloer + glas, /Hanneke|Albertine|slimste\b/i);
 });
 
 test('wk49: vloer heeft een H2 terugverdientijd met direct antwoord, rekenvoorbeeld en link naar de rekenhulp', () => {

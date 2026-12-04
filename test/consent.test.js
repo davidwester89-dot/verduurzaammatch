@@ -245,8 +245,8 @@ test('cookiebanner in de layout: geen muur, twee gelijke knoppen, consent defaul
     const hash = createHash('sha256').update(body[1]).digest('base64');
     assert.ok(home.includes(`'sha256-${hash}'`), 'CSP-hash ontbreekt');
   }
-  assert.match(privacy, /"dateModified":"2026-12-03"/);
-  assert.match(privacy, /datetime="2026-12-03"/);
+  assert.match(privacy, /"dateModified":"2026-12-04"/);
+  assert.match(privacy, /datetime="2026-12-04"/);
   assert.match(privacy, /Alleen essentieel/);
   assert.match(privacy, /\(cookie\)/);
   assert.doesNotMatch(privacy, /geen cookie/);

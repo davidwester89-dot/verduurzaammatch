@@ -24,7 +24,6 @@ export const POSTCODE_RE = /^[1-9][0-9]{3} ?[A-Za-z]{2}$/;
  * Voorbeeld (pas invullen na goedkeuring en akkoord):
  * quatt: { naam: 'Quatt', type: 'redirect', url: 'https://…', privacy: 'https://www.quatt.io/privacy', voor: ['hybride', 'allelectric'], max: 1 },
  */
-export const LEADPARTNERS = {};
 
 /**
  * Klaargezet, nog NIET actief: Slimster. Activeren:
@@ -36,7 +35,7 @@ export const KLAAR = {
     naam: 'Slimster', type: 'embed',
     script: 'https://slimster.nl/embed/01a23ca8-7bd6-800f-813b-233c7179ae26/embed.js',
     origins: ['https://slimster.nl', 'https://*.slimster.nl'],
-    producten: { isolatie: '', glas: '', zonnepanelen: '' },
+    producten: { isolatie: 'Isolation', glas: 'Glazier', zonnepanelen: '' }, // Pascal 4-12: Isolation €20, Glazier €6; zonnepanelen voorlopig niet
     privacy: 'https://slimster.nl/over/privacy-en-cookiebeleid/',
     max: 4,
   },
@@ -101,3 +100,6 @@ export const analytics = (a, partnerId) => ({ maatregel: a.maatregel in CATEGORI
 export const frameOrigins = (partners) => [...new Set(Object.values(partners).flatMap((x) => (x.type === 'iframe' ? [x.origin] : x.type === 'embed' ? x.origins : [])))];
 /** Origins voor script-, connect-, img- en form-action in de CSP (alleen embed-partners: hun script bouwt het formulier). */
 export const embedOrigins = (partners) => [...new Set(Object.values(partners).filter((x) => x.type === 'embed').flatMap((x) => x.origins))];
+
+// Actief sinds 4-12-2026 (akkoord Slimster: isolatie en glas).
+export const LEADPARTNERS = { slimster: metProducten(KLAAR.slimster) };
