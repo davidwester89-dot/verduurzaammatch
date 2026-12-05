@@ -25,9 +25,9 @@ export const blogPages = POSTS.map((b) => ({
 }));
 // Hubdatum volgt de eigen body (stijlbesluit 10-11). Kaarten tonen publicatiedatum, titel en meta:
 // een latere post-body tilt /blog/ niet, gewijzigde kaarttekst wel. Laatste eigen kaarttekst: 2026-11-30
-// (title/meta van huis-verduurzamen-waar-beginnen en zonneboiler-kosten).
+// (title/meta van huis-verduurzamen-waar-beginnen en zonneboiler-kosten). 6-12: meta energiebespaarlening-warmtefonds.
 const nieuwstePublicatie = POSTS.length ? POSTS.map((b) => b.date).sort().at(-1) : undefined;
-const HUB_TEKST = '2026-11-30';
+const HUB_TEKST = '2026-12-06';
 const hubDatum = [nieuwstePublicatie, POSTS.length ? HUB_TEKST : undefined].filter(Boolean).sort().at(-1);
 export const blogHub = {
   path: '/blog/', title: 'Verduurzamen nieuws en subsidie | VerduurzaamMatch', h1: 'Blog', crumb: 'Blog', og: 'home', lastmod: hubDatum, stamp: hubDatum ? { updated: hubDatum } : null, noindex: POSTS.length === 0,

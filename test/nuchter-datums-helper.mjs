@@ -14,4 +14,7 @@ export const STIJL_PADEN = new Set([
   "/vergelijken/"
 ]);
 // /subsidie-isde/ kreeg op 2-12 een eigen bodywijziging (direct antwoord, plan verkeer); zie test/tech-2910.test.js.
+// 6-12 SEO/AEO-ronde: direct antwoord/FAQ op deze posts (bodywijziging), /blog/ door nieuwe kaarttekst (meta energiebespaarlening).
+export const AEO6_PADEN = new Set(['/blog/zonneboiler-kosten/', '/blog/huis-verduurzamen-waar-beginnen/', '/blog/energiebespaarlening-warmtefonds/']);
+export const AEO6_DAG = '2026-12-06';
 export const revisieDatum = (pad, vorige) => pad === '/subsidie-isde/' ? '2026-12-02' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
