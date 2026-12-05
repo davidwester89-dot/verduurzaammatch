@@ -5,7 +5,7 @@ export default {
   slug: 'energiecontract-zonnepanelen-2027',
   title: 'Energiecontract zonnepanelen na 2027: vast of dynamisch?',
   h1: 'Energiecontract met zonnepanelen na 2027: welk contract past?',
-  description: 'Salderen stopt op 1 januari 2027. Welk energiecontract past dan bij zonnepanelen: vast, variabel of dynamisch? Terugleverkosten, rekenvoorbeeld en leveranciers.',
+  description: 'Salderen stopt op 1 januari 2027. Welk energiecontract past dan bij zonnepanelen: vast, variabel of dynamisch? Met terugleverkosten en rekenvoorbeeld.',
   date: '2026-12-05',
   checked: '2026-12-05',
   author: 'Redactie VerduurzaamMatch',
