@@ -12,7 +12,8 @@ const main = (pad) => { const h = html(pad); return h.slice(h.indexOf('<main'), 
 const title = (pad) => html(pad).match(/<title>([^<]*)<\/title>/)[1];
 const meta = (pad) => html(pad).match(/<meta name="description" content="([^"]*)"/)[1];
 
-const DAG = '2026-11-30';
+const DAG_3011 = '2026-11-30';
+const BLOG_HUB = '2026-12-05'; // /blog/ volgt de nieuwste post (energiecontract-zonnepanelen-2027, 5-12)
 // '/' is op 2-12 opnieuw herzien (homevolgorde zoals BoekhoudMatch); die datum test home-volgorde-0212.
 const GEWIJZIGD = ['/blog/huis-verduurzamen-waar-beginnen/', '/blog/zonneboiler-kosten/', '/blog/'];
 
@@ -43,6 +44,7 @@ test('stijl 30-11: title en meta, zonder hype of een dode "hierboven"', () => {
 test('stijl 30-11: dateModified, zichtbare stempel en lastmod op gewijzigde pagina\'s; /gidsen/ niet gelift', () => {
   const sm = readSitemap('dist');
   for (const pad of GEWIJZIGD) {
+    const DAG = pad === '/blog/' ? BLOG_HUB : DAG_3011;
     assert.equal(STIJL_PADEN.has(pad), false, pad + ' blijft niet op de 17-11-pin');
     const f = dateFields(html(pad));
     assert.equal(f.visible, DAG, pad + ': zichtbaar');

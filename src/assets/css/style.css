@@ -410,3 +410,12 @@ footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}table a{p
 .check{display:flex;gap:10px;align-items:flex-start;min-height:48px;cursor:pointer}.check input{margin-top:4px;width:22px;height:22px;accent-color:var(--teal);flex:none}
 .leadstap .actions{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 12px}
 .pembed{margin-top:14px}
+
+/* Energiecontract-kaarten (5-12-2026) */
+.ekaarten{display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch;margin:16px 0}
+@media(min-width:640px){.ekaarten{grid-template-columns:repeat(3,1fr)}}
+.ekaart{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line,#dde3e8);border-radius:12px;background:#fff}
+.ekaart p{margin:0}
+.ekaart-naam{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ekaart-usp{font-size:.9rem;color:var(--muted,#555);flex:1}
+.ekaart .btn{width:100%;justify-content:center;min-height:48px;margin-top:4px;padding:10px 14px;font-size:1rem;white-space:nowrap}

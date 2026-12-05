@@ -24,10 +24,11 @@ test('wk48 energielabel: L7 26-11 op de nieuwe post; bronpost en /blog/ later op
   for (const d of [...f.ld, ...f.og]) assert.equal(d, '2026-11-26', P + ': dateModified');
   // Stijlronde 30-11 herschrijft de bronpost en de kaarttekst op /blog/; die eigen wijziging draagt de pushdatum.
   for (const pad of ['/blog/huis-verduurzamen-waar-beginnen/', '/blog/']) {
+    const want = pad === '/blog/' ? '2026-12-05' /* nieuwste post 5-12 */ : '2026-11-30';
     const g = dateFields(html(pad));
-    assert.equal(g.visible, '2026-11-30', pad + ': zichtbaar');
-    assert.equal(sm.get(pad), '2026-11-30', pad + ': sitemap');
-    for (const d of [...g.ld, ...g.og]) assert.equal(d, '2026-11-30', pad + ': dateModified');
+    assert.equal(g.visible, want, pad + ': zichtbaar');
+    assert.equal(sm.get(pad), want, pad + ': sitemap');
+    for (const d of [...g.ld, ...g.og]) assert.equal(d, want, pad + ': dateModified');
   }
   assert.match(html('/blog/huis-verduurzamen-waar-beginnen/'), /Wat een beter label kost, lees je in <a href="\/blog\/energielabel-verbeteren-kosten\/">energielabel verbeteren: kosten<\/a>\./);
 });
