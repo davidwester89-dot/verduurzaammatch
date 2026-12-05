@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dateFields, readSitemap } from '../scripts/l7check.mjs';
-import { STIJL_PADEN } from './nuchter-datums-helper.mjs';
+import { STIJL_PADEN, AEO6_PADEN, AEO6_DAG } from './nuchter-datums-helper.mjs';
 
 execSync('node build.mjs', { stdio: 'ignore' });
 const html = (pad) => readFileSync('dist' + pad + 'index.html', 'utf8');
@@ -23,7 +23,7 @@ test('traffic 30-11: zonneboiler houdt title/meta en krijgt een zichtbare FAQPag
   const faq = ld(pad).find((x) => x['@type'] === 'FAQPage');
   const post = ld(pad).find((x) => x['@type'] === 'BlogPosting');
   assert.ok(faq && faq.mainEntity.length >= 3);
-  assert.equal(post.dateModified, DAG);
+  assert.equal(post.dateModified, AEO6_PADEN.has(pad) ? AEO6_DAG : DAG); // 6-12: direct antwoord eerst
   assert.equal(post.datePublished, '2026-10-27');
   for (const q of faq.mainEntity) {
     assert.ok(main(pad).includes(`<h3>${q.name}</h3>`), q.name);

@@ -22,9 +22,9 @@ test('techronde 19-11: bronpagina\'s dragen pushdatum 2026-11-25, /blog/ houdt z
   }
   // /blog/ volgt de eigen kaarttekst, niet een bronpagina-update. Nieuwste publicatie blijft 26-11; de kaarttitels/meta's
   // zijn op 30-11 eigen body (huis-verduurzamen en zonneboiler), dus de hubdatum is die pushdatum.
-  assert.equal(sm.get('/blog/'), '2026-12-05', '/blog/: lastmod'); // nieuwste post 5-12
-  assert.equal(dateFields(html('/blog/')).visible, '2026-12-05', '/blog/: zichtbaar');
-  assert.equal(dateFields(html('/blog/')).ld[0], '2026-12-05', '/blog/: dateModified');
+  assert.equal(sm.get('/blog/'), '2026-12-06', '/blog/: lastmod'); // kaarttekst 6-12 (SEO/AEO-ronde)
+  assert.equal(dateFields(html('/blog/')).visible, '2026-12-06', '/blog/: zichtbaar');
+  assert.equal(dateFields(html('/blog/')).ld[0], '2026-12-06', '/blog/: dateModified');
   assert.equal(sm.get('/gidsen/'), '2026-11-05', '/gidsen/: lastmod (bodyOnlyHub, spouw-update tilt hem niet)');
   assert.equal(dateFields(html('/gidsen/')).visible, '2026-11-05', '/gidsen/: zichtbaar');
 });

@@ -4,7 +4,7 @@ export default {
   h1: 'Zonneboiler kosten in 2026: prijs, subsidie en terugverdientijd',
   description: 'Wat kost een zonneboiler in 2026? Voor 3 personen ongeveer € 4.100 inclusief installatie en ongeveer € 1.200 ISDE. Met subsidie terug in 13 tot 16 jaar.',
   date: '2026-10-27',
-  updated: '2026-11-30',
+  updated: '2026-12-06',
   checked: '2026-10-27',
   author: 'Redactie VerduurzaamMatch',
   image: 'zonneboiler-kosten',
@@ -16,8 +16,8 @@ export default {
     ['Hoe snel verdien je een zonneboiler terug?', 'Met subsidie 16,1 jaar bij 3 personen en 12,9 jaar bij 5 personen. Dat is onze rekensom met de cijfers van Milieu Centraal: prijs min subsidie, gedeeld door de besparing per jaar. Zonder subsidie verdien je een kleine zonneboiler niet terug binnen de gemiddelde levensduur van 20 jaar.'],
     ['Mag ik een zonneboiler zelf installeren?', 'Nee. Voor de ISDE moet een installatiebedrijf de hele installatie doen. Zelf installeren telt niet.'],
   ],
-  body: `<p>Je denkt aan een zonneboiler, maar je hebt geen idee of een offerte van een paar duizend euro redelijk is. En hoeveel krijg je terug van de subsidie? Hier lees je de kosten die Milieu Centraal voor een zonneboiler noemt, wat er in die prijs zit, hoeveel ISDE je krijgt en hoe snel je hem terugverdient.</p>
-<p><strong>Kort gezegd:</strong> een zonneboiler voor 3 personen kost ongeveer € 4.100 inclusief installatie, en je krijgt zo'n € 1.200 subsidie. Voor 5 personen is dat € 5.800 met € 1.800 subsidie. Bij een hr-ketel bespaar je ongeveer 45 procent op je kosten voor warm water. Met subsidie verdien je hem in 13 tot 16 jaar terug (onze rekensom), bij een levensduur van gemiddeld 20 jaar.</p>
+  body: `<p><strong>Kort gezegd:</strong> een zonneboiler voor 3 personen kost ongeveer € 4.100 inclusief installatie, en je krijgt zo'n € 1.200 subsidie. Voor 5 personen is dat € 5.800 met € 1.800 subsidie. Bij een hr-ketel bespaar je ongeveer 45 procent op je kosten voor warm water. Met subsidie verdien je hem in 13 tot 16 jaar terug (onze rekensom), bij een levensduur van gemiddeld 20 jaar.</p>
+<p>Hieronder lees je de kosten die Milieu Centraal voor een zonneboiler noemt, wat er in die prijs zit, hoeveel ISDE je krijgt en hoe snel je hem terugverdient.</p>
 <p>Weet je nog niet of een zonneboiler bij jouw huis de beste stap is? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
 <h2>Wat kost een zonneboiler?</h2>
 <p>Een zonneboiler maakt warm water met de warmte van de zon. Op je dak ligt een collector, in huis staat een voorraadvat. Je cv-ketel warmt het water bij als de zon te weinig levert. Milieu Centraal geeft deze richtprijzen, inclusief installatie:</p>

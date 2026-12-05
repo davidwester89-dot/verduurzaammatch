@@ -40,6 +40,6 @@ test('golf 1: alleen spouw en dak gaan naar 2026-12-02; vloer, glas, zonneboiler
   }
   assert.equal(sm.get('/vloerisolatie-kosten/'), OFFERTE_3_12);
   assert.equal(sm.get('/glasisolatie-kosten/'), '2026-12-04'); // 4-12: offerteformulier glas
-  assert.equal(sm.get('/blog/zonneboiler-kosten/'), '2026-11-30');
+  assert.equal(sm.get('/blog/zonneboiler-kosten/'), '2026-12-06'); // 6-12 SEO/AEO-ronde
   assert.equal(sm.get('/gidsen/'), '2026-11-05');
 });

@@ -4,10 +4,16 @@ export default {
   h1: 'Huis verduurzamen: welke maatregel eerst?',
   description: 'Eerst isoleren en ventileren, daarna een (hybride) warmtepomp, zonnepanelen als aanvulling. Volgens Milieu Centraal, met kosten en subsidie per stap.',
   date: '2026-10-17',
-  updated: '2026-11-30',
+  updated: '2026-12-06',
   checked: '2026-10-17',
   author: 'Redactie VerduurzaamMatch',
   image: 'huis-verduurzamen-waar-beginnen',
+  faq: [
+    ['Waar begin je met huis verduurzamen?', 'Met isoleren en ventileren. Daarna verwarm je zuiniger met een (hybride) warmtepomp, en zonnepanelen komen als aanvulling. Die volgorde volgt Milieu Centraal.'],
+    ['Wat moet je eerst isoleren?', 'De delen van je huis die nog niet geïsoleerd zijn en waar je in de winter stookt. Spouwmuurisolatie is vaak de goedkoopste stap: volgens Milieu Centraal vanaf € 800, met € 200 ISDE.'],
+    ['Isoleren of warmtepomp eerst?', 'Eerst isoleren. Een warmtepomp verwarmt met water van 50 graden of minder, dus je huis moet de warmte goed vasthouden. Een hybride warmtepomp vraagt minder isolatie dan een volledig elektrische.'],
+    ['Wanneer is een thuisbatterij zinvol?', 'Een thuisbatterij komt als laatste stap, na isoleren, zuinig verwarmen en zonnepanelen. Milieu Centraal verwacht dat je een thuisbatterij nu hoogstwaarschijnlijk niet terugverdient.'],
+  ],
   alt: 'Huis met genummerde stappen: 1 dakisolatie, 2 ventilatie, 3 warmtepomp en 4 zonnepanelen',
   body: `<p>Eerst isoleren en ventileren, daarna een (hybride) warmtepomp, zonnepanelen als aanvulling. Die volgorde volgt Milieu Centraal. Hieronder staan de kosten en de subsidie per stap.</p>
 <p><strong>Kort gezegd:</strong> eerst isoleren en ventileren, dan zuinig verwarmen met een (hybride) warmtepomp, en zonnepanelen als aanvulling. Een thuisbatterij komt als laatste, als hij al zinvol is.</p>
