@@ -72,12 +72,19 @@ function beschrijving(g) {
 
 const andere = (g) => GEMEENTEN.filter((x) => x.slug !== g.slug).slice(0, 6);
 
+// Title max 60 tekens: kortste variant die past.
+const titelVan = (g) => [
+  `Subsidie isolatie ${g.naam} 2026: gemeente, ISDE en lening`,
+  `Subsidie isolatie ${g.naam}: gemeente, ISDE en lening`,
+  `Subsidie isolatie ${g.naam} 2026: gemeente en ISDE`,
+].find((t) => t.length <= 60) || `Subsidie isolatie ${g.naam} 2026`;
+
 export const gemeentePages = GEMEENTEN.map((g) => {
   const path = `${HUB}${g.slug}/`;
   const faq = faqVan(g);
   const h1 = `Subsidie isolatie en warmtepomp in ${g.naam}`;
   return {
-    path, title: `Subsidie isolatie ${g.naam} 2026: gemeente, ISDE en lening`.length <= 60 ? `Subsidie isolatie ${g.naam} 2026: gemeente, ISDE en lening` : `Subsidie isolatie ${g.naam}: gemeente, ISDE en lening`,
+    path, title: titelVan(g),
     h1, crumb: g.naam, parents: [[HUB, 'Subsidie per gemeente']], navPath: '/subsidie-isde/', og: 'subsidie-isde', ogType: 'article', lastmod: PUB,
     description: beschrijving(g),
     article: { date: PUB, updated: PUB }, stamp: { checked: g.checked, updated: PUB },
