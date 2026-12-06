@@ -6,11 +6,12 @@ import * as P from './src/pages.mjs';
 import { blogHub, blogPages } from './src/blog.mjs';
 import { toolPages } from './src/tools.mjs';
 import { offertePages } from './src/offerte.mjs';
+import { gemeenteHub, gemeentePages } from './src/gemeenten.mjs';
 import { LEADS, ROUTING, LEADS_PREVIEW } from './src/leads.config.mjs';
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
 const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, s); };
-export const pages = [P.home, P.quiz, P.subsidie, P.isde2027, P.glasisolatie, P.gidsHub, ...P.gidsPages, blogHub, ...blogPages, ...toolPages, ...offertePages, P.over, P.bronnen, P.privacy, P.disclaimer, P.notfound].map(nuchterDatum);
+export const pages = [P.home, P.quiz, P.subsidie, gemeenteHub, ...gemeentePages, P.isde2027, P.glasisolatie, P.gidsHub, ...P.gidsPages, blogHub, ...blogPages, ...toolPages, ...offertePages, P.over, P.bronnen, P.privacy, P.disclaimer, P.notfound].map(nuchterDatum);
 // GitHub Pages kent geen server-side 301: oude URL's krijgen een doorverwijspagina (meta refresh 0 + canonical + noindex), buiten de sitemap.
 export const REDIRECTS = [
   ['/thuisbatterij-terugverdienen/', 'https://thuisaccumatch.nl/thuisaccu-terugverdientijd/', 'Thuisaccu terugverdientijd op ThuisaccuMatch'],

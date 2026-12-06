@@ -419,3 +419,9 @@ footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}table a{p
 .ekaart-naam{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .ekaart-usp{font-size:.9rem;color:var(--muted,#555);flex:1}
 .ekaart .btn{width:100%;justify-content:center;min-height:48px;margin-top:4px;padding:10px 14px;font-size:1rem;white-space:nowrap}
+.gem-kop{display:flex;align-items:center;gap:14px}.gem-kop .wapen{flex:0 0 auto;width:64px;height:64px;object-fit:contain}
+.card.regeling{margin:14px 0}.card.regeling ul{margin:6px 0 10px}
+.gem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:18px 0}
+.gem-kaart{display:flex;gap:12px;align-items:center;min-height:44px}.gem-kaart .wapen{flex:0 0 auto;width:44px;height:44px;object-fit:contain}
+.gem-links a{display:inline-block;padding:6px 0}
+@media (max-width:520px){.gem-kop .wapen{width:48px;height:48px}}

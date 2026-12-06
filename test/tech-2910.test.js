@@ -16,11 +16,11 @@ test('subsidie-isde linkt naar /blog/zonneboiler-kosten/ (gewone interne link)',
   if (existsSync('dist/subsidie-isde/index.html')) assert.match(readFileSync('dist/subsidie-isde/index.html', 'utf8'), /<a href="\/blog\/zonneboiler-kosten\/">/);
 });
 
-test('subsidie-isde: laatste inhoudswijziging 3-12 (ISDE 2027 definitief, L7): dateModified, zichtbaar bijgewerkt, lastmod = 2026-12-03, controledatum blijft 2026-10-26', async () => {
+test('subsidie-isde: laatste inhoudswijziging 6-12 (link subsidie per gemeente, L7): dateModified, zichtbaar bijgewerkt, lastmod = 2026-12-06, controledatum blijft 2026-10-26', async () => {
   const { subsidie } = await import('../src/pages.mjs');
-  assert.equal(subsidie.lastmod, '2026-12-03');
-  assert.equal(subsidie.stamp.updated, '2026-12-03');
+  assert.equal(subsidie.lastmod, '2026-12-06');
+  assert.equal(subsidie.stamp.updated, '2026-12-06');
   assert.equal(subsidie.stamp.checked, '2026-10-26');
-  assert.equal(subsidie.schema[0].dateModified, '2026-12-03');
-  if (existsSync('dist/sitemap.xml')) assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /<loc>https:\/\/verduurzaammatch\.nl\/subsidie-isde\/<\/loc><lastmod>2026-12-03<\/lastmod>/);
+  assert.equal(subsidie.schema[0].dateModified, '2026-12-06');
+  if (existsSync('dist/sitemap.xml')) assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /<loc>https:\/\/verduurzaammatch\.nl\/subsidie-isde\/<\/loc><lastmod>2026-12-06<\/lastmod>/);
 });
