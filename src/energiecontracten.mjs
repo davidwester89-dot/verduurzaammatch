@@ -8,4 +8,4 @@ export const ENERGIE_CONTRACTEN = [
 ];
 const PTAG_E = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 /** Kaarten met partnertag, alfabetisch op naam, plus de korte partnerzin. */
-export const energieKaarten = (pos) => `<div class="ekaarten">${ENERGIE_CONTRACTEN.map((p) => `<div class="ekaart"><p class="ekaart-naam"><strong>${p.naam}</strong>${PTAG_E}</p><p class="ekaart-usp">${p.usp}</p><a class="btn" href="${p.url.replace(/&/g, '&amp;')}" rel="sponsored nofollow noopener" target="_blank" data-vendor="${p.id}" data-pos="${pos}" data-cta="outbound">Bekijk ${p.naam}</a></div>`).join('')}</div>`;
+export const energieKaarten = (pos) => `<div class="ekaarten">${ENERGIE_CONTRACTEN.map((p) => `<div class="ekaart"><a class="btn" href="${p.url.replace(/&/g, '&amp;')}" rel="sponsored nofollow noopener" target="_blank" data-vendor="${p.id}" data-pos="${pos}" data-cta="outbound">Bekijk ${p.naam}</a><p class="ekaart-usp">${p.usp}${PTAG_E}</p></div>`).join('')}</div>`;
