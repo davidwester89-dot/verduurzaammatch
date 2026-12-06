@@ -6,7 +6,6 @@ export default {
   date: '2026-10-17',
   updated: '2026-12-06',
   checked: '2026-10-17',
-  author: 'Redactie VerduurzaamMatch',
   image: 'huis-verduurzamen-waar-beginnen',
   faq: [
     ['Waar begin je met huis verduurzamen?', 'Met isoleren en ventileren. Daarna verwarm je zuiniger met een (hybride) warmtepomp, en zonnepanelen komen als aanvulling. Die volgorde volgt Milieu Centraal.'],

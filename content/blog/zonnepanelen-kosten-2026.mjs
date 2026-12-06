@@ -5,7 +5,6 @@ export default {
   description: 'Wat kosten zonnepanelen in 2026? Prijs per paneel en per wattpiek, wat er in de installatie zit, de btw en hoe snel je ze terugverdient, ook na 2027.',
   date: '2026-10-19',
   checked: '2026-10-19',
-  author: 'Redactie VerduurzaamMatch',
   image: 'zonnepanelen-na-2027',
   alt: 'Zonnepanelen op een schuin dak met de zon erboven',
   body: `<p>Je wilt zonnepanelen, maar je weet niet of een offerte van € 4.000 normaal is of veel te duur. En sinds bekend is dat salderen stopt, vraag je je af of ze nog wel lonen. Hier lees je de kosten die Milieu Centraal voor zonnepanelen in 2026 noemt, wat er in die prijs zit en hoe snel je ze terugverdient.</p>

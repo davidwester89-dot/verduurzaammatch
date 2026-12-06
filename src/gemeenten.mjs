@@ -2,6 +2,7 @@
 // Isolatie en warmtepomp op één pagina (VM), met kruislink naar WarmtepompenMatch: geen dubbele gemeentepagina's op twee sites.
 // Data en bronnen: gemeenten-data.mjs. Gemeentewapens: src/assets/img/wapens/<slug>.png (transparant) (Wikimedia Commons, publiek domein).
 import { existsSync } from 'node:fs';
+import { AUTEUR } from './auteurs.mjs';
 import { SITE, esc, ORG, AUTHOR, fmtDate } from './layout.mjs';
 import { leadCta } from './offerte.mjs';
 import { GEMEENTEN } from './gemeenten-data.mjs';
@@ -101,7 +102,7 @@ export const gemeentePages = GEMEENTEN.map((g) => {
     description: beschrijving(g),
     article: { date: PUB, updated: PUB }, stamp: { checked: g.checked, updated: PUB },
     schema: [article(path, h1, PUB), faqSchema(faq)],
-    body: `<article><h1 class="gem-kop">${wapen(g)}<span>${esc(h1)}</span></h1><p class="src">Door ${SITE.owner}</p>
+    body: `<article><h1 class="gem-kop">${wapen(g)}<span>${esc(h1)}</span></h1><p class="src">Door ${AUTEUR}</p>
 <p class="lead">${leadZin(g)}</p>
 ${leadCta('spouw', `gemeente_${g.slug}`)}
 <p class="note"><strong>Warmtepomp in ${esc(g.naam)}?</strong> Vergelijk offertes voor een hybride of all-electric warmtepomp via <a href="https://warmtepompenmatch.nl/offerte/?m=hybride" data-cta="gemeente_wp_offerte">WarmtepompenMatch</a>.</p>
@@ -140,7 +141,7 @@ export const gemeenteHub = {
   navPath: '/subsidie-isde/', og: 'subsidie-isde', lastmod: PUB, stamp: { checked: PUB, updated: PUB }, scripts: ['/js/gemeentezoeker.js'], connect: PDOK,
   description: 'Subsidie voor isolatie en warmtepomp per gemeente: bedragen, voorwaarden en leningen van de grootste gemeenten, naast de ISDE en het Warmtefonds.',
   schema: [article(HUB, 'Subsidie voor isolatie en warmtepomp per gemeente', PUB), faqSchema(HUB_FAQ)],
-  body: `<article><h1>Subsidie voor isolatie en warmtepomp per gemeente</h1><p class="src">Door ${SITE.owner}</p>
+  body: `<article><h1>Subsidie voor isolatie en warmtepomp per gemeente</h1><p class="src">Door ${AUTEUR}</p>
 <p class="lead">Naast de landelijke ISDE geven de meeste grote gemeenten een eigen isolatiesubsidie, meestal € 750 tot € 4.000 per woning. Een paar hebben ook een duurzaamheidslening of, zoals Amsterdam, subsidie voor een hybride warmtepomp. Kies je gemeente voor de bedragen, voorwaarden en de link naar de regeling.</p>
 ${zoeker('Zoek je gemeente op postcode')}
 ${leadCta('spouw', 'gemeente_hub')}

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dateFields, readSitemap } from '../scripts/l7check.mjs';
+import { AUTEUR_TEST } from './nuchter-datums-helper.mjs';
 // Techronde 19-11 (SC): inlinks naar /blog/huis-isoleren-kosten/ en /blog/warmtepomp-of-isolatie-eerst/, push 25-11.
 const html = (pad) => readFileSync('dist' + pad + 'index.html', 'utf8');
 test('techronde 19-11: inlinks in bestaande zinnen, één per bronpagina', () => {
@@ -14,7 +15,7 @@ test('techronde 19-11: bronpagina\'s dragen pushdatum 2026-11-25, /blog/ houdt z
   for (const pad of ['/blog/isolatie-offertes-vergelijken/', '/blog/huis-isoleren-kosten/', '/spouwmuurisolatie-kosten/']) {
     const f = dateFields(html(pad));
     // Golf 1 (push 2-12) geeft spouw een eigen bodywijziging; laagongevoelig: minstens 25-11 en overal gelijk.
-    const dag = pad === '/spouwmuurisolatie-kosten/' ? f.visible : '2026-11-25';
+    const dag = pad === '/spouwmuurisolatie-kosten/' ? f.visible : AUTEUR_TEST.has(pad) ? '2026-12-06' /* auteursnamen 6-12 */ : '2026-11-25';
     assert.ok(dag >= '2026-11-25', pad + ': ' + dag);
     assert.equal(f.visible, dag, pad + ': zichtbaar');
     assert.equal(sm.get(pad), dag, pad + ': sitemap');

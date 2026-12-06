@@ -8,7 +8,7 @@ test('blog isolatie-offertes-vergelijken: SEO-pack title/meta/H1, datum 2026-11-
   assert.ok(post.description.length >= 120 && post.description.length <= 155);
   assert.equal(post.h1, 'Isolatie-offertes vergelijken: checklist voor spouw, dak en vloer');
   assert.equal(post.date, '2026-11-10');
-  assert.equal(post.author, 'Redactie VerduurzaamMatch');
+  assert.equal(post.author, undefined); // auteursnaam komt uit src/auteurs.mjs (6-12)
 });
 
 test('blog isolatie-offertes-vergelijken: H2-outline, interne links, geen partnerlink in de body', () => {

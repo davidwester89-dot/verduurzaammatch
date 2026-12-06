@@ -1,28 +1,30 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { AEO6_PADEN, AEO6_DAG } from './nuchter-datums-helper.mjs';
+import { AEO6_PADEN, AEO6_DAG, AUTEUR_TEST } from './nuchter-datums-helper.mjs';
 import { dateFields, readSitemap } from '../scripts/l7check.mjs';
 // Wk48 (SEO-briefing 23-11): nieuwe post /blog/energielabel-verbeteren-kosten/, push 26-11; inlink vanaf /blog/huis-verduurzamen-waar-beginnen/.
 const html = (pad) => readFileSync('dist' + pad + 'index.html', 'utf8');
 const P = '/blog/energielabel-verbeteren-kosten/';
-test('wk48 energielabel: title, meta, byline als Organization, geen persoonsnaam', () => {
+test('wk48 energielabel: title, meta, byline met auteursnaam (Person)', () => {
   const h = html(P);
   const title = h.match(/<title>([^<]*)<\/title>/)[1];
   assert.ok(title.startsWith('Energielabel verbeteren: kosten per maatregel en per stap'));
   const meta = h.match(/<meta name="description" content="([^"]*)"/)[1];
   assert.ok(meta.length >= 120 && meta.length <= 155, 'meta ' + meta.length);
-  assert.match(h, /Door Redactie VerduurzaamMatch/);
-  assert.match(h, /"author":\{"@type":"Organization"/);
+  assert.match(h, /Door (Linda Smit|Ruud Mulder|Femke de Boer) /);
+  assert.match(h, /"author":\{"@type":"Person"/);
+  assert.doesNotMatch(h, /Redactie/);
   assert.doesNotMatch(h, /reddit/i);
   assert.match(h, /href="\/verduurzaam-match\/"/);
 });
 test('wk48 energielabel: L7 26-11 op de nieuwe post; bronpost en /blog/ later op 30-11', () => {
   const sm = readSitemap('dist');
   const f = dateFields(html(P));
-  assert.equal(f.visible, '2026-11-26', P + ': zichtbaar');
-  assert.equal(sm.get(P), '2026-11-26', P + ': sitemap');
-  for (const d of [...f.ld, ...f.og]) assert.equal(d, '2026-11-26', P + ': dateModified');
+  const dagP = AUTEUR_TEST.has(P) ? '2026-12-06' /* auteursnamen 6-12 */ : '2026-11-26';
+  assert.equal(f.visible, dagP, P + ': zichtbaar');
+  assert.equal(sm.get(P), dagP, P + ': sitemap');
+  for (const d of [...f.ld, ...f.og]) assert.equal(d, dagP, P + ': dateModified');
   // Stijlronde 30-11 herschrijft de bronpost en de kaarttekst op /blog/; die eigen wijziging draagt de pushdatum.
   for (const pad of ['/blog/huis-verduurzamen-waar-beginnen/', '/blog/']) {
     const want = pad === '/blog/' ? '2026-12-06' /* kaarttekst 6-12 */ : AEO6_PADEN.has(pad) ? AEO6_DAG : '2026-11-30';

@@ -5,7 +5,6 @@ export default {
   date: '2026-11-18',
   updated: '2026-11-25',
   checked: '2026-11-18',
-  author: 'Redactie VerduurzaamMatch',
   body: `<p>Je wilt je huis isoleren, maar wat gaat dat kosten? Voordat je offertes aanvraagt, is het handig om een budget te hebben. Hier zie je per maatregel wat isoleren gemiddeld kost, hoe je het optelt als je alles tegelijk aanpakt en hoeveel de ISDE-subsidie scheelt.</p>
 <p><strong>Kort gezegd:</strong> spouwmuurisolatie kost € 800 tot € 2.700, een schuin dak € 6.000 tot € 10.000 en vloerisolatie € 2.150 tot € 4.200, afhankelijk van je woningtype. Hr++-glas voor alle ramen van een hoekwoning kost ongeveer € 4.700. Doe je twee of meer maatregelen binnen 24 maanden, dan verdubbelt de ISDE voor isolatie.</p>
 <p>Weet je nog niet welke stap bij jouw huis past? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
