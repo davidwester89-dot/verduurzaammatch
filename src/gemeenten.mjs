@@ -130,7 +130,7 @@ ${zoeker()}
 
 const HUB_FAQ = [
   ['Welke subsidie is er voor isolatie naast de ISDE?', 'Veel gemeenten hebben een eigen isolatiesubsidie, vaak van € 750 tot € 4.000 per woning, soms hoger bij een laag inkomen of in bepaalde wijken. Je kunt die meestal naast de ISDE van het Rijk krijgen.'],
-  ['Geeft mijn gemeente subsidie voor een warmtepomp?', 'Zelden. Van de grote gemeenten hier hebben alleen Amsterdam (€ 2.500 voor een hybride warmtepomp) en Amstelveen (30% van de factuur, tot € 2.000) een eigen bedrag. Overal krijg je wel de ISDE van het Rijk.'],
+  ['Geeft mijn gemeente subsidie voor een warmtepomp?', 'Zelden. Van de grote gemeenten hier hebben alleen Amsterdam (€ 2.500 voor een hybride warmtepomp), Amstelveen (30% van de factuur, tot € 2.000) en Alkmaar (tot € 1.350, tot eind 2026) een eigen bedrag. Overal krijg je wel de ISDE van het Rijk.'],
   ['Wat is een duurzaamheidslening van de gemeente?', 'Een lening met lage rente die de gemeente via SVn aanbiedt, bijvoorbeeld in Rotterdam, Groningen en Almere. Vaak geldt die pas als het Nationaal Warmtefonds je geen Energiebespaarlening geeft.'],
   ['Moet ik de subsidie van de gemeente vóór of na het werk aanvragen?', 'Dat verschilt per gemeente. In Amsterdam, Den Haag, Tilburg en Almere vraag je vooraf aan, in Utrecht, Eindhoven, Breda en Nijmegen achteraf. In Rotterdam mag allebei.'],
 ];
