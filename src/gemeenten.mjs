@@ -78,7 +78,11 @@ function beschrijving(g) {
   return [' Voorwaarden, aanvragen en ISDE.', ' Voorwaarden en aanvragen.', ''].map((x) => basis + x).find((x) => x.length <= 155) || basis;
 }
 
-const andere = (g) => GEMEENTEN.filter((x) => x.slug !== g.slug).slice(0, 6);
+// Eerst gemeenten uit dezelfde provincie (lokale relevantie), aangevuld met de grootste; elke pagina krijgt zo andere buren.
+const andere = (g) => {
+  const rest = GEMEENTEN.filter((x) => x.slug !== g.slug);
+  return [...rest.filter((x) => x.provincie === g.provincie), ...rest.filter((x) => x.provincie !== g.provincie)].slice(0, 6);
+};
 
 // Title max 60 tekens: kortste variant die past.
 const titelVan = (g) => [
