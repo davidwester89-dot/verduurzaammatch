@@ -748,11 +748,11 @@ export const GEMEENTEN = [
     isolatie: [],
     warmtepomp: [],
     lening: null,
-    voorbeeld: '<p>Zonder gemeentelijke subsidie draait het om de ISDE. Je laat 40 m² dak en 50 m² vloer isoleren: 40 × € 16,25 + 50 × € 5,50 = € 925, en omdat het twee maatregelen binnen 24 maanden zijn, verdubbelt dat naar € 1.850. De rest kun je lenen bij het Warmtefonds, met 0% rente bij een inkomen onder € 60.000.</p>',
+    voorbeeld: '<p>Een jaren-zeventigwoning in Oss: je laat 60 m² spouwmuur isoleren en plaatst daarna een hybride warmtepomp van 4 kW met A+++-label. De spouwmuur levert 60 × € 5,25 = € 315 ISDE op, verdubbeld naar € 630 omdat de warmtepomp binnen 24 maanden volgt. De warmtepomp zelf krijgt € 1.025 + 4 × € 225 + € 200 = € 2.125 als je in 2026 koopt. Samen € 2.755 van het Rijk.</p>',
     tip: 'In de officiële regelgeving van de gemeente Oss (lokaleregelgeving.overheid.nl en het Gemeenteblad) vonden we op 6 december 2026 geen lopende isolatiesubsidie voor eigenaar-bewoners. Vraag bij het energieloket van de gemeente na of er een actie loopt, en combineer intussen twee maatregelen binnen 24 maanden: dan verdubbelt de ISDE.',
     faq: [
       ['Geeft Oss subsidie voor isolatie?', 'In de officiële regelgeving van de gemeente vonden we op 6 december 2026 geen lopende isolatiesubsidie voor eigenaar-bewoners. Je krijgt altijd de ISDE van het Rijk.'],
-      ['Wat is in Oss de beste manier om subsidie te krijgen?', 'Combineer twee isolatiemaatregelen, of isolatie met een warmtepomp, binnen 24 maanden. Dan verdubbelt de ISDE voor isolatie. Lenen kan bij het Warmtefonds.'],
+      ['Krijg ik in Oss subsidie voor spouwmuurisolatie?', 'Van het Rijk wel: de ISDE geeft € 5,25 per m² spouwmuur, dubbel als je binnen 24 maanden een tweede maatregel of een warmtepomp neemt. Een gemeentelijke aanvulling vonden we niet.'],
     ],
   },
   {
@@ -829,11 +829,11 @@ export const GEMEENTEN = [
     isolatie: [],
     warmtepomp: [],
     lening: null,
-    voorbeeld: '<p>Zonder gemeentelijke subsidie draait het om de ISDE. Je laat 40 m² dak en 50 m² vloer isoleren: 40 × € 16,25 + 50 × € 5,50 = € 925, en omdat het twee maatregelen binnen 24 maanden zijn, verdubbelt dat naar € 1.850. De rest kun je lenen bij het Warmtefonds, met 0% rente bij een inkomen onder € 60.000.</p>',
+    voorbeeld: '<p>Je laat in Hengelo 45 m² dak en 50 m² vloer isoleren. De ISDE is 45 × € 16,25 + 50 × € 5,50 = € 1.006,25, verdubbeld naar € 2.012,50 omdat het twee maatregelen binnen 24 maanden zijn. Dat is ongeveer evenveel als de Laat het isoleren-subsidie van de gemeente gaf, maar dan van het Rijk.</p>',
     tip: 'Hengelo had in 2026 de Laat het isoleren-subsidie (tot € 2.000, € 2.500 bij biobased). Daarvoor werden alleen aanvragen tot 1 december 2026 behandeld. De ontzorgregeling voor lage inkomens sloot op 1 augustus 2026. Een opvolger vonden we op 6 december 2026 nog niet. Combineer intussen twee maatregelen binnen 24 maanden, dan verdubbelt de ISDE.',
     faq: [
       ['Geeft Hengelo nog isolatiesubsidie?', 'De Laat het isoleren-subsidie nam aanvragen aan tot 1 december 2026. Op 6 december 2026 vonden we geen opvolger. Je krijgt altijd de ISDE van het Rijk.'],
-      ['Wat kan ik in Hengelo nu het beste doen?', 'Combineer twee isolatiemaatregelen, of isolatie met een warmtepomp, binnen 24 maanden. Dan verdubbelt de ISDE. Lenen kan bij het Warmtefonds.'],
+      ['Hoeveel gaf de Hengelose isolatiesubsidie?', 'Tot € 2.000 per woning, of € 2.500 als minstens 70% van het materiaal biobased was, en nooit meer dan de helft van de factuur. Voorwaarde was onder meer een woning van vóór 1992 met een WOZ-waarde tot € 429.300.'],
     ],
   },
   {
@@ -867,11 +867,11 @@ export const GEMEENTEN = [
     isolatie: [],
     warmtepomp: [],
     lening: null,
-    voorbeeld: '<p>Zonder gemeentelijke subsidie draait het om de ISDE. Je laat 40 m² dak en 50 m² vloer isoleren: 40 × € 16,25 + 50 × € 5,50 = € 925, en omdat het twee maatregelen binnen 24 maanden zijn, verdubbelt dat naar € 1.850. De rest kun je lenen bij het Warmtefonds, met 0% rente bij een inkomen onder € 60.000.</p>',
+    voorbeeld: '<p>Een woning in Veghel of Schijndel met een koude vloer en een lege spouw: je laat 55 m² vloer en 70 m² spouwmuur isoleren. De ISDE is 55 × € 5,50 + 70 × € 5,25 = € 670, en omdat het twee maatregelen binnen 24 maanden zijn, verdubbelt dat naar € 1.340. Het deel dat je zelf betaalt, kun je lenen bij het Warmtefonds.</p>',
     tip: 'Meierijstad had tot eind 2025 een regeling voor spouwmuurisolatie bij een laag inkomen. In de officiële regelgeving van de gemeente vonden we op 6 december 2026 geen lopende isolatiesubsidie voor eigenaar-bewoners. Vraag bij het energieloket na of er een actie loopt, en combineer intussen twee maatregelen binnen 24 maanden.',
     faq: [
       ['Geeft Meierijstad subsidie voor isolatie?', 'In de officiële regelgeving van de gemeente vonden we op 6 december 2026 geen lopende isolatiesubsidie voor eigenaar-bewoners. De spouwmuurregeling voor lage inkomens liep tot eind 2025. Je krijgt altijd de ISDE.'],
-      ['Wat is in Meierijstad de beste manier om subsidie te krijgen?', 'Combineer twee isolatiemaatregelen, of isolatie met een warmtepomp, binnen 24 maanden. Dan verdubbelt de ISDE voor isolatie. Lenen kan bij het Warmtefonds.'],
+      ['Is er in Meierijstad nog subsidie voor spouwmuurisolatie?', 'De gemeentelijke spouwmuurregeling voor lage inkomens is eind 2025 gestopt. Je krijgt nog wel de ISDE: € 5,25 per m² spouwmuur, dubbel bij een tweede maatregel binnen 24 maanden.'],
     ],
   },
 ];
