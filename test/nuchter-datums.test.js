@@ -77,5 +77,5 @@ test('ISDE-rekenhulp: warmtepomp-H2 met RVO-bedragen, gelabeld rekenvoorbeeld en
   assert.doesNotMatch(html, /\bvolgens\b|\baldus\b/i);
   for (const l of ['/subsidie-isde/', '/isde-2027/', '/blog/isde-isolatie-aanvragen/', '/rekentools/', '/verduurzaam-match/', 'https://warmtepompenmatch.nl/isde-subsidie-warmtepomp-2026/', 'https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2026']) assert.ok(html.includes(`href="${l}"`), l);
   assert.match(html, /RVO – ISDE: wat is er gewijzigd vanaf 2026\?/);
-  assert.match(html, /<title>ISDE-subsidie isolatie berekenen 2026/);
+  assert.match(html, /<title>ISDE subsidie berekenen 2026: isolatie en warmtepomp/);
 });

@@ -50,7 +50,7 @@ test('thuisbatterij-terugverdienen: doorverwijzing naar ThuisaccuMatch, niet in 
   const h = r('/thuisbatterij-terugverdienen/index.html');
   assert.ok(h.includes(`<meta http-equiv="refresh" content="0; url=${to}">`));
   assert.ok(h.includes(`<link rel="canonical" href="${to}">`));
-  assert.ok(h.includes('<meta name="robots" content="noindex">'));
+  assert.ok(!h.includes('<meta name="robots" content="noindex">')); // audit 6-12: geen noindex, Google leest refresh 0 als 301
   assert.ok(h.includes(`<a href="${to}">`));
   assert.ok(!r('/sitemap.xml').includes('thuisbatterij-terugverdienen'));
   for (const p of ['/index.html', '/gidsen/index.html', '/vergelijken/index.html', '/blog/huis-verduurzamen-waar-beginnen/index.html']) assert.ok(!r(p).includes('href="/thuisbatterij-terugverdienen/"'), p);
@@ -60,7 +60,7 @@ test('hybride-warmtepomp-kosten: verhuisd naar WarmtepompenMatch, niet in sitema
   const h = r('/hybride-warmtepomp-kosten/index.html');
   assert.ok(h.includes(`<meta http-equiv="refresh" content="0; url=${to}">`));
   assert.ok(h.includes(`<link rel="canonical" href="${to}">`));
-  assert.ok(h.includes('<meta name="robots" content="noindex">'));
+  assert.ok(!h.includes('<meta name="robots" content="noindex">')); // audit 6-12: geen noindex, Google leest refresh 0 als 301
   assert.ok(!r('/sitemap.xml').includes('hybride-warmtepomp-kosten'));
   for (const p of ['/index.html', '/gidsen/index.html', '/isde-2027/index.html', '/rekentools/index.html', '/blog/huis-verduurzamen-waar-beginnen/index.html', '/blog/energiebespaarlening-warmtefonds/index.html']) assert.ok(!r(p).includes('href="/hybride-warmtepomp-kosten/"'), p);
 });

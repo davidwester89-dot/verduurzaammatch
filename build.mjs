@@ -12,7 +12,8 @@ const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
 const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, s); };
 export const pages = [P.home, P.quiz, P.subsidie, gemeenteHub, ...gemeentePages, P.isde2027, P.glasisolatie, P.gidsHub, ...P.gidsPages, blogHub, ...blogPages, ...toolPages, ...offertePages, P.over, P.bronnen, P.privacy, P.disclaimer, P.notfound].map(nuchterDatum);
-// GitHub Pages kent geen server-side 301: oude URL's krijgen een doorverwijspagina (meta refresh 0 + canonical + noindex), buiten de sitemap.
+// GitHub Pages kent geen server-side 301: oude URL's krijgen een doorverwijspagina (meta refresh 0 + canonical), buiten de sitemap.
+// Geen noindex meer (audit 6-12, keuze Dave): zo leest Google de directe doorverwijzing als 301 en gaan de signalen mee.
 export const REDIRECTS = [
   ['/thuisbatterij-terugverdienen/', 'https://thuisaccumatch.nl/thuisaccu-terugverdientijd/', 'Thuisaccu terugverdientijd op ThuisaccuMatch'],
   ['/hybride-warmtepomp-kosten/', 'https://warmtepompenmatch.nl/hybride-warmtepomp-kosten/', 'Hybride warmtepomp kosten op WarmtepompenMatch'],
@@ -23,7 +24,6 @@ const redirectHtml = (to, label) => `<!doctype html>
 <meta charset="utf-8">
 <meta http-equiv="refresh" content="0; url=${to}">
 <link rel="canonical" href="${to}">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Verhuisd: ${label}</title>
 </head>

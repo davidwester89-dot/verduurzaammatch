@@ -892,8 +892,8 @@ export const GEMEENTEN = [
       url: LR('CVDR758662'), link: 'Nadere regels Subsidie Verduurzamen Alkmaar',
     }],
     lening: null,
-    voorbeeld: '<p>Je laat 40 m² dak isoleren met houtvezel. Alkmaar vergoedt tot € 1.600 omdat het materiaal biobased is, en de ISDE is 40 × € 16,25 = € 650. Wil je in plaats daarvan eerst een hybride warmtepomp, dan kun je de Subsidie Verduurzamen gebruiken: tot € 1.350, naast de ISDE voor de warmtepomp. Je kiest één van de twee regelingen, niet allebei.</p>',
-    tip: 'Alkmaar heeft twee regelingen die je niet kunt combineren: de Lokale Aanpak Isolatie (tot € 1.600, loopt tot eind 2028) en de bredere Subsidie Verduurzamen (tot € 1.350, ook voor een warmtepomp, loopt tot 31 december 2026). Bij allebei vraag je aan na het werk, met DigiD.',
+    voorbeeld: '<p>Je laat 40 m² dak isoleren met houtvezel. Alkmaar vergoedt tot € 1.600 omdat het materiaal biobased is, en de ISDE is 40 × € 16,25 = € 650. Wil je liever een hybride warmtepomp, dan kies je de Subsidie Verduurzamen: tot € 1.350, naast de ISDE voor de warmtepomp. Die kan alleen als je de Lokale Aanpak Isolatie nog niet hebt gebruikt, en de regeling stopt op 31 december 2026.</p>',
+    tip: 'Let op de volgorde. De Subsidie Verduurzamen (tot € 1.350, ook voor een warmtepomp) krijg je alleen als je de Lokale Aanpak Isolatie (tot € 1.600) nog niet hebt gebruikt. Wil je de Subsidie Verduurzamen, vraag die dan vóór 31 december 2026 aan: daarna stopt de regeling. De Lokale Aanpak Isolatie loopt door tot eind 2028. Bij allebei vraag je aan na het werk, met DigiD.',
     faq: [
       ['Hoeveel isolatiesubsidie geeft Alkmaar?', 'Tot € 1.350 per woning, of € 1.600 met biobased isolatiemateriaal, via de Lokale Aanpak Isolatie. De WOZ-waarde moet onder € 477.000 liggen. Aanvragen kan tot en met 31 december 2028.'],
       ['Geeft Alkmaar subsidie voor een warmtepomp?', 'Ja, via de Subsidie Verduurzamen: 100% van de kosten tot € 1.350, ook voor een warmtepomp, als je de isolatieregeling nog niet gebruikte. Die regeling loopt tot 31 december 2026.'],

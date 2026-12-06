@@ -45,14 +45,14 @@ export default {
 <li><strong>Plek op het dak.</strong> De beste opbrengst haal je op het zuidwesten, zuiden of zuidoosten, met een hellingshoek tussen 20 en 60 graden, buiten de schaduw.</li>
 <li><strong>Een display.</strong> Milieu Centraal raadt een schermpje aan op een zichtbare plek, zodat je ziet of de zonneboiler werkt of een storing heeft.</li></ul>
 <p>Een vergunning heb je meestal niet nodig als je je aan de regels houdt. Broeden er vogels onder je dakpannen? Laat de collector dan vóór 1 april of na 1 augustus plaatsen.</p>
-<h2>ISDE-subsidie voor een zonneboiler</h2>
+<h2>Subsidie zonneboiler 2026: hoeveel ISDE krijg je?</h2>
 <p>RVO geeft voor een zonneboiler gemiddeld € 300 tot € 1.750 ISDE. Het bedrag hangt af van het collectoroppervlak en de inhoud van het voorraadvat. Staat jouw zonneboiler op de meldcodelijst, dan zie je daar het bedrag. De voorwaarden in het kort:</p>
 <ul><li>De zonneboiler is nieuw en bestaat uit collectoren, een boilervat en een circulatiepomp.</li>
 <li>Een installatiebedrijf doet de hele installatie. Zelf installeren telt niet.</li>
 <li>Je woning is gebouwd vóór 1 januari 2019, of de omgevingsvergunning is vóór 1 juli 2018 aangevraagd.</li>
 <li>Je vraagt de subsidie aan ná de installatie, uiterlijk 24 maanden later, met DigiD.</li></ul>
 <p>Ga je binnen 24 maanden ook isoleren? Dan verdubbelt het subsidiebedrag voor de isolatie. Hoe dat werkt, lees je in <a href="/blog/isde-isolatie-aanvragen/">ISDE voor isolatie aanvragen</a>. Alle ISDE-bedragen staan op <a href="/subsidie-isde/">ISDE-subsidie 2026</a>. Sommige gemeenten en provincies hebben een eigen subsidie; die vind je via de Energiesubsidiewijzer.</p>
-<h2>Terugverdientijd</h2>
+<h2>Zonneboiler terugverdientijd</h2>
 <p>Bij een hr-ketel bespaar je met een zonneboiler ongeveer 45 procent op je kosten voor warm water. Milieu Centraal rekent met een gasprijs van € 1,37 per m³:</p>
 <div class="tbl"><table><thead><tr><th>Huishouden</th><th>Minder gas per jaar</th><th>Besparing per jaar</th><th>Terugverdientijd met subsidie</th><th>Zonder subsidie</th></tr></thead><tbody>
 <tr><td>3 personen</td><td>150 m³</td><td>€ 180</td><td>16,1 jaar</td><td>22,8 jaar</td></tr>

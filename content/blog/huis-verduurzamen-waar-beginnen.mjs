@@ -1,7 +1,7 @@
 export default {
   slug: 'huis-verduurzamen-waar-beginnen',
-  title: 'Huis verduurzamen: welke maatregel eerst?',
-  h1: 'Huis verduurzamen: welke maatregel eerst?',
+  title: 'Huis verduurzamen: waar beginnen? Welke maatregel eerst',
+  h1: 'Huis verduurzamen: waar beginnen en welke maatregel eerst?',
   description: 'Eerst isoleren en ventileren, daarna een (hybride) warmtepomp, zonnepanelen als aanvulling. Volgens Milieu Centraal, met kosten en subsidie per stap.',
   date: '2026-10-17',
   updated: '2026-12-06',
