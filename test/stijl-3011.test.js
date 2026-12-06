@@ -19,8 +19,8 @@ const GEWIJZIGD = ['/blog/huis-verduurzamen-waar-beginnen/', '/blog/zonneboiler-
 
 test('stijl 30-11: title en meta, zonder hype of een dode "hierboven"', () => {
   const hv = '/blog/huis-verduurzamen-waar-beginnen/';
-  assert.equal(title(hv), 'Huis verduurzamen: welke maatregel eerst?');
-  assert.match(html(hv), /<h1>Huis verduurzamen: welke maatregel eerst\?<\/h1>/);
+  assert.equal(title(hv), 'Huis verduurzamen: waar beginnen? Welke maatregel eerst');
+  assert.match(html(hv), /<h1>Huis verduurzamen: waar beginnen en welke maatregel eerst\?<\/h1>/);
   assert.equal(meta(hv), 'Eerst isoleren en ventileren, daarna een (hybride) warmtepomp, zonnepanelen als aanvulling. Volgens Milieu Centraal, met kosten en subsidie per stap.');
   assert.ok(meta(hv).length >= 120 && meta(hv).length <= 155, 'meta huis ' + meta(hv).length);
   assert.match(main(hv), /Eerst isoleren en ventileren, daarna een \(hybride\) warmtepomp, zonnepanelen als aanvulling\. Die volgorde volgt Milieu Centraal\. Hieronder staan de kosten en de subsidie per stap\./);

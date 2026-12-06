@@ -77,7 +77,7 @@ const isdeDef = isde({ m2: { spouw: 50, vloer: 45 } });
 const ISDE_DESC = 'Bereken je ISDE-subsidie 2026 voor spouw-, dak- en vloerisolatie en glas, met de verdubbeling bij twee maatregelen. Ook de warmtepomp. Tarieven van RVO.';
 export const isdePage = base({
   path: TOOLS[2].path, og: TOOLS[2].og, crumb: TOOLS[2].crumb, h1: TOOLS[2].h1, checked: ISDE_CHECKED,
-  title: 'ISDE-subsidie isolatie berekenen 2026',
+  title: 'ISDE subsidie berekenen 2026: isolatie en warmtepomp',
   description: ISDE_DESC,
   scripts: ['/js/rekentools.js'],
   body: `<article><h1>${icoon('rekenmachine', 'ico h')} ISDE-subsidie berekenen</h1><p class="lead">Vul de m² in per maatregel. Je ziet direct de ISDE-indicatie voor 2026, met de verdubbeling bij twee maatregelen.</p>
