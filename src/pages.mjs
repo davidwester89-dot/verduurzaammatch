@@ -75,7 +75,7 @@ const VLOER_FAQ = [
 ];
 export const GIDSEN = [
   {
-    slug: 'spouwmuurisolatie-kosten', updated: '2026-12-04', checked: '2026-10-29', id: 'spouw', crumb: 'Spouwmuurisolatie',
+    slug: 'spouwmuurisolatie-kosten', updated: '2026-12-06', checked: '2026-10-29', id: 'spouw', crumb: 'Spouwmuurisolatie',
     title: 'Spouwmuurisolatie kosten 2026: per woningtype en m²',
     h1: 'Spouwmuurisolatie kosten 2026: per woningtype en m²',
     description: 'Wat kost spouwmuurisolatie in 2026? Kosten per woningtype en per m², ISDE-subsidie, terugverdientijd en wanneer je een vleermuizenonderzoek nodig hebt.',
@@ -116,7 +116,7 @@ ${matchCta}${faqHtml(SPOUW_FAQ)}
 <li><a href="https://www.volkshuisvestingnederland.nl/actueel/nieuws/2025/07/21/meer-duidelijkheid-over-isoleren-spouwmuren-door-afspraken-rijk-provincies-en-gemeenten" rel="noopener">Rijksoverheid (Volkshuisvesting Nederland) – Meer duidelijkheid over isoleren spouwmuren</a></li></ul>`,
   },
   {
-    slug: 'dakisolatie-kosten', updated: '2026-12-04', checked: '2026-11-02', id: 'dak', crumb: 'Dakisolatie',
+    slug: 'dakisolatie-kosten', updated: '2026-12-06', checked: '2026-11-02', id: 'dak', crumb: 'Dakisolatie',
     title: 'Dakisolatie kosten 2026: schuin dak, plat dak, zoldervloer',
     h1: 'Dakisolatie kosten: prijzen, subsidie en terugverdientijd',
     description: 'Dakisolatie kosten per woningtype: schuin dak, plat dak en zoldervloer. Met ISDE-subsidie, besparing en terugverdientijd. Bron: Milieu Centraal en RVO.',
@@ -154,7 +154,7 @@ ${matchCta}${faqHtml(DAK_FAQ)}
 <li><a href="https://www.rvo.nl/subsidies-financiering/svve/verduurzamingsmaatregelen" rel="noopener">RVO – SVVE: verduurzamingsmaatregelen voor VvE's</a></li></ul>`,
   },
   {
-    slug: 'vloerisolatie-kosten', updated: '2026-12-04', checked: '2026-11-30', id: 'vloer', crumb: 'Vloerisolatie',
+    slug: 'vloerisolatie-kosten', updated: '2026-12-06', checked: '2026-11-30', id: 'vloer', crumb: 'Vloerisolatie',
     title: 'Vloerisolatie kosten: € 2.150 tot € 4.200',
     h1: 'Vloerisolatie kosten: € 2.150 tot € 4.200',
     description: 'Vloerisolatie kost € 2.150 tot € 4.200, afhankelijk van de woning. Met ISDE per m², besparing per jaar en wanneer de kruipruimte te laag is.',
@@ -481,8 +481,8 @@ const GLAS_FAQ = [
 ];
 const glasFaqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: GLAS_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 export const glasisolatie = {
-  schema: [redactieArticle('/glasisolatie-kosten/', 'Glasisolatie kosten: hr++ of triple glas?', 'glasisolatie-kosten', '2026-10-16', '2026-12-04'), glasFaqSchema],
-  path: '/glasisolatie-kosten/', title: 'Glasisolatie kosten 2026: hr++ of triple glas?', h1: 'Glasisolatie kosten: hr++ of triple glas?', crumb: 'Glasisolatie', og: 'glasisolatie-kosten', lastmod: '2026-12-04', stamp: { checked: '2026-11-30', updated: '2026-12-04' },
+  schema: [redactieArticle('/glasisolatie-kosten/', 'Glasisolatie kosten: hr++ of triple glas?', 'glasisolatie-kosten', '2026-10-16', '2026-12-06'), glasFaqSchema],
+  path: '/glasisolatie-kosten/', title: 'Glasisolatie kosten 2026: hr++ of triple glas?', h1: 'Glasisolatie kosten: hr++ of triple glas?', crumb: 'Glasisolatie', og: 'glasisolatie-kosten', lastmod: '2026-12-06', stamp: { checked: '2026-11-30', updated: '2026-12-06' },
   description: 'Hr++-glas kost € 4.400 tot € 7.000 per woningtype. Triple glas in nieuwe kozijnen € 19.000 tot € 28.000. Met ISDE. Bron: Milieu Centraal en RVO.',
   body: `<article><h1>Glasisolatie kosten: hr++ of triple glas?</h1>${BYLINE}
 <p class="lead">Hr++-glas vervangt het glas in kozijnen die nog goed zijn. Triple glas hoort bij nieuwe kozijnen.</p>
