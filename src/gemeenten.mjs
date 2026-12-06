@@ -1,6 +1,6 @@
 // Subsidie per gemeente (6-12-2026): hub /subsidie-per-gemeente/ + één pagina per gemeente.
 // Isolatie en warmtepomp op één pagina (VM), met kruislink naar WarmtepompenMatch: geen dubbele gemeentepagina's op twee sites.
-// Data en bronnen: gemeenten-data.mjs. Gemeentewapens: src/assets/img/wapens/<slug>.svg (Wikimedia Commons, publiek domein).
+// Data en bronnen: gemeenten-data.mjs. Gemeentewapens: src/assets/img/wapens/<slug>.png (transparant) (Wikimedia Commons, publiek domein).
 import { existsSync } from 'node:fs';
 import { SITE, esc, ORG, AUTHOR, fmtDate } from './layout.mjs';
 import { leadCta } from './offerte.mjs';
@@ -10,8 +10,8 @@ const PUB = '2026-12-06';
 const HUB = '/subsidie-per-gemeente/';
 const eur = (n) => `€ ${n.toLocaleString('nl-NL')}`;
 const AANVRAGEN = { vooraf: 'Vóór het werk', achteraf: 'Na het werk', beide: 'Vóór of na het werk' };
-const wapen = (g, size = 72, lazy = false) => (existsSync(new URL(`./assets/img/wapens/${g.slug}.svg`, import.meta.url))
-  ? `<img class="wapen" src="/img/wapens/${g.slug}.svg" width="${size}" height="${size}" alt="${lazy ? `Wapen van ${esc(g.naam)}` : ''}"${lazy ? ' loading="lazy"' : ''}>` : '');
+const wapen = (g, size = 72, lazy = false) => (existsSync(new URL(`./assets/img/wapens/${g.slug}.png`, import.meta.url))
+  ? `<img class="wapen" src="/img/wapens/${g.slug}.png" width="${size}" height="${size}" alt="${lazy ? `Wapen van ${esc(g.naam)}` : ''}"${lazy ? ' loading="lazy"' : ''}>` : '');
 
 const regelingKaart = (r) => `<div class="card regeling"><h3>${esc(r.naam)}</h3>
 <p><strong>Bedrag:</strong> ${esc(r.bedrag)}</p>
