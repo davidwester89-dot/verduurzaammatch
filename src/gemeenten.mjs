@@ -16,7 +16,7 @@ const wapen = (g, size = 72, lazy = false) => (existsSync(new URL(`./assets/img/
 const regelingKaart = (r) => `<div class="card regeling"><h3>${esc(r.naam)}</h3>
 <p><strong>Bedrag:</strong> ${esc(r.bedrag)}</p>
 <ul>${r.voor.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>
-${r.aanvragen ? `<p><strong>Aanvragen:</strong> ${AANVRAGEN[r.aanvragen]}, tot en met ${esc(r.tot)}.</p>` : ''}
+${r.aanvragen ? `<p><strong>Aanvragen:</strong> ${AANVRAGEN[r.aanvragen]}, ${/^\d/.test(r.tot) ? `tot en met ${esc(r.tot)}` : esc(r.tot)}.</p>` : ''}
 <p><a href="${esc(r.url)}" rel="noopener" target="_blank">Bekijk de regeling: ${esc(r.link)}</a></p></div>`;
 
 const WARMTEFONDS = `<p>Met de <a href="/blog/energiebespaarlening-warmtefonds/">Energiebespaarlening van het Nationaal Warmtefonds</a> leen je € 1.000 tot € 29.000 voor isolatie, een warmtepomp of zonnepanelen. Is het inkomen van je huishouden lager dan € 60.000 bruto per jaar, dan betaal je 0% rente; anders 4,32% tot 4,77% (stand 27 november 2026).</p>`;
