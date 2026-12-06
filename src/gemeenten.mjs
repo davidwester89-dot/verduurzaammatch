@@ -16,7 +16,7 @@ const wapen = (g, size = 72, lazy = false) => (existsSync(new URL(`./assets/img/
 const regelingKaart = (r) => `<div class="card regeling"><h3>${esc(r.naam)}</h3>
 <p><strong>Bedrag:</strong> ${esc(r.bedrag)}</p>
 <ul>${r.voor.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>
-<p><strong>Aanvragen:</strong> ${AANVRAGEN[r.aanvragen]}, tot en met ${esc(r.tot)}.</p>
+${r.aanvragen ? `<p><strong>Aanvragen:</strong> ${AANVRAGEN[r.aanvragen]}, tot en met ${esc(r.tot)}.</p>` : ''}
 <p><a href="${esc(r.url)}" rel="noopener" target="_blank">Bekijk de regeling: ${esc(r.link)}</a></p></div>`;
 
 const WARMTEFONDS = `<p>Met de <a href="/blog/energiebespaarlening-warmtefonds/">Energiebespaarlening van het Nationaal Warmtefonds</a> leen je € 1.000 tot € 29.000 voor isolatie, een warmtepomp of zonnepanelen. Is het inkomen van je huishouden lager dan € 60.000 bruto per jaar, dan betaal je 0% rente; anders 4,32% tot 4,77% (stand 27 november 2026).</p>`;
@@ -25,6 +25,7 @@ const ISDE_WP = `<p>Voor een lucht-waterwarmtepomp of hybride warmtepomp krijg j
 
 function stappen(g) {
   const vooraf = [...g.isolatie, ...g.warmtepomp].some((r) => r.aanvragen === 'vooraf');
+  if (!g.isolatie.length) return `<ol class="steps"><li>Kies welke maatregelen je binnen 24 maanden laat doen: twee isolatiemaatregelen, of isolatie plus een warmtepomp, verdubbelt de ISDE.</li><li>Vraag offertes aan bij twee of drie bedrijven, met m², Rd- of U-waarde en meldcode erop.</li><li>Laat het werk uitvoeren en bewaar factuur, betaalbewijs en foto’s.</li><li>Vraag binnen 24 maanden de ISDE aan bij RVO.</li></ol>`;
   const items = vooraf ? [
     'Check met de voorwaarden hierboven of je woning in aanmerking komt: WOZ-waarde, bouwjaar of energielabel.',
     'Vraag offertes aan bij twee of drie bedrijven. Laat het aantal m², de Rd- of U-waarde en de meldcode op de offerte zetten.',
@@ -49,7 +50,7 @@ function faqVan(g) {
   return [
     ...g.faq,
     ['Kan ik de subsidie van de gemeente combineren met de ISDE?', `Meestal wel: de ISDE is een landelijke regeling die je apart aanvraagt bij RVO, na het werk. Sommige gemeentelijke regelingen bepalen dat alle subsidies samen niet hoger mogen zijn dan de kosten. Voor de ISDE moet een bedrijf het werk uitvoeren.`],
-    ['Moet ik eerst aanvragen of eerst laten isoleren?', vooraf ? `Bij de gemeente ${g.naam} vraag je (een deel van) de regelingen vóór het werk aan. Teken dus geen opdracht voordat je aanvraag binnen is. De ISDE vraag je pas na het werk aan.` : `Bij de gemeente ${g.naam} vraag je aan na het werk, met de factuur. De ISDE vraag je ook na het werk aan, binnen 24 maanden.`],
+    g.isolatie.length ? ['Moet ik eerst aanvragen of eerst laten isoleren?', vooraf ? `Bij de gemeente ${g.naam} vraag je (een deel van) de regelingen vóór het werk aan. Teken dus geen opdracht voordat je aanvraag binnen is. De ISDE vraag je pas na het werk aan.` : `Bij de gemeente ${g.naam} vraag je aan na het werk, met de factuur. De ISDE vraag je ook na het werk aan, binnen 24 maanden.`] : ['Wanneer vraag ik de ISDE aan?', 'Na het werk, binnen 24 maanden, bij RVO met DigiD. Je hebt de factuur, het betaalbewijs, de meldcode en een foto van het werk nodig.'],
     lening,
   ];
 }
@@ -59,6 +60,7 @@ const faqSchema = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPag
 const article = (path, headline, d) => ({ '@context': 'https://schema.org', '@type': 'Article', headline, mainEntityOfPage: SITE.domain + path, image: `${SITE.domain}/og/subsidie-isde.png`, datePublished: d, dateModified: d, author: AUTHOR, publisher: ORG, inLanguage: 'nl' });
 
 function leadZin(g) {
+  if (!g.isolatie.length) return `In ${esc(g.naam)} vonden we geen stadsbrede isolatiesubsidie van de gemeente voor eigenaar-bewoners. Je krijgt wel altijd de ISDE van het Rijk, en lenen kan via het Warmtefonds. Hieronder wat er wél is, hoe je het meeste uit de ISDE haalt en een rekenvoorbeeld, gecontroleerd op ${fmtDate(g.checked)}.`;
   const kort = g.kort.charAt(0).toLowerCase() + g.kort.slice(1);
   return `In ${esc(g.naam)} geeft de gemeente woningeigenaren ${esc(kort)}. ${g.warmtepomp.length ? '' : 'Een eigen warmtepompsubsidie is er niet. '}De ISDE van het Rijk komt er altijd bij${g.lening ? `, en lenen kan via de ${esc(g.lening.naam)}` : ''}. Hieronder per regeling de voorwaarden, hoe je aanvraagt en een rekenvoorbeeld, gecontroleerd op ${fmtDate(g.checked)}.`;
 }
@@ -85,7 +87,7 @@ export const gemeentePages = GEMEENTEN.map((g) => {
 ${leadCta('spouw', `gemeente_${g.slug}`)}
 <p class="note"><strong>Warmtepomp in ${esc(g.naam)}?</strong> Vergelijk offertes voor een hybride of all-electric warmtepomp via <a href="https://warmtepompenmatch.nl/offerte/?m=hybride" data-cta="gemeente_wp_offerte">WarmtepompenMatch</a>.</p>
 <h2>Isolatiesubsidie van de gemeente ${esc(g.naam)}</h2>
-${g.isolatie.map(regelingKaart).join('')}
+${g.isolatie.length ? g.isolatie.map(regelingKaart).join('') : `<p>In de subsidieregelingen van de gemeente ${esc(g.naam)} vonden we geen stadsbrede isolatiesubsidie voor eigenaar-bewoners (stand ${fmtDate(g.checked)}).</p>`}${g.vve ? `<div class="card regeling"><h3>${esc(g.vve.naam)}</h3><p>${esc(g.vve.tekst)}</p><p><a href="${esc(g.vve.url)}" rel="noopener" target="_blank">Bekijk de regeling: ${esc(g.vve.link)}</a></p></div>` : ''}
 <h2>Subsidie voor een warmtepomp in ${esc(g.naam)}</h2>
 ${g.warmtepomp.length ? g.warmtepomp.map(regelingKaart).join('') : `<p>Op de subsidiepagina’s van de gemeente ${esc(g.naam)} en in de lokale regelgeving vonden we geen eigen subsidie voor een warmtepomp (stand ${fmtDate(g.checked)}).</p>`}
 ${ISDE_WP}
@@ -122,7 +124,7 @@ export const gemeenteHub = {
 <p class="lead">Naast de landelijke ISDE geven de meeste grote gemeenten een eigen isolatiesubsidie, meestal € 750 tot € 4.000 per woning. Een paar hebben ook een duurzaamheidslening of, zoals Amsterdam, subsidie voor een hybride warmtepomp. Kies je gemeente voor de bedragen, voorwaarden en de link naar de regeling.</p>
 ${leadCta('spouw', 'gemeente_hub')}
 <div class="tbl"><table><thead><tr><th>Gemeente</th><th>Isolatie (gemeente)</th><th>Warmtepomp (gemeente)</th><th>Lening gemeente</th></tr></thead><tbody>
-${GEMEENTEN.map((g) => `<tr><td><a href="${HUB}${g.slug}/">${esc(g.naam)}</a></td><td>tot ${eur(g.isolatie[0].max)}</td><td>${g.warmtepomp.length ? eur(g.warmtepomp[0].max) : '–'}</td><td>${g.lening ? 'ja' : '–'}</td></tr>`).join('')}
+${GEMEENTEN.map((g) => `<tr><td><a href="${HUB}${g.slug}/">${esc(g.naam)}</a></td><td>${g.isolatie.length ? `tot ${eur(g.isolatie[0].max)}` : '–'}</td><td>${g.warmtepomp.length ? eur(g.warmtepomp[0].max) : '–'}</td><td>${g.lening ? 'ja' : '–'}</td></tr>`).join('')}
 </tbody></table></div>
 <p>De hoogste bedragen gelden vaak alleen bij een laag inkomen, in een bepaalde wijk of voor een groot pakket. Op elke gemeentepagina staat precies voor wie welk bedrag geldt.</p>
 <div class="gem-grid">${GEMEENTEN.map((g) => `<a class="card link gem-kaart" href="${HUB}${g.slug}/">${wapen(g, 48, true)}<span><strong>${esc(g.naam)}</strong><br>${esc(g.kort)}</span></a>`).join('')}</div>
