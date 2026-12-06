@@ -874,4 +874,29 @@ export const GEMEENTEN = [
       ['Is er in Meierijstad nog subsidie voor spouwmuurisolatie?', 'De gemeentelijke spouwmuurregeling voor lage inkomens is eind 2025 gestopt. Je krijgt nog wel de ISDE: € 5,25 per m² spouwmuur, dubbel bij een tweede maatregel binnen 24 maanden.'],
     ],
   },
+  {
+    slug: 'alkmaar', naam: 'Alkmaar', provincie: 'Noord-Holland', checked: '2026-12-06', batch: 5,
+    kort: 'Tot € 1.350 voor isolatie, € 1.600 met biobased materiaal',
+    isolatie: [{
+      naam: 'Lokale Aanpak Isolatie Alkmaar', max: 1600,
+      bedrag: 'Tot 100% van de kosten na aftrek van andere subsidies, maximaal € 1.350 per woning, of € 1.600 als je biobased isolatiemateriaal gebruikt.',
+      voor: ['Eigenaar-bewoners van een woning in Alkmaar, en VvE’s.', 'WOZ-waarde onder de NHG-grens (€ 477.000 per 1 januari 2025).', 'Label D tot en met G, of minstens twee slecht geïsoleerde bouwdelen.', 'Kosten gefactureerd en betaald vanaf 1 januari 2023.'],
+      aanvragen: 'achteraf', tot: '31 december 2028',
+      url: LR('CVDR740642'), link: 'Nadere regels subsidie voor Lokale Aanpak Isolatie Alkmaar',
+    }],
+    warmtepomp: [{
+      naam: 'Subsidie Verduurzamen Alkmaar', max: 1350,
+      bedrag: '100% van de kosten tot € 1.350 per woning, voor één of meer maatregelen samen. Een warmtepomp, zonneboiler, isolatie of thuisbatterij telt mee. Monumenten tot € 2.000, inclusief energieadvies.',
+      voor: ['Eigenaar-bewoners die de Lokale Aanpak Isolatie nog niet hebben gebruikt.', 'Woning gebouwd vóór 2019; de warmtepomp staat op de meldcodelijst van RVO.', 'Installatie door een installatiebedrijf, factuur vanaf 1 januari 2025.'],
+      aanvragen: 'achteraf', tot: '31 december 2026',
+      url: LR('CVDR758662'), link: 'Nadere regels Subsidie Verduurzamen Alkmaar',
+    }],
+    lening: null,
+    voorbeeld: '<p>Je laat 40 m² dak isoleren met houtvezel. Alkmaar vergoedt tot € 1.600 omdat het materiaal biobased is, en de ISDE is 40 × € 16,25 = € 650. Wil je in plaats daarvan eerst een hybride warmtepomp, dan kun je de Subsidie Verduurzamen gebruiken: tot € 1.350, naast de ISDE voor de warmtepomp. Je kiest één van de twee regelingen, niet allebei.</p>',
+    tip: 'Alkmaar heeft twee regelingen die je niet kunt combineren: de Lokale Aanpak Isolatie (tot € 1.600, loopt tot eind 2028) en de bredere Subsidie Verduurzamen (tot € 1.350, ook voor een warmtepomp, loopt tot 31 december 2026). Bij allebei vraag je aan na het werk, met DigiD.',
+    faq: [
+      ['Hoeveel isolatiesubsidie geeft Alkmaar?', 'Tot € 1.350 per woning, of € 1.600 met biobased isolatiemateriaal, via de Lokale Aanpak Isolatie. De WOZ-waarde moet onder € 477.000 liggen. Aanvragen kan tot en met 31 december 2028.'],
+      ['Geeft Alkmaar subsidie voor een warmtepomp?', 'Ja, via de Subsidie Verduurzamen: 100% van de kosten tot € 1.350, ook voor een warmtepomp, als je de isolatieregeling nog niet gebruikte. Die regeling loopt tot 31 december 2026.'],
+    ],
+  },
 ];
