@@ -82,7 +82,7 @@ export function layout(p) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${scriptHashes}${G.script}${emb}; style-src 'self' 'unsafe-inline'${emb}; img-src 'self' data:${G.img}${emb};${emb ? ` font-src 'self'${emb};` : ''} connect-src 'self'${G.connect} https://klikteller.matchteller.workers.dev${emb}; base-uri 'self'; form-action 'self'${emb}; object-src 'none'${FRAMES.length ? `; frame-src ${FRAMES.join(' ')}` : ''}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${scriptHashes}${G.script}${emb}; style-src 'self' 'unsafe-inline'${emb}; img-src 'self' data:${G.img}${emb};${emb ? ` font-src 'self'${emb};` : ''} connect-src 'self'${G.connect} https://klikteller.matchteller.workers.dev${p.connect || ''}${emb}; base-uri 'self'; form-action 'self'${emb}; object-src 'none'${FRAMES.length ? `; frame-src ${FRAMES.join(' ')}` : ''}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">

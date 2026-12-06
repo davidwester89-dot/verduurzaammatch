@@ -425,3 +425,6 @@ footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}table a{p
 .card.link.gem-kaart{display:flex;gap:14px;align-items:center;min-height:44px}.card.gem-kaart img.wapen{flex:0 0 auto;width:52px;height:52px;margin:0;border-radius:0;object-fit:contain}
 .gem-links a{display:inline-block;padding:6px 0}
 @media (max-width:520px){.gem-kop .wapen{width:48px;height:48px}}
+.pc-zoek{background:#fff;padding:16px 18px;border-left:5px solid var(--leaf);border-radius:2px 10px 10px 2px;margin:18px 0}
+.pc-rij{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.pc-rij input{flex:1 1 140px;min-height:44px;padding:8px 12px;font:inherit;border:1px solid var(--line);border-radius:8px;text-transform:uppercase}
+.pc-rij .btn{min-height:44px}.pc-uit:empty{display:none}.pc-uit{margin:10px 0 0}.pc-noot{margin:8px 0 0;font-size:.85em;opacity:.75}

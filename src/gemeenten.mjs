@@ -13,6 +13,14 @@ const AANVRAGEN = { vooraf: 'Vóór het werk', achteraf: 'Na het werk', beide: '
 const wapen = (g, size = 72, lazy = false) => (existsSync(new URL(`./assets/img/wapens/${g.slug}.png`, import.meta.url))
   ? `<img class="wapen" src="/img/wapens/${g.slug}.png" width="${size}" height="${size}" alt="${lazy ? `Wapen van ${esc(g.naam)}` : ''}"${lazy ? ' loading="lazy"' : ''}>` : '');
 
+const PDOK = ' https://api.pdok.nl';
+const zoeker = (titel) => `<form class="pc-zoek" data-gemeenten='${JSON.stringify(Object.fromEntries(GEMEENTEN.map((g) => [g.slug, g.naam]))).replace(/'/g, '&#39;')}'>
+<label for="pc-${titel ? 'hub' : 'gem'}"><strong>${titel || 'Andere gemeente? Zoek op postcode'}</strong></label>
+<div class="pc-rij"><input id="pc-${titel ? 'hub' : 'gem'}" name="pc" inputmode="text" autocomplete="postal-code" placeholder="1234 AB" maxlength="7" required><button class="btn" type="submit">Zoek mijn gemeente</button></div>
+<p class="pc-uit" role="status" aria-live="polite"></p>
+<p class="pc-noot">We zoeken je gemeente op bij PDOK, de kaartdienst van de overheid. Alleen je postcode gaat daarheen.</p>
+</form>`;
+
 const regelingKaart = (r) => `<div class="card regeling"><h3>${esc(r.naam)}</h3>
 <p><strong>Bedrag:</strong> ${esc(r.bedrag)}</p>
 <ul>${r.voor.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>
@@ -85,7 +93,7 @@ export const gemeentePages = GEMEENTEN.map((g) => {
   const h1 = `Subsidie isolatie en warmtepomp in ${g.naam}`;
   return {
     path, title: titelVan(g),
-    h1, crumb: g.naam, parents: [[HUB, 'Subsidie per gemeente']], navPath: '/subsidie-isde/', og: 'subsidie-isde', ogType: 'article', lastmod: PUB,
+    h1, crumb: g.naam, parents: [[HUB, 'Subsidie per gemeente']], navPath: '/subsidie-isde/', og: 'subsidie-isde', ogType: 'article', lastmod: PUB, scripts: ['/js/gemeentezoeker.js'], connect: PDOK,
     description: beschrijving(g),
     article: { date: PUB, updated: PUB }, stamp: { checked: g.checked, updated: PUB },
     schema: [article(path, h1, PUB), faqSchema(faq)],
@@ -111,24 +119,26 @@ ${stappen(g)}
 ${faqHtml(faq)}
 <h2>Andere gemeenten</h2>
 <p class="gem-links">${andere(g).map((x) => `<a href="${HUB}${x.slug}/">${esc(x.naam)}</a>`).join(' · ')} · <a href="${HUB}">alle gemeenten</a></p>
+${zoeker()}
 </article>`,
   };
 });
 
 const HUB_FAQ = [
   ['Welke subsidie is er voor isolatie naast de ISDE?', 'Veel gemeenten hebben een eigen isolatiesubsidie, vaak van € 750 tot € 4.000 per woning, soms hoger bij een laag inkomen of in bepaalde wijken. Je kunt die meestal naast de ISDE van het Rijk krijgen.'],
-  ['Geeft mijn gemeente subsidie voor een warmtepomp?', 'Zelden. Van de grote gemeenten hier heeft alleen Amsterdam een eigen bedrag voor een hybride warmtepomp (€ 2.500). Overal krijg je wel de ISDE van het Rijk.'],
+  ['Geeft mijn gemeente subsidie voor een warmtepomp?', 'Zelden. Van de grote gemeenten hier hebben alleen Amsterdam (€ 2.500 voor een hybride warmtepomp) en Amstelveen (30% van de factuur, tot € 2.000) een eigen bedrag. Overal krijg je wel de ISDE van het Rijk.'],
   ['Wat is een duurzaamheidslening van de gemeente?', 'Een lening met lage rente die de gemeente via SVn aanbiedt, bijvoorbeeld in Rotterdam, Groningen en Almere. Vaak geldt die pas als het Nationaal Warmtefonds je geen Energiebespaarlening geeft.'],
   ['Moet ik de subsidie van de gemeente vóór of na het werk aanvragen?', 'Dat verschilt per gemeente. In Amsterdam, Den Haag, Tilburg en Almere vraag je vooraf aan, in Utrecht, Eindhoven, Breda en Nijmegen achteraf. In Rotterdam mag allebei.'],
 ];
 
 export const gemeenteHub = {
   path: HUB, title: 'Subsidie isolatie per gemeente 2026: regelingen en leningen', h1: 'Subsidie voor isolatie en warmtepomp per gemeente', crumb: 'Subsidie per gemeente',
-  navPath: '/subsidie-isde/', og: 'subsidie-isde', lastmod: PUB, stamp: { checked: PUB, updated: PUB },
+  navPath: '/subsidie-isde/', og: 'subsidie-isde', lastmod: PUB, stamp: { checked: PUB, updated: PUB }, scripts: ['/js/gemeentezoeker.js'], connect: PDOK,
   description: 'Subsidie voor isolatie en warmtepomp per gemeente: bedragen, voorwaarden en leningen van de grootste gemeenten, naast de ISDE en het Warmtefonds.',
   schema: [article(HUB, 'Subsidie voor isolatie en warmtepomp per gemeente', PUB), faqSchema(HUB_FAQ)],
   body: `<article><h1>Subsidie voor isolatie en warmtepomp per gemeente</h1><p class="src">Door ${SITE.owner}</p>
 <p class="lead">Naast de landelijke ISDE geven de meeste grote gemeenten een eigen isolatiesubsidie, meestal € 750 tot € 4.000 per woning. Een paar hebben ook een duurzaamheidslening of, zoals Amsterdam, subsidie voor een hybride warmtepomp. Kies je gemeente voor de bedragen, voorwaarden en de link naar de regeling.</p>
+${zoeker('Zoek je gemeente op postcode')}
 ${leadCta('spouw', 'gemeente_hub')}
 <div class="tbl"><table><thead><tr><th>Gemeente</th><th>Isolatie (gemeente)</th><th>Warmtepomp (gemeente)</th><th>Lening gemeente</th></tr></thead><tbody>
 ${GEMEENTEN.map((g) => `<tr><td><a href="${HUB}${g.slug}/">${esc(g.naam)}</a></td><td>${g.isolatie.length ? `tot ${eur(g.isolatie[0].max)}` : '–'}</td><td>${g.warmtepomp.length ? eur(g.warmtepomp[0].max) : '–'}</td><td>${g.lening ? 'ja' : '–'}</td></tr>`).join('')}
