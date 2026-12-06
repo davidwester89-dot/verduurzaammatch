@@ -18,3 +18,14 @@ test('offertemodule: Slimster actief voor isolatie (Isolation) en glas (Glazier)
 test('offertemodule: keuzehulp leest de offertemodule nooit', () => {
   for (const f of ['src/lib/match.js', 'src/assets/js/quiz.js']) assert.ok(!/leads|LEADPARTNERS|offerte\.mjs/.test(readFileSync(f, 'utf8')), f);
 });
+
+test('offerte korte route 6-12: alleen de keuze isolatie/glas (ander Slimster-product), daarna vinkje + knop; geen eigen vragenlijst meer', () => {
+  const o = readFileSync('dist/offerte/index.html', 'utf8');
+  assert.match(o, /data-q="maatregel"/);
+  for (const c of ['isolatie', 'glas']) assert.match(o, new RegExp(`name="maatregel" value="${c}"`));
+  for (const k of ['postcode', 'woning', 'bouwjaar', 'wanneer']) assert.doesNotMatch(o, new RegExp(`data-q="${k}"`));
+  assert.ok(o.indexOf('id="l-ok"') < o.indexOf('<h2>Zo werkt het</h2>'));
+  const js = readFileSync('src/assets/js/offerte.js', 'utf8');
+  assert.match(js, /p\.producten && p\.producten\[a\.maatregel\]/);
+  assert.match(js, /ktOfferte\('formulier'/);
+});

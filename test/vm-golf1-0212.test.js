@@ -9,7 +9,7 @@ execSync('node build.mjs', { stdio: 'ignore' });
 const html = (pad) => readFileSync('dist' + pad + 'index.html', 'utf8');
 const main = (pad) => { const h = html(pad); return h.slice(h.indexOf('<main'), h.indexOf('</main>')); };
 const GOLF1 = '2026-12-02';
-const OFFERTE_3_12 = '2026-12-04'; // 4-12: offerteformulier Slimster actief op spouw, dak, vloer en glas
+const OFFERTE_3_12 = '2026-12-06'; // 6-12: offerteblok korte route. // 4-12: offerteformulier Slimster actief op spouw, dak, vloer en glas
 
 test('golf 1: spouw en dak hebben een direct antwoord van 40 tot 60 woorden en een note-CTA naar match en ISDE-rekenhulp', () => {
   for (const [pad, label] of [['/spouwmuurisolatie-kosten/', 'Direct checken'], ['/dakisolatie-kosten/', 'Direct rekenen of kiezen']]) {
@@ -39,7 +39,7 @@ test('golf 1: alleen spouw en dak gaan naar 2026-12-02; vloer, glas, zonneboiler
     for (const d of [...f.ld, ...f.og]) assert.equal(d, OFFERTE_3_12, pad + ' ' + d);
   }
   assert.equal(sm.get('/vloerisolatie-kosten/'), OFFERTE_3_12);
-  assert.equal(sm.get('/glasisolatie-kosten/'), '2026-12-04'); // 4-12: offerteformulier glas
+  assert.equal(sm.get('/glasisolatie-kosten/'), '2026-12-06'); // 6-12: offerteblok korte route
   assert.equal(sm.get('/blog/zonneboiler-kosten/'), '2026-12-06'); // 6-12 SEO/AEO-ronde
   assert.equal(sm.get('/gidsen/'), '2026-11-05');
 });
