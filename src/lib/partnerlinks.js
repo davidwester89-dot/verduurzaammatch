@@ -51,7 +51,7 @@ export function uitgaand(id, partnerlinks = PARTNERLINKS, maatregel) {
 
 // Partnerzin: geen label per knop, maar precies één korte zin direct na elk blok waarin een partnerlink staat
 // (rel sponsored). Werkt automatisch: staat er geen partnerlink in een blok, dan komt er ook geen zin.
-export const PARTNER_NOOT = 'Sommige links zijn partnerlinks; dat verandert de volgorde nooit.';
+export const PARTNER_NOOT = 'Sommige links zijn partnerlinks; de match blijft onafhankelijk.';
 export const NOOT_HTML = `<p class="pnoot">${PARTNER_NOOT}</p>`;
 const SPONSORED = /<a\s[^>]*rel="[^"]*\bsponsored\b/;
 /** Eén blok als string: de zin erachter als er een partnerlink in staat. */
@@ -81,9 +81,21 @@ export function partnerNoten(html, opts) {
   return out + html.slice(i);
 }
 
-/** Offerteblok bij een maatregel in de uitslag: alleen aanbieders met een partnerlink voor die maatregel, in vaste volgorde (AANBIEDERS), plus de partnerzin. */
-export function offerteBlok(maatregel, partnerlinks = PARTNERLINKS) {
+// Slimster-offertes (leadpartner, besluit 6-12-2026: bovenaan na de match). Interne link naar /offerte/ (formulier van Slimster),
+// per maatregel de offertecategorie. Moet gelijk lopen met de actieve Slimster-categorieën in src/lib/leads.js (test bewaakt dat).
+// Alleen het offerteblok onder een uitslag verandert; welke maatregel de match kiest en in welke volgorde, blijft zoals het was.
+export const SLIMSTER_OFFERTE = { spouw: 'isolatie', dak: 'isolatie', vloer: 'isolatie', glas: 'glas' };
+export const PTAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+/** Offerteblok bij een maatregel in de uitslag: eerst Slimster (Official Partner, als die de maatregel doet), daarna aanbieders met
+ *  een partnerlink voor die maatregel in vaste volgorde (AANBIEDERS), plus de partnerzin. data-pos = plek voor de klikteller. */
+export function offerteBlok(maatregel, partnerlinks = PARTNERLINKS, slimster = SLIMSTER_OFFERTE) {
   const ids = Object.keys(AANBIEDERS).filter((a) => AANBIEDERS[a].voor.includes(maatregel) && partnerUrl(a, maatregel, partnerlinks));
-  if (!ids.length) return '';
-  return metNoot('<p class="offerteblok"><strong>Offerte aanvragen:</strong> ' + ids.map((a) => { const l = uitgaand(a, partnerlinks, maatregel); return `<a href="${l.href}" rel="${l.rel}" data-vendor="${a}">${l.naam}</a>`; }).join(' · ') + '</p>');
+  const cat = slimster[maatregel];
+  if (!ids.length && !cat) return '';
+  let n = 0;
+  const pos = () => `uitslag_${maatregel}_${++n}`;
+  const top = cat ? `<p class="ob-top"><a class="btn ob-knop" href="/offerte/?m=${cat}" data-vendor="slimster" data-lead="${cat}" data-pos="${pos()}" data-cta="uitslag_offerte"><img class="mlogo" src="/img/partners/slimster.png" alt="" width="20" height="20" decoding="async">Offertes via Slimster</a>${PTAG}</p>` : '';
+  const rest = ids.length ? `<p class="ob-rest">${cat ? 'Of vergelijk bij' : '<strong>Offerte aanvragen:</strong>'} ` + ids.map((a) => { const l = uitgaand(a, partnerlinks, maatregel); return `<a href="${l.href}" rel="${l.rel}" data-vendor="${a}" data-pos="${pos()}" data-cta="uitslag_offerte">${l.naam}</a>`; }).join(' · ') + '</p>' : '';
+  return metNoot(`<div class="offerteblok">${top}${rest}</div>`);
 }

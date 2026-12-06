@@ -296,11 +296,11 @@ ${metNoot(`<div class="table-wrap ov offerteblok"><table class="data ov-t"><thea
 const VRAAG1 = `<div class="wrap qwrap"><div class="hero-q"><p class="hero-q-step">Vraag 1 van ${Object.keys(VRAGEN).length}</p><p class="hero-q-title" id="hq">${esc(VRAGEN.woning.label)}</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${Object.entries(VRAGEN.woning.opties).map(([v, l]) => `<a class="choice" href="/verduurzaam-match/?woning=${v}" rel="nofollow">${woningIcoon(v)}<span class="choice-lbl">${esc(l)}</span></a>`).join('')}</div></div></div>`;
 
 export const home = {
-  path: '/', title: 'Huis verduurzamen: wat eerst? | VerduurzaamMatch', og: 'home', lastmod: '2026-12-03',
+  path: '/', title: 'Huis verduurzamen: wat eerst? | VerduurzaamMatch', og: 'home', lastmod: '2026-12-06',
   description: 'Huis verduurzamen in 2026: welke stap eerst, wat het kost en welke subsidie of lening je krijgt. Doe de gratis match en zie besparing en terugverdientijd.',
   // Organization en WebSite staan op elke pagina (layout.mjs, siteGraph). FAQPage hoort bij de zichtbare vragen hieronder.
   // L7 30-11: de ISDE-2027-alinea noemt de bedragen zelf. dateModified hoort bij die tekstwijziging.
-  schema: [{ '@context': 'https://schema.org', '@type': 'FAQPage', dateModified: '2026-12-03', mainEntity: homeFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
+  schema: [{ '@context': 'https://schema.org', '@type': 'FAQPage', dateModified: '2026-12-06', mainEntity: homeFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
   full: true,
   body: `<section class="hero"><div class="wrap hero-in"><div class="hero-txt"><p class="brand">${BRAND}</p><h1 class="tagline">${esc(SITE.tagline)}</h1>
 <p class="lead">Vijf vragen over je huis. Je ziet welke maatregel het meeste oplevert, wat hij kost en hoe snel je hem terugverdient.</p>
@@ -366,10 +366,10 @@ const fs = Object.entries(VRAGEN).map(([k, v], i) => `<fieldset data-q="${k}"${i
 export const quiz = {
   path: '/verduurzaam-match/', title: 'VerduurzaamMatch: welke stap eerst voor jouw huis?', h1: 'VerduurzaamMatch', crumb: 'VerduurzaamMatch', og: 'match',
   description: 'Vijf vragen over je woning. Direct advies welke verduurzaming eerst, met kosten, ISDE-subsidie en terugverdientijd.',
-  // L7: partnerlinks in quiz.js en woningpictogrammen. dateModified = lastmod = stempel. 3-12-2026: partnerlinks naar productpagina.
-  lastmod: '2026-12-03', stamp: { updated: '2026-12-03' },
+  // L7: partnerlinks in quiz.js en woningpictogrammen. dateModified = lastmod = stempel. 3-12-2026: partnerlinks naar productpagina. 6-12: Slimster bovenaan in het offerteblok, partnerzin herschreven.
+  lastmod: '2026-12-06', stamp: { updated: '2026-12-06' },
   scripts: ['/js/quiz.js'],
-  schema: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'VerduurzaamMatch', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: SITE.domain + '/verduurzaam-match/', dateModified: '2026-12-03' }],
+  schema: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'VerduurzaamMatch', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: SITE.domain + '/verduurzaam-match/', dateModified: '2026-12-06' }],
   body: `<h1>VerduurzaamMatch</h1><p class="lead">Welke stap levert in jouw huis het meeste op?</p>
 <form class="quiz stap" id="form" novalidate>
 <div class="qprog"><p id="q-prog">0 van ${Object.keys(VRAGEN).length} vragen beantwoord</p><div class="qbar" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="${Object.keys(VRAGEN).length}" aria-valuenow="0"><span id="q-bar"></span></div></div>

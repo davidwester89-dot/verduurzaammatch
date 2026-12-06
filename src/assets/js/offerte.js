@@ -6,7 +6,7 @@ import { VRAGEN } from './lib/match.js';
 const OPTIES = { woning: VRAGEN.woning.opties, bouwjaar: VRAGEN.bouwjaar.opties };
 import { track } from './consent.js';
 // Partnernoot hier lokaal (zelfde tekst als PARTNER_NOOT in src/lib/partnerlinks.js): partnerlinks.js is build-time en gaat niet naar de client.
-const metNoot = (html) => html + '<p class="pnoot">Sommige links zijn partnerlinks; dat verandert de volgorde nooit.</p>';
+const metNoot = (html) => html + '<p class="pnoot">Sommige links zijn partnerlinks; de match blijft onafhankelijk.</p>';
 
 const form = document.getElementById('lead');
 const sets = [...form.querySelectorAll('fieldset[data-q]')];

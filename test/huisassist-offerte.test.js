@@ -33,7 +33,7 @@ test('offerteblok: rel sponsored, juiste deeplink, precies één partnerzin; lee
   assert.ok(glas.includes(`href="${ESSENT_ISOLATIE_URL}" rel="sponsored nofollow noopener" data-vendor="essent_isolatie"`));
   assert.ok(!glas.includes('huisassist'));
   assert.equal(glas.split(NOOT_HTML).length - 1, 1);
-  assert.equal(offerteBlok('spouw', {}), '');
+  assert.equal(offerteBlok('spouw', {}, {}), '');
   assert.doesNotMatch(JSON.stringify(PARTNERLINKS), /zendure/i);
 });
 
