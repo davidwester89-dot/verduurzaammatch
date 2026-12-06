@@ -6,7 +6,6 @@ export default {
   date: '2026-11-12',
   updated: '2026-11-17',
   checked: '2026-11-09',
-  author: 'Redactie VerduurzaamMatch',
   image: 'hybride-warmtepomp-kosten',
   alt: 'Buitenunit van een warmtepomp naast een woning met cv-ketel binnen',
   body: `<p>Je wilt van het gas af, maar wat doe je eerst: isoleren of een warmtepomp? Het antwoord hangt af van welke warmtepomp je wilt en hoe goed je huis nu al geïsoleerd is.</p>

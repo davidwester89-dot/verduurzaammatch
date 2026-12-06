@@ -1,4 +1,5 @@
 import { SITE, esc, BRAND, ORG, AUTHOR, fmtDate, GA_ID } from './layout.mjs';
+import { AUTEUR } from './auteurs.mjs';
 import { MAATREGELEN, SOURCES, WONINGEN, CHECKED, terugverdien } from './lib/maatregelen.js';
 import { VRAGEN } from './lib/match.js';
 import { icoon, woningIcoon } from './lib/iconen.js';
@@ -227,7 +228,7 @@ export const gidsPages = GIDSEN.map((g) => ({
   article: { date: '2026-10-15', updated: g.updated }, stamp: { checked: g.checked || CHECKED, updated: g.updated },
   schema: [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, image: `${SITE.domain}/og/${g.slug}.png`, datePublished: '2026-10-15', dateModified: g.updated, author: AUTHOR, publisher: ORG, inLanguage: 'nl' }]
     .concat(g.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
-  body: `<article><h1>${esc(g.h1)}</h1>${img(g.slug, g.alt)}<p class="src">Door ${SITE.owner} · 15 oktober 2026</p>${g.body()}${leadCta(g.id, `gids_${g.id}`)}${offerteGids(g.id, g.crumb)}<p>Weet je nog niet welke stap eerst? Lees <a href="/blog/huis-verduurzamen-waar-beginnen/">Huis verduurzamen: welke maatregel eerst?</a></p>${toolLinks(g.id)}</article>`,
+  body: `<article><h1>${esc(g.h1)}</h1>${img(g.slug, g.alt)}<p class="src">Door ${AUTEUR} · 15 oktober 2026</p>${g.body()}${leadCta(g.id, `gids_${g.id}`)}${offerteGids(g.id, g.crumb)}<p>Weet je nog niet welke stap eerst? Lees <a href="/blog/huis-verduurzamen-waar-beginnen/">Huis verduurzamen: welke maatregel eerst?</a></p>${toolLinks(g.id)}</article>`,
 }));
 
 export const gidsHub = {
@@ -386,9 +387,9 @@ ${src('spouw', 'dak', 'vloer', 'glas', 'hybride', 'allelectric', 'zon', 'batteri
 };
 
 // ---- Subsidie ----
-/** Article-schema met de redactie als auteur (byline "Door Redactie VerduurzaamMatch" op de pagina). */
+/** Article-schema met de auteursnaam van de pagina (src/auteurs.mjs). */
 const redactieArticle = (path, headline, og, datePublished, dateModified) => ({ '@context': 'https://schema.org', '@type': 'Article', headline, mainEntityOfPage: SITE.domain + path, image: `${SITE.domain}/og/${og}.png`, datePublished, dateModified, author: AUTHOR, publisher: ORG, inLanguage: 'nl' });
-const BYLINE = `<p class="src">Door ${SITE.owner}</p>`;
+const BYLINE = `<p class="src">Door ${AUTEUR}</p>`;
 export const subsidie = {
   schema: [redactieArticle('/subsidie-isde/', 'ISDE-subsidie isolatie 2026', 'subsidie-isde', '2026-10-15', '2026-12-06')],
   path: '/subsidie-isde/', title: 'ISDE-subsidie isolatie 2026: bedragen en voorwaarden', h1: 'ISDE-subsidie isolatie 2026', crumb: 'ISDE-subsidie', og: 'subsidie-isde', lastmod: '2026-12-06', stamp: { checked: '2026-10-26', updated: '2026-12-06' },

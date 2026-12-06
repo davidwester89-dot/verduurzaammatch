@@ -4,7 +4,6 @@ export default {
   description: 'Wat kost een beter energielabel? Welke maatregelen je label het meest verbeteren, wat ze kosten, welke subsidie en lening er zijn en hoe je het aanpast.',
   date: '2026-11-26',
   checked: '2026-11-26',
-  author: 'Redactie VerduurzaamMatch',
   body: `<p>Je wilt een beter energielabel, bijvoorbeeld omdat je gaat verkopen, een huis koopt of meer wilt kunnen lenen. Wat kost dat? Dat hangt af van wat je huis nu heeft en welke maatregel je kiest. Hier lees je hoe het label tot stand komt, wat de bekendste maatregelen kosten, hoe je het betaalt en hoe je daarna een nieuw label krijgt.</p>
 <p><strong>Kort gezegd:</strong> je label gaat omhoog als je huis minder fossiele energie nodig heeft. Isoleren is de basis: spouwmuurisolatie vanaf € 800, vloerisolatie vanaf € 2.150 en een schuin dak vanaf € 6.000 (tussenwoning). Voor de kosten krijg je ISDE-subsidie, en met label E, F of G mag je tot € 20.000 extra hypotheek nemen voor energiebesparende maatregelen.</p>
 <p>Wil je weten welke stap bij jouw huis eerst komt? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>

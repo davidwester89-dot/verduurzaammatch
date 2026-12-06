@@ -9,7 +9,6 @@ export default {
   date: '2026-12-05',
   checked: '2026-12-05',
   updated: '2026-12-06',
-  author: 'Redactie VerduurzaamMatch',
   image: 'zonnepanelen-na-2027',
   alt: 'Zonnepanelen op een schuin dak met de zon erboven',
   faq: [

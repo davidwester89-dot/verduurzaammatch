@@ -5,7 +5,6 @@ export default {
   date: '2026-10-16',
   updated: '2026-12-06',
   checked: '2026-12-06', // rentetabel Warmtefonds (bijgewerkt 27-11-2026) en voorwaarden nagekeken op 6-12
-  author: 'Redactie VerduurzaamMatch',
   image: 'energiebespaarlening-warmtefonds',
   faq: [
     ['Hoeveel kun je lenen met de Energiebespaarlening?', 'Minimaal € 1.000 en maximaal € 29.000. De looptijd is 7, 10 of 15 jaar; boven € 15.000 kan ook 20 jaar.'],

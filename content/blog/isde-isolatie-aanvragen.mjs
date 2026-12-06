@@ -6,7 +6,6 @@ export default {
   date: '2026-10-22',
   updated: '2026-11-17',
   checked: '2026-10-22',
-  author: 'Redactie VerduurzaamMatch',
   image: 'subsidie-isde',
   alt: 'Huis met een euroteken en een vinkje voor subsidie',
   body: `<p>Je laat je spouwmuur of dak isoleren en wilt de ISDE-subsidie van RVO. Die krijg je pas achteraf, en een aanvraag wordt afgewezen als er iets ontbreekt: een meldcode, het aantal m² op de factuur of een foto van het werk. Hier lees je per stap wat je regelt, welke eisen RVO stelt en waar het vaak misgaat.</p>

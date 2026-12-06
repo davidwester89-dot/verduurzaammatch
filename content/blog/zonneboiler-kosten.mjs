@@ -6,7 +6,6 @@ export default {
   date: '2026-10-27',
   updated: '2026-12-06',
   checked: '2026-10-27',
-  author: 'Redactie VerduurzaamMatch',
   image: 'zonneboiler-kosten',
   alt: 'Getekend huis met een zonnecollector op het dak, verbonden met een boilervat voor warm water',
   // Zelfde feiten als de tabellen hierboven (Milieu Centraal, RVO). Geen extra bedragen.

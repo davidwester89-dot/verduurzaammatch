@@ -5,7 +5,6 @@ export default {
   description: 'Het kabinet wil de energiebelasting op gas in 2027 verhogen en op stroom verlagen. Wat dat voorstel betekent voor isoleren en een (hybride) warmtepomp.',
   date: '2026-10-22',
   checked: '2026-10-22',
-  author: 'Redactie VerduurzaamMatch',
   image: 'hybride-warmtepomp-kosten',
   alt: 'Buitenunit van een warmtepomp naast een woning met cv-ketel binnen',
   body: `<p>Twijfel je of je dit jaar nog gaat isoleren, of een hybride warmtepomp neemt? Dan wil je weten wat je energierekening de komende jaren doet. Met het Belastingplan 2027 heeft het kabinet nieuwe tarieven voor de energiebelasting voorgesteld: gas wordt iets duurder, stroom iets goedkoper. Hier lees je wat er in het voorstel staat en wat het betekent voor jouw plannen.</p>

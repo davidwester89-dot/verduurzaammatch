@@ -4,7 +4,6 @@ export default {
   description: 'Wat kost gevelisolatie in 2026? Prijzen per woningtype voor de buitenkant, een voorzetwand aan de binnenkant, ISDE-subsidie per m² en terugverdientijd.',
   date: '2026-11-03',
   checked: '2026-11-03',
-  author: 'Redactie VerduurzaamMatch',
   body: `<p>Je huis heeft geen spouw, of een spouw die niet te vullen is. Dan blijft gevelisolatie over: aan de buitenkant van je muren of met een voorzetwand aan de binnenkant. Maar wat kost dat, en is een offerte van € 20.000 normaal? Hier lees je de bedragen van Milieu Centraal, de ISDE-subsidie van RVO en hoe snel je het terugverdient.</p>
 <p><strong>Kort gezegd:</strong> Milieu Centraal rekent voor isoleren aan de buitenkant ongeveer € 10.000 voor een tussenwoning tot € 34.000 voor een vrijstaande woning. Een voorzetwand aan de binnenkant van een hoekwoning (woonkamer) kost ongeveer € 6.500 als je hem laat plaatsen. De ISDE is € 20,25 per m² bij één maatregel.</p>
 <p>Weet je nog niet welke stap bij jouw huis past? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
