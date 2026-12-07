@@ -367,8 +367,8 @@ const fs = Object.entries(VRAGEN).map(([k, v], i) => `<fieldset data-q="${k}"${i
 export const quiz = {
   path: '/verduurzaam-match/', title: 'VerduurzaamMatch: welke stap eerst voor jouw huis?', h1: 'VerduurzaamMatch', crumb: 'VerduurzaamMatch', og: 'match',
   description: 'Vijf vragen over je woning. Direct advies welke verduurzaming eerst, met kosten, ISDE-subsidie en terugverdientijd.',
-  // L7: partnerlinks in quiz.js en woningpictogrammen. dateModified = lastmod = stempel. 3-12-2026: partnerlinks naar productpagina. 6-12: Slimster bovenaan in het offerteblok, partnerzin herschreven.
-  lastmod: '2026-12-06', stamp: { updated: '2026-12-06' },
+  // L7: partnerlinks in quiz.js en woningpictogrammen. dateModified = lastmod = stempel. 3-12-2026: partnerlinks naar productpagina. 6-12: Slimster bovenaan in het offerteblok, partnerzin herschreven. 7-12: knop 'Ontvang offerte' zonder partnernaam (Slimster pas onder het formulier).
+  lastmod: '2026-12-07', stamp: { updated: '2026-12-07' },
   scripts: ['/js/quiz.js'],
   schema: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'VerduurzaamMatch', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: SITE.domain + '/verduurzaam-match/', dateModified: '2026-12-06' }],
   body: `<h1>VerduurzaamMatch</h1><p class="lead">Welke stap levert in jouw huis het meeste op?</p>

@@ -95,7 +95,7 @@ export function offerteBlok(maatregel, partnerlinks = PARTNERLINKS, slimster = S
   if (!ids.length && !cat) return '';
   let n = 0;
   const pos = () => `uitslag_${maatregel}_${++n}`;
-  const top = cat ? `<p class="ob-top"><a class="btn ob-knop" href="/offerte/?m=${cat}" data-vendor="slimster" data-lead="${cat}" data-pos="${pos()}" data-cta="uitslag_offerte"><img class="mlogo" src="/img/partners/slimster.png" alt="" width="20" height="20" decoding="async">Offertes via Slimster</a>${PTAG}</p>` : '';
+  const top = cat ? `<p class="ob-top"><a class="btn ob-knop" href="/offerte/?m=${cat}" data-vendor="slimster" data-lead="${cat}" data-pos="${pos()}" data-cta="uitslag_offerte">Ontvang offerte</a></p>` : '';
   const rest = ids.length ? `<p class="ob-rest">${cat ? 'Of vergelijk bij' : '<strong>Offerte aanvragen:</strong>'} ` + ids.map((a) => { const l = uitgaand(a, partnerlinks, maatregel); return `<a href="${l.href}" rel="${l.rel}" data-vendor="${a}" data-pos="${pos()}" data-cta="uitslag_offerte">${l.naam}</a>`; }).join(' · ') + '</p>' : '';
   return metNoot(`<div class="offerteblok">${top}${rest}</div>`);
 }
