@@ -1,3 +1,4 @@
+import { OFFERTEKNOP_TEST } from './nuchter-datums-helper.mjs';
 // AEO + CRO Golf 1 (push wo 2-12-2026): alleen spouw- en dakisolatie. Direct antwoord onder de H1 en een note-CTA ernaast.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,11 +35,12 @@ test('golf 1: alleen spouw en dak gaan naar 2026-12-02; vloer, glas, zonneboiler
   for (const pad of ['/spouwmuurisolatie-kosten/', '/dakisolatie-kosten/']) {
     const f = dateFields(html(pad));
     // 3-12 (optimalisatieronde): offerteblok op spouw, dak en vloer, datum naar 2026-12-03.
-    assert.equal(f.visible, OFFERTE_3_12, pad);
-    assert.equal(sm.get(pad), OFFERTE_3_12, pad);
-    for (const d of [...f.ld, ...f.og]) assert.equal(d, OFFERTE_3_12, pad + ' ' + d);
+    const want = OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : OFFERTE_3_12;
+    assert.equal(f.visible, want, pad);
+    assert.equal(sm.get(pad), want, pad);
+    for (const d of [...f.ld, ...f.og]) assert.equal(d, want, pad + ' ' + d);
   }
-  assert.equal(sm.get('/vloerisolatie-kosten/'), OFFERTE_3_12);
+  assert.equal(sm.get('/vloerisolatie-kosten/'), '2026-12-08'); // offerteknop bovenaan 8-12
   assert.equal(sm.get('/glasisolatie-kosten/'), '2026-12-06'); // 6-12: offerteblok korte route
   assert.equal(sm.get('/blog/zonneboiler-kosten/'), '2026-12-06'); // 6-12 SEO/AEO-ronde
   assert.equal(sm.get('/gidsen/'), '2026-11-05');

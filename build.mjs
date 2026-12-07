@@ -9,10 +9,11 @@ import { toolPages } from './src/tools.mjs';
 import { offertePages } from './src/offerte.mjs';
 import { gemeenteHub, gemeentePages } from './src/gemeenten.mjs';
 import { LEADS, ROUTING, LEADS_PREVIEW } from './src/leads.config.mjs';
+import { tilOfferteknop, offerteknopHtml } from './src/offerteknop-top.mjs';
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
 const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, vulAuteur(p, s)); };
-export const pages = [P.home, P.quiz, P.subsidie, gemeenteHub, ...gemeentePages, P.isde2027, P.glasisolatie, P.gidsHub, ...P.gidsPages, blogHub, ...blogPages, ...toolPages, ...offertePages, P.over, P.bronnen, P.privacy, P.disclaimer, P.notfound].map(nuchterDatum).map(tilAuteur);
+export const pages = [P.home, P.quiz, P.subsidie, gemeenteHub, ...gemeentePages, P.isde2027, P.glasisolatie, P.gidsHub, ...P.gidsPages, blogHub, ...blogPages, ...toolPages, ...offertePages, P.over, P.bronnen, P.privacy, P.disclaimer, P.notfound].map(nuchterDatum).map(tilAuteur).map(tilOfferteknop);
 // GitHub Pages kent geen server-side 301: oude URL's krijgen een doorverwijspagina (meta refresh 0 + canonical), buiten de sitemap.
 // Geen noindex meer (audit 6-12, keuze Dave): zo leest Google de directe doorverwijzing als 301 en gaan de signalen mee.
 export const REDIRECTS = [
@@ -34,7 +35,7 @@ const redirectHtml = (to, label) => `<!doctype html>
 </html>
 `;
 for (const [from, to, label] of REDIRECTS) write(join(OUT, from, 'index.html'), redirectHtml(to, label));
-for (const p of pages) write(p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html'), layout(p));
+for (const p of pages) write(p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html'), offerteknopHtml(p.path, layout(p)));
 // Offertemodule uit (geen offertepagina's): offerte.js en offerte-bedankt.js niet publiceren (geen slapende scripts).
 const OFFERTE_AAN = offertePages.length > 0;
 cpSync('src/assets/js', join(OUT, 'js'), { recursive: true, filter: (p) => OFFERTE_AAN || !/[\\/]offerte(-bedankt)?\.js$/.test(p) });

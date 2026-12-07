@@ -439,3 +439,6 @@ footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}table a{p
 /* offerte korte route (6-12): vinkje + knop direct in beeld, knop op mobiel over de volle breedte */
 .lead.kort{max-width:740px;margin:12px 0 24px}.lead.kort .toestemming{display:flex;gap:10px;align-items:flex-start;padding:10px 0}.lead.kort fieldset{margin-bottom:8px}
 @media(max-width:600px){.lead.kort .actions .btn{width:100%}}
+/* Offerteknop bovenaan top-10 pagina's (7-12) */
+.topofferte{margin:.9rem 0 1.25rem}
+@media(max-width:600px){.topofferte .btn{width:100%}}
