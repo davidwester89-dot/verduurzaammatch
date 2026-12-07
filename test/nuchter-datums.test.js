@@ -19,17 +19,17 @@ test('stijlrelease 13-11: exacte bijgewerkt-/lastmod-/dateModified-datums, uitsl
 import { nuchterDatum } from '../src/nuchter-datums.mjs';
 // /verduurzaam-match/ verliet de stijlpin: quiz.js toont nieuwe partnerlinks. Squash naar main op 30-11.
 // Woningpictogrammen (zelfde dag) voegen dateModified toe op het WebApplication-schema; datePublished blijft afwezig.
-test('verduurzaam-match: partnerlinks naar productpagina (3-12) dragen 2026-12-06, dateModified op WebApplication', () => {
+test('verduurzaam-match: partnerlinks naar productpagina (3-12) dragen 2026-12-07 (knop Ontvang offerte), dateModified op WebApplication', () => {
   assert.equal(STIJL_PADEN.has('/verduurzaam-match/'), false);
   const html = readFileSync('dist/verduurzaam-match/index.html', 'utf8');
   const fields = dateFields(html);
-  assert.equal(fields.visible, '2026-12-06');
-  assert.equal(readSitemap('dist').get('/verduurzaam-match/'), '2026-12-06');
-  assert.deepEqual(fields.ld, ['2026-12-06']);
+  assert.equal(fields.visible, '2026-12-07');
+  assert.equal(readSitemap('dist').get('/verduurzaam-match/'), '2026-12-07');
+  assert.deepEqual(fields.ld, ['2026-12-07']);
   assert.deepEqual(fields.og, []);
   const apps = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((j) => j['@type'] === 'WebApplication');
   assert.equal(apps.length, 1);
-  assert.equal(apps[0].dateModified, '2026-12-06');
+  assert.equal(apps[0].dateModified, '2026-12-07');
   assert.equal('datePublished' in apps[0], false);
 });
 test('stijl-datumvloer regresseert een latere inhoudelijke paginadatum niet', () => {
