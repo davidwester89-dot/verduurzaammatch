@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dateFields, readSitemap } from '../scripts/l7check.mjs';
-import { STIJL_PADEN, AEO6_PADEN, AEO6_DAG } from './nuchter-datums-helper.mjs';
+import { OFFERTEKNOP_TEST, STIJL_PADEN, AEO6_PADEN, AEO6_DAG } from './nuchter-datums-helper.mjs';
 
 execSync('node build.mjs', { stdio: 'ignore' });
 const html = (pad) => readFileSync('dist' + pad + 'index.html', 'utf8');
@@ -42,7 +42,7 @@ test('traffic 30-11: vloer en glas op het niveau van de andere kostengidsen, met
     // Optimalisatieronde 3-12: offerteblok op vloer, vloer staat op 2026-12-03.
     // 4-12: offerteformulier (Slimster) actief op vloer en glas, datum naar 2026-12-04.
     // Prijzencheck (push 3-12): glas noemt ISDE 2027 nu definitief en staat op 2026-12-03.
-    const basis = pad === '/vloerisolatie-kosten/' ? '2026-12-06' : pad === '/glasisolatie-kosten/' ? '2026-12-06' : DAG; // offerteblok korte route 6-12
+    const basis = OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/vloerisolatie-kosten/' ? '2026-12-06' : pad === '/glasisolatie-kosten/' ? '2026-12-06' : DAG; // offerteblok korte route 6-12
     const dag = pad === '/dakisolatie-kosten/' ? f.visible : basis;
     assert.ok(dag >= basis, pad + ' ' + dag);
     assert.equal(f.visible, dag, pad);

@@ -19,4 +19,5 @@ export const AEO6_PADEN = new Set(['/blog/zonneboiler-kosten/', '/blog/huis-verd
 export const AEO6_DAG = '2026-12-06';
 // Auteursnamen 6-12 (Dave): byline met Nederlandse naam, bodywijziging op deze pagina's.
 export const AUTEUR_TEST = new Set(['/blog/energiebelasting-2027-isoleren/', '/blog/energielabel-verbeteren-kosten/', '/blog/gevelisolatie-kosten/', '/blog/huis-isoleren-kosten/', '/blog/isde-isolatie-aanvragen/', '/blog/isolatie-offertes-vergelijken/', '/blog/warmtepomp-of-isolatie-eerst/', '/blog/zonnepanelen-kosten-2026/', '/isde-2027/', '/zonnepanelen-na-2027/']);
-export const revisieDatum = (pad, vorige) => AUTEUR_TEST.has(pad) ? '2026-12-06' : pad === '/subsidie-isde/' ? '2026-12-02' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
+export const OFFERTEKNOP_TEST = new Set(['/spouwmuurisolatie-kosten/', '/vloerisolatie-kosten/', '/subsidie-isde/', '/blog/huis-isoleren-kosten/', '/blog/huis-verduurzamen-waar-beginnen/', '/blog/energiebespaarlening-warmtefonds/', '/rekentools/', '/blog/energiebelasting-2027-isoleren/', '/isde-subsidie-berekenen/', '/dakisolatie-kosten/']); // offerteknop bovenaan 8-12
+export const revisieDatum = (pad, vorige) => OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : AUTEUR_TEST.has(pad) ? '2026-12-06' : pad === '/subsidie-isde/' ? '2026-12-02' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;

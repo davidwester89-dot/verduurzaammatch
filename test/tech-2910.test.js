@@ -1,3 +1,4 @@
+import { OFFERTEKNOP_TEST } from './nuchter-datums-helper.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -22,5 +23,5 @@ test('subsidie-isde: laatste inhoudswijziging 6-12 (link subsidie per gemeente, 
   assert.equal(subsidie.stamp.updated, '2026-12-06');
   assert.equal(subsidie.stamp.checked, '2026-10-26');
   assert.equal(subsidie.schema[0].dateModified, '2026-12-06');
-  if (existsSync('dist/sitemap.xml')) assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /<loc>https:\/\/verduurzaammatch\.nl\/subsidie-isde\/<\/loc><lastmod>2026-12-06<\/lastmod>/);
+  if (existsSync('dist/sitemap.xml')) assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /<loc>https:\/\/verduurzaammatch\.nl\/subsidie-isde\/<\/loc><lastmod>2026-12-08<\/lastmod>/); // build-lift offerteknop 8-12
 });
