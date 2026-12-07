@@ -22,7 +22,7 @@ const radios = (name, opts, req = true) => `<div class="opts">${Object.entries(o
 const maatOpts = Object.fromEntries(Object.entries(CATEGORIEEN).filter(([k]) => ROUTING[k]).map(([k, c]) => [k, `${esc(c.naam)} <small>${esc(c.kort)}</small>`]));
 const opts = (id) => VRAGEN[id].opties;
 
-// Korte route (6-12): alleen een keuze als die de partner of het product bepaalt; anders direct de knop naar het formulier (geen vinkje meer sinds 7-12).
+// Korte route (6-12): alleen een keuze als die de partner of het product bepaalt; anders direct de knop naar het formulier (geen vinkje sinds 7-12; Slimster pas onder het formulier genoemd, Dave 7-12 tegen bounce).
 const ROUTED = Object.keys(CATEGORIEEN).filter((k) => ROUTING[k]);
 const sleutel = (k) => { const p = partnerVan(k); return `${ROUTING[k]}:${(p.producten && p.producten[k]) || p.product || ''}`; };
 export const KIES = new Set(ROUTED.map(sleutel)).size > 1;
@@ -41,15 +41,14 @@ if (LEADS_AAN) {
 <p class="lead">Gratis en vrijblijvend, van maximaal ${P0.max} vakbedrijven bij jou in de buurt.</p>
 <form class="quiz card leadstap lead kort" id="lead" novalidate>
 ${KIES ? `<fieldset data-q="maatregel" class="nu"><legend>Wat wil je laten doen?</legend>${radios('maatregel', maatOpts)}</fieldset>` : `<input type="hidden" name="maatregel" value="${ROUTED[0]}">`}
-<p class="toestemming">Je vult je gegevens in bij <span data-pnaam>${esc(P0.naam)}</span>.</p>
 <p class="fout" id="l-fout" role="alert" hidden></p>
 <div class="actions"><button type="submit" class="btn" id="l-door">Naar het offerteformulier</button></div>
-<p class="src leadlabel">${LABEL} <a href="/privacy/#offertes">Privacy</a> · <a data-pprivacy href="${esc(P0.privacy)}" rel="noopener">privacy <span data-pnaam>${esc(P0.naam)}</span></a></p>
 </form>
 <div id="l-partner" aria-live="polite"></div>
+<p class="src leadlabel" id="l-label" hidden>Aanvraag via <span data-pnaam>${esc(P0.naam)}</span>. ${LABEL} <a href="/privacy/#offertes">Privacy</a> · <a data-pprivacy href="${esc(P0.privacy)}" rel="noopener">privacy <span data-pnaam>${esc(P0.naam)}</span></a></p>
 <noscript><p class="alert">Zet JavaScript aan om offertes aan te vragen.</p></noscript>
 <h2>Zo werkt het</h2>
-<ol class="steps"><li>Open het formulier.</li><li>Vul je gegevens in bij ${esc(P0.naam)}.</li><li>Maximaal ${P0.max} vakbedrijven nemen contact op. Vergelijk prijs, aanpak en garantie.</li></ol>
+<ol class="steps"><li>Open het formulier.</li><li>Vul je gegevens in het formulier in.</li><li>Maximaal ${P0.max} vakbedrijven nemen contact op. Vergelijk prijs, aanpak en garantie.</li></ol>
 <h2>Waar let je op bij offertes?</h2>
 <ul><li>Vergelijk de prijs per m² met de bedragen in onze gidsen over <a href="/spouwmuurisolatie-kosten/">spouwmuur</a>, <a href="/dakisolatie-kosten/">dak</a> en <a href="/vloerisolatie-kosten/">vloer</a>.</li><li>Vraag of de Rc-waarde of U-waarde op de offerte staat (nodig voor de <a href="/subsidie-isde/">ISDE-subsidie</a>).</li><li>Twijfel je welke stap eerst? <a href="/verduurzaam-match/">Doe de VerduurzaamMatch-check</a>.</li></ul>`,
   });

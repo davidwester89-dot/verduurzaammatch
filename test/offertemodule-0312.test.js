@@ -24,7 +24,8 @@ test('offerte korte route 6-12: alleen de keuze isolatie/glas (ander Slimster-pr
   assert.match(o, /data-q="maatregel"/);
   for (const c of ['isolatie', 'glas']) assert.match(o, new RegExp(`name="maatregel" value="${c}"`));
   for (const k of ['postcode', 'woning', 'bouwjaar', 'wanneer']) assert.doesNotMatch(o, new RegExp(`data-q="${k}"`));
-  assert.ok(o.indexOf('class="toestemming"') < o.indexOf('<h2>Zo werkt het</h2>'));
+  assert.ok(o.indexOf('id="l-door"') > 0 && o.indexOf('id="l-door"') < o.indexOf('<h2>Zo werkt het</h2>'));
+  assert.ok(o.indexOf('id="l-label" hidden>Aanvraag via') > o.indexOf('id="l-partner"'), 'Slimster pas onder het formulier genoemd (Dave 7-12)');
   assert.doesNotMatch(o, /type="checkbox"/, "geen vinkje meer (7-12): aanvraag en privacy regelt Slimster in het eigen formulier");
   const js = readFileSync('src/assets/js/offerte.js', 'utf8');
   assert.match(js, /p\.producten && p\.producten\[a\.maatregel\]/);
