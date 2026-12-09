@@ -2,6 +2,7 @@ import { nuchterDatum } from './src/nuchter-datums.mjs';
 import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { vulAuteur, tilAuteur } from './src/auteurs.mjs';
+import { tilPartnerblog } from './src/partnerblog-lift.mjs';
 import { layout, SITE } from './src/layout.mjs';
 import * as P from './src/pages.mjs';
 import { blogHub, blogPages } from './src/blog.mjs';
@@ -13,7 +14,7 @@ import { tilOfferteknop, offerteknopHtml } from './src/offerteknop-top.mjs';
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
 const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, vulAuteur(p, s)); };
-export const pages = [P.home, P.quiz, P.subsidie, gemeenteHub, ...gemeentePages, P.isde2027, P.glasisolatie, P.gidsHub, ...P.gidsPages, blogHub, ...blogPages, ...toolPages, ...offertePages, P.over, P.bronnen, P.privacy, P.disclaimer, P.notfound].map(nuchterDatum).map(tilAuteur).map(tilOfferteknop);
+export const pages = [P.home, P.quiz, P.subsidie, gemeenteHub, ...gemeentePages, P.isde2027, P.glasisolatie, P.gidsHub, ...P.gidsPages, blogHub, ...blogPages, ...toolPages, ...offertePages, P.over, P.bronnen, P.privacy, P.disclaimer, P.notfound].map(nuchterDatum).map(tilAuteur).map(tilOfferteknop).map(tilPartnerblog);
 // GitHub Pages kent geen server-side 301: oude URL's krijgen een doorverwijspagina (meta refresh 0 + canonical), buiten de sitemap.
 // Geen noindex meer (audit 6-12, keuze Dave): zo leest Google de directe doorverwijzing als 301 en gaan de signalen mee.
 export const REDIRECTS = [

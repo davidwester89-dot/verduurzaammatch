@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dateFields, readSitemap } from '../scripts/l7check.mjs';
-import { OFFERTEKNOP_TEST, STIJL_PADEN, AEO6_PADEN, AEO6_DAG } from './nuchter-datums-helper.mjs';
+import { PB9_TEST, OFFERTEKNOP_TEST, STIJL_PADEN, AEO6_PADEN, AEO6_DAG } from './nuchter-datums-helper.mjs';
 
 execSync('node build.mjs', { stdio: 'ignore' });
 const html = (pad) => readFileSync('dist' + (pad === '/' ? '/index.html' : pad + 'index.html'), 'utf8');
@@ -13,7 +13,7 @@ const title = (pad) => html(pad).match(/<title>([^<]*)<\/title>/)[1];
 const meta = (pad) => html(pad).match(/<meta name="description" content="([^"]*)"/)[1];
 
 const DAG_3011 = '2026-11-30';
-const BLOG_HUB = '2026-12-06'; // 6-12: kaarttekst energiebespaarlening (SEO/AEO-ronde). Was 2026-12-05 // /blog/ volgt de nieuwste post (energiecontract-zonnepanelen-2027, 5-12)
+const BLOG_HUB = '2026-12-09'; // 9-12: /blog/ volgt de nieuwste post (partnerblog Essent). Was // 6-12: kaarttekst energiebespaarlening (SEO/AEO-ronde). Was 2026-12-05 // /blog/ volgt de nieuwste post (energiecontract-zonnepanelen-2027, 5-12)
 // '/' is op 2-12 opnieuw herzien (homevolgorde zoals BoekhoudMatch); die datum test home-volgorde-0212.
 const GEWIJZIGD = ['/blog/huis-verduurzamen-waar-beginnen/', '/blog/zonneboiler-kosten/', '/blog/'];
 
@@ -44,7 +44,7 @@ test('stijl 30-11: title en meta, zonder hype of een dode "hierboven"', () => {
 test('stijl 30-11: dateModified, zichtbare stempel en lastmod op gewijzigde pagina\'s; /gidsen/ niet gelift', () => {
   const sm = readSitemap('dist');
   for (const pad of GEWIJZIGD) {
-    const DAG = OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/blog/' ? BLOG_HUB : AEO6_PADEN.has(pad) ? AEO6_DAG : DAG_3011;
+    const DAG = PB9_TEST.has(pad) ? '2026-12-09' /* partnerblog Essent 9-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/blog/' ? BLOG_HUB : AEO6_PADEN.has(pad) ? AEO6_DAG : DAG_3011;
     assert.equal(STIJL_PADEN.has(pad), false, pad + ' blijft niet op de 17-11-pin');
     const f = dateFields(html(pad));
     assert.equal(f.visible, DAG, pad + ': zichtbaar');

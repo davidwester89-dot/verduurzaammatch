@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dateFields, readSitemap } from '../scripts/l7check.mjs';
-import { OFFERTEKNOP_TEST, AUTEUR_TEST } from './nuchter-datums-helper.mjs';
+import { PB9_TEST, OFFERTEKNOP_TEST, AUTEUR_TEST } from './nuchter-datums-helper.mjs';
 // Techronde 19-11 (SC): inlinks naar /blog/huis-isoleren-kosten/ en /blog/warmtepomp-of-isolatie-eerst/, push 25-11.
 const html = (pad) => readFileSync('dist' + pad + 'index.html', 'utf8');
 test('techronde 19-11: inlinks in bestaande zinnen, één per bronpagina', () => {
@@ -15,7 +15,7 @@ test('techronde 19-11: bronpagina\'s dragen pushdatum 2026-11-25, /blog/ houdt z
   for (const pad of ['/blog/isolatie-offertes-vergelijken/', '/blog/huis-isoleren-kosten/', '/spouwmuurisolatie-kosten/']) {
     const f = dateFields(html(pad));
     // Golf 1 (push 2-12) geeft spouw een eigen bodywijziging; laagongevoelig: minstens 25-11 en overal gelijk.
-    const dag = pad === '/spouwmuurisolatie-kosten/' ? f.visible : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : AUTEUR_TEST.has(pad) ? '2026-12-06' /* auteursnamen 6-12 */ : '2026-11-25';
+    const dag = pad === '/spouwmuurisolatie-kosten/' ? f.visible : PB9_TEST.has(pad) ? '2026-12-09' /* partnerblog Essent 9-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : AUTEUR_TEST.has(pad) ? '2026-12-06' /* auteursnamen 6-12 */ : '2026-11-25';
     assert.ok(dag >= '2026-11-25', pad + ': ' + dag);
     assert.equal(f.visible, dag, pad + ': zichtbaar');
     assert.equal(sm.get(pad), dag, pad + ': sitemap');
@@ -23,9 +23,9 @@ test('techronde 19-11: bronpagina\'s dragen pushdatum 2026-11-25, /blog/ houdt z
   }
   // /blog/ volgt de eigen kaarttekst, niet een bronpagina-update. Nieuwste publicatie blijft 26-11; de kaarttitels/meta's
   // zijn op 30-11 eigen body (huis-verduurzamen en zonneboiler), dus de hubdatum is die pushdatum.
-  assert.equal(sm.get('/blog/'), '2026-12-06', '/blog/: lastmod'); // kaarttekst 6-12 (SEO/AEO-ronde)
-  assert.equal(dateFields(html('/blog/')).visible, '2026-12-06', '/blog/: zichtbaar');
-  assert.equal(dateFields(html('/blog/')).ld[0], '2026-12-06', '/blog/: dateModified');
+  assert.equal(sm.get('/blog/'), '2026-12-09', '/blog/: lastmod'); // nieuwste post 9-12 (was kaarttekst 6-12)
+  assert.equal(dateFields(html('/blog/')).visible, '2026-12-09', '/blog/: zichtbaar');
+  assert.equal(dateFields(html('/blog/')).ld[0], '2026-12-09', '/blog/: dateModified');
   assert.equal(sm.get('/gidsen/'), '2026-11-05', '/gidsen/: lastmod (bodyOnlyHub, spouw-update tilt hem niet)');
   assert.equal(dateFields(html('/gidsen/')).visible, '2026-11-05', '/gidsen/: zichtbaar');
 });
