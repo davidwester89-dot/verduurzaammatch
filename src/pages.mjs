@@ -76,7 +76,7 @@ const VLOER_FAQ = [
 ];
 export const GIDSEN = [
   {
-    slug: 'spouwmuurisolatie-kosten', updated: '2026-12-06', checked: '2026-10-29', id: 'spouw', crumb: 'Spouwmuurisolatie',
+    slug: 'spouwmuurisolatie-kosten', updated: '2026-12-09', checked: '2026-10-29', id: 'spouw', crumb: 'Spouwmuurisolatie',
     title: 'Spouwmuurisolatie kosten 2026: per woningtype en m²',
     h1: 'Spouwmuurisolatie kosten 2026: per woningtype en m²',
     description: 'Wat kost spouwmuurisolatie in 2026? Kosten per woningtype en per m², ISDE-subsidie, terugverdientijd en wanneer je een vleermuizenonderzoek nodig hebt.',
@@ -107,6 +107,7 @@ export const GIDSEN = [
 <p>Of natuurvriendelijk isoleren in jouw provincie nog kan, verschilt per provincie. De overheid maakt ook nieuwe afspraken over deze aanpak. Vraag daarom bij het Omgevingsloket van je provincie welke regels voor jouw huis gelden.</p>
 <h2>Subsidie aanvragen</h2><p>Je vraagt de ISDE aan nadat het werk klaar is, binnen 24 maanden. Je hebt de meldcode van het materiaal nodig en een foto van het werk op je adres. Kies geen UF-schuim: daarvoor krijg je sinds 1 april 2026 geen subsidie meer. Elke stap staat in <a href="/blog/isde-isolatie-aanvragen/">ISDE-subsidie voor isolatie aanvragen</a>.</p>
 <h2>Offertes</h2><ol class="steps"><li>Vraag minstens 2 bedrijven om advies bij je thuis, het liefst met een certificaat van Insula of SKG-IKOB.</li><li>Heb je vochtplekken in huis? Meld dat vóór het onderzoek.</li><li>Laat meldcode, m², dikte en isolatiewaarde op de factuur zetten.</li></ol>
+<p>Liever één aanspreekpunt met advies aan huis? Lees hoe <a href="/blog/spouwmuurisolatie-essent/">spouwmuurisolatie via Essent</a> werkt en wat het kost.</p>
 <p>Denk je na het isoleren aan een warmtepomp? Een geïsoleerde spouwmuur is een van de punten die Milieu Centraal noemt voor all-electric. Op WarmtepompenMatch lees je <a href="https://warmtepompenmatch.nl/is-mijn-huis-geschikt-voor-een-warmtepomp/">of je huis geschikt is voor een warmtepomp</a>.</p>
 ${matchCta}${faqHtml(SPOUW_FAQ)}
 <h2>Bronnen</h2>
