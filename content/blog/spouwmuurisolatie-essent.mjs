@@ -17,6 +17,7 @@ export default {
     ['Wat kost spouwmuurisolatie via Essent?', 'Essent noemt gemiddeld € 800 voor een tussenwoning en € 2.700 voor een vrijstaande woning. Je krijgt een vaste prijs in de offerte na het adviesgesprek.'],
     ['Hoe lang duurt spouwmuurisolatie?', 'Meestal is het werk in één dag klaar.'],
     ['Hoeveel bespaar ik met spouwmuurisolatie?', 'Gemiddeld € 240 per jaar bij een tussenwoning en € 800 bij een vrijstaande woning, gerekend met een gasprijs van € 1,37 per m³.'],
+    ['Moet ik klant zijn bij Essent?', 'Nee. Isolatie via Essent kan ook als je geen energieklant bent; je hoeft niet over te stappen.'],
     ['Krijg ik subsidie op spouwmuurisolatie?', 'Ja, de ISDE: € 5,25 per m² bij één maatregel en het dubbele als je binnen 24 maanden een tweede maatregel laat doen. Je vraagt het aan nadat het werk klaar is.'],
   ],
   body: `<p>Wil je je spouwmuur laten isoleren, dan kun je dat ook via Essent regelen. Een adviseur komt langs, je krijgt een offerte en een servicepartner doet het werk, vaak in één dag. Hier lees je hoe dat gaat, wat het kost en waar je op let.</p>
