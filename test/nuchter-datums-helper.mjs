@@ -22,4 +22,6 @@ export const AUTEUR_TEST = new Set(['/blog/energiebelasting-2027-isoleren/', '/b
 export const OFFERTEKNOP_TEST = new Set(['/spouwmuurisolatie-kosten/', '/vloerisolatie-kosten/', '/subsidie-isde/', '/blog/huis-isoleren-kosten/', '/blog/huis-verduurzamen-waar-beginnen/', '/blog/energiebespaarlening-warmtefonds/', '/rekentools/', '/blog/energiebelasting-2027-isoleren/', '/isde-subsidie-berekenen/', '/dakisolatie-kosten/']); // offerteknop bovenaan 8-12
 // Partnerblog Essent 9-12: inlinks op spouwmuurisolatie-kosten en isolatie-offertes-vergelijken; /blog/ volgt de nieuwste post.
 export const PB9_TEST = new Set(['/spouwmuurisolatie-kosten/', '/blog/isolatie-offertes-vergelijken/']);
-export const revisieDatum = (pad, vorige) => PB9_TEST.has(pad) ? '2026-12-09' /* partnerblog Essent 9-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : AUTEUR_TEST.has(pad) ? '2026-12-06' : pad === '/subsidie-isde/' ? '2026-12-02' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
+// Partnerblog HomeWizard P1 10-12: inlinks op huis-verduurzamen-waar-beginnen en zonnepanelen-na-2027.
+export const PB10_TEST = new Set(['/blog/huis-verduurzamen-waar-beginnen/', '/zonnepanelen-na-2027/']);
+export const revisieDatum = (pad, vorige) => PB10_TEST.has(pad) ? '2026-12-10' /* partnerblog P1 10-12 */ : PB9_TEST.has(pad) ? '2026-12-09' /* partnerblog Essent 9-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : AUTEUR_TEST.has(pad) ? '2026-12-06' : pad === '/subsidie-isde/' ? '2026-12-02' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;

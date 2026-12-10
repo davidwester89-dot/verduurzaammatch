@@ -192,7 +192,7 @@ ${matchCta}${faqHtml(VLOER_FAQ)}
 <li><a href="${SOURCES.isdeIsolatie.url}" rel="noopener">${esc(SOURCES.isdeIsolatie.title)}</a></li></ul>`,
   },
   {
-    slug: 'zonnepanelen-na-2027', updated: '2026-10-22', id: 'zon', crumb: 'Zonnepanelen na 2027',
+    slug: 'zonnepanelen-na-2027', updated: '2026-12-10', id: 'zon', crumb: 'Zonnepanelen na 2027',
     title: 'Zonnepanelen na 2027: lonen ze zonder saldering?',
     h1: 'Zonnepanelen na 2027: lonen ze zonder saldering?',
     description: 'De salderingsregeling stopt op 1 januari 2027. Wat leveren zonnepanelen daarna op en hoe snel verdien je ze terug? Cijfers van Milieu Centraal.',
@@ -208,7 +208,7 @@ ${matchCta}${faqHtml(VLOER_FAQ)}
 <p>Ook de energiebelasting telt mee in wat zelf verbruikte stroom je bespaart. Het kabinet stelt voor die op stroom in 2027 iets te verlagen en op gas iets te verhogen; meer in <a href="/blog/energiebelasting-2027-isoleren/">energiebelasting 2027: wat het voorstel betekent</a>.</p>
 <p>Wat een installatie nu kost, per paneel en per wattpiek, lees je in <a href="/blog/zonnepanelen-kosten-2026/">zonnepanelen kosten in 2026</a>.</p>
 <h2>Zo haal je er meer uit</h2>
-<ol class="steps"><li>Leg panelen oost-west: meer stroom in de ochtend en avond.</li><li>Verschuif verbruik naar de middag (wasmachine, vaatwasser, auto laden).</li><li>Kijk naar je contract: terugleververgoeding en terugleverkosten verschillen sterk. Meer daarover lees je bij <a href="https://thuisaccumatch.nl/salderingsregeling-stopt-2027/">het einde van salderen</a>, de <a href="https://thuisaccumatch.nl/einde-salderen-berekenen/">rekentool einde salderen</a> en <a href="https://thuisaccumatch.nl/terugleverkosten/">terugleverkosten</a> op ThuisaccuMatch.</li></ol>
+<ol class="steps"><li>Leg panelen oost-west: meer stroom in de ochtend en avond.</li><li>Verschuif verbruik naar de middag (wasmachine, vaatwasser, auto laden). Met een <a href="/blog/homewizard-p1-meter/">HomeWizard P1 Meter</a> zie je live wanneer je teruglevert.</li><li>Kijk naar je contract: terugleververgoeding en terugleverkosten verschillen sterk. Meer daarover lees je bij <a href="https://thuisaccumatch.nl/salderingsregeling-stopt-2027/">het einde van salderen</a>, de <a href="https://thuisaccumatch.nl/einde-salderen-berekenen/">rekentool einde salderen</a> en <a href="https://thuisaccumatch.nl/terugleverkosten/">terugleverkosten</a> op ThuisaccuMatch.</li></ol>
 ${matchCta}${src('zon', 'saldering')}`,
   },
 ];

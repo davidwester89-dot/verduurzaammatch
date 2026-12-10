@@ -3,6 +3,9 @@
 export const PB_LIFT = {
   '/spouwmuurisolatie-kosten/': '2026-12-09',
   '/blog/isolatie-offertes-vergelijken/': '2026-12-09',
+  // 10-12-2026: partnerblog HomeWizard P1 Meter; inlinks op huis-verduurzamen-waar-beginnen en zonnepanelen-na-2027.
+  '/blog/huis-verduurzamen-waar-beginnen/': '2026-12-10',
+  '/zonnepanelen-na-2027/': '2026-12-10',
 };
 export const tilPartnerblog = (pg) => {
   const d = PB_LIFT[pg.path];
