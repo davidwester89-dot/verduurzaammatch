@@ -4,7 +4,7 @@ export default {
   h1: 'Huis verduurzamen: waar beginnen en welke maatregel eerst?',
   description: 'Eerst isoleren en ventileren, daarna een (hybride) warmtepomp, zonnepanelen als aanvulling. Volgens Milieu Centraal, met kosten en subsidie per stap.',
   date: '2026-10-17',
-  updated: '2026-12-06',
+  updated: '2026-12-10',
   checked: '2026-10-17',
   image: 'huis-verduurzamen-waar-beginnen',
   faq: [
@@ -20,7 +20,7 @@ export default {
 <h2>Huis verduurzamen: waarom de volgorde uitmaakt</h2>
 <p>Hoe minder warmte je huis nodig heeft, hoe minder energie je gebruikt. Milieu Centraal noemt isoleren, ventileren en zonwering daarom de basis van een energiezuinig huis.</p>
 <p>Er is ook een praktische reden. Een warmtepomp levert minder heet water dan een cv-ketel: hij verwarmt met water van 50 graden of minder. Dan moeten je isolatie en radiatoren dat aankunnen. Milieu Centraal vraagt voor een volledig elektrische warmtepomp daarom een redelijk tot goed geïsoleerd huis.</p>
-<p>De volgorde staat niet in beton. Stap in op een logisch moment: als je toch gaat verbouwen, je keuken vervangt of je cv-ketel oud wordt. Dan is het vaak goedkoper en voorkom je dubbel werk.</p>
+<p>De volgorde staat niet in beton. Stap in op een logisch moment: als je toch gaat verbouwen, je keuken vervangt of je cv-ketel oud wordt. Dan is het vaak goedkoper en voorkom je dubbel werk. Weet je nog niet waar je stroom en gas heen gaan? Meet het eerst, bijvoorbeeld met een <a href="/blog/homewizard-p1-meter/">HomeWizard P1 Meter</a>.</p>
 <h2>Stap 1: isoleren. Wat eerst?</h2>
 <p>Begin bij de delen van je huis die nog niet geïsoleerd zijn en waar je in de winter stookt. Daar gaat de meeste warmte verloren. Weet je niet wat er al gedaan is? Kijk naar het bouwjaar. Milieu Centraal beschouwt een huis uit 2000 of later als al goed geïsoleerd.</p>
 <p>Milieu Centraal geeft deze bedragen voor de vier bekendste isolatiestappen; de ISDE-subsidie komt van RVO:</p>

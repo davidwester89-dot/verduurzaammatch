@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { OFFERTEKNOP_TEST, AEO6_PADEN, AEO6_DAG, AUTEUR_TEST } from './nuchter-datums-helper.mjs';
+import { PB10_TEST, OFFERTEKNOP_TEST, AEO6_PADEN, AEO6_DAG, AUTEUR_TEST } from './nuchter-datums-helper.mjs';
 import { dateFields, readSitemap } from '../scripts/l7check.mjs';
 // Wk48 (SEO-briefing 23-11): nieuwe post /blog/energielabel-verbeteren-kosten/, push 26-11; inlink vanaf /blog/huis-verduurzamen-waar-beginnen/.
 const html = (pad) => readFileSync('dist' + pad + 'index.html', 'utf8');
@@ -27,7 +27,7 @@ test('wk48 energielabel: L7 26-11 op de nieuwe post; bronpost en /blog/ later op
   for (const d of [...f.ld, ...f.og]) assert.equal(d, dagP, P + ': dateModified');
   // Stijlronde 30-11 herschrijft de bronpost en de kaarttekst op /blog/; die eigen wijziging draagt de pushdatum.
   for (const pad of ['/blog/huis-verduurzamen-waar-beginnen/', '/blog/']) {
-    const want = OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/blog/' ? '2026-12-09' /* nieuwste post 9-12 */ : AEO6_PADEN.has(pad) ? AEO6_DAG : '2026-11-30';
+    const want = PB10_TEST.has(pad) ? '2026-12-10' /* partnerblog P1 10-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/blog/' ? '2026-12-10' /* nieuwste post 10-12 */ : AEO6_PADEN.has(pad) ? AEO6_DAG : '2026-11-30';
     const g = dateFields(html(pad));
     assert.equal(g.visible, want, pad + ': zichtbaar');
     assert.equal(sm.get(pad), want, pad + ': sitemap');
