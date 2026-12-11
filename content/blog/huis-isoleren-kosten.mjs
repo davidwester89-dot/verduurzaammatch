@@ -3,7 +3,7 @@ export default {
   title: 'Huis isoleren kosten: dak, spouw, vloer en glas',
   description: 'Wat kost je huis isoleren? Kosten per maatregel voor dak, spouwmuur, vloer en glas, wat ISDE scheelt en waar je begint, met bronnen van Milieu Centraal.',
   date: '2026-11-18',
-  updated: '2026-11-25',
+  updated: '2026-12-11',
   checked: '2026-11-18',
   body: `<p>Je wilt je huis isoleren, maar wat gaat dat kosten? Voordat je offertes aanvraagt, is het handig om een budget te hebben. Hier zie je per maatregel wat isoleren gemiddeld kost, hoe je het optelt als je alles tegelijk aanpakt en hoeveel de ISDE-subsidie scheelt.</p>
 <p><strong>Kort gezegd:</strong> spouwmuurisolatie kost € 800 tot € 2.700, een schuin dak € 6.000 tot € 10.000 en vloerisolatie € 2.150 tot € 4.200, afhankelijk van je woningtype. Hr++-glas voor alle ramen van een hoekwoning kost ongeveer € 4.700. Doe je twee of meer maatregelen binnen 24 maanden, dan verdubbelt de ISDE voor isolatie.</p>
@@ -52,7 +52,7 @@ export default {
 <li><strong>Vloer:</strong> warmere voeten en minder vocht uit de kruipruimte.</li></ul>
 <p>Plan je een warmtepomp? Lees dan eerst <a href="/blog/huis-verduurzamen-waar-beginnen/">huis verduurzamen: waar begin je?</a> Combineer je isolatie binnen 24 maanden met <a href="/blog/warmtepomp-of-isolatie-eerst/">een warmtepomp</a>, dan verdubbelt de ISDE voor de isolatie ook.</p>
 <h2>Offertes vergelijken</h2>
-<ol class="steps"><li>Vraag bij minstens twee bedrijven een offerte. Het energieloket van je gemeente kan je in contact brengen met bedrijven.</li>
+<ol class="steps"><li>Vraag bij minstens twee bedrijven een offerte. Het energieloket van je gemeente kan je in contact brengen met bedrijven, of je vraagt ze in één keer aan via <a href="/blog/huisassist-isolatie-offertes/">Huisassist</a>.</li>
 <li>Vergelijk het aantal m², de Rd-waarde en het materiaal, niet alleen de eindprijs.</li>
 <li>Check of het materiaal een meldcode heeft.</li>
 <li>Laat meldcode en m² op de factuur zetten. Die heb je nodig voor de ISDE.</li></ol>

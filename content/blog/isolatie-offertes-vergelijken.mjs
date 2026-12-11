@@ -1,10 +1,12 @@
+import { HUISASSIST_KAART } from './huisassist-isolatie-offertes.mjs';
+
 export default {
   slug: 'isolatie-offertes-vergelijken',
   title: 'Isolatie-offertes vergelijken: checklist en valkuilen',
   h1: 'Isolatie-offertes vergelijken: checklist voor spouw, dak en vloer',
   description: 'Waar let je op bij isolatie-offertes? Spouw, dak en vloer naast elkaar, ISDE-subsidie en hoe je offertes eerlijk vergelijkt zonder alleen op prijs.',
   date: '2026-11-10',
-  updated: '2026-12-09',
+  updated: '2026-12-11',
   checked: '2026-11-05',
   body: `<p>Je wilt je spouwmuur, dak of vloer laten isoleren en hebt twee of drie offertes binnen. Ze zien er allemaal anders uit: de een noemt een <a href="/blog/huis-isoleren-kosten/">totaalbedrag</a>, de ander een prijs per m², een derde zegt niets over garantie. Hoe vergelijk je die eerlijk? In dit stuk zetten we de checklists van Milieu Centraal naast elkaar en lees je wat je vóór de start regelt voor de ISDE-subsidie van RVO.</p>
 <p><strong>Kort gezegd:</strong> nodig minimaal 2 bedrijven uit voor een vrijblijvend adviesgesprek bij je thuis. Laat in elke offerte de werkzaamheden van start tot schoonmaak, de materialen, het aantal m², de isolatiewaarde en de garantie zetten. Vergelijk daarna pas de prijs.</p>
@@ -48,6 +50,8 @@ export default {
 <p>Twijfel je over de volgorde van maatregelen? Lees <a href="/blog/huis-verduurzamen-waar-beginnen/">huis verduurzamen: waar begin je?</a> Je energieloket kan je ook helpen met vragen over offertes; je vindt het via Verbeterjehuis.</p>
 <h2>Zo vraag je offertes aan via de match</h2>
 <p>Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>. Je beantwoordt een paar vragen over je woning en ziet welke maatregel het eerst loont. Komt daar spouwmuur-, dak- of vloerisolatie uit, dan kun je vanuit de uitslag direct offertes aanvragen. Leg ze daarna naast deze checklist.</p>
+<p>Liever meteen meerdere offertes naast elkaar? Via Huisassist vraag je in één keer offertes aan bij isolatiebedrijven in je regio; lees <a href="/blog/huisassist-isolatie-offertes/">hoe Huisassist werkt</a>.</p>
+${HUISASSIST_KAART('blog_offertes_huisassist')}
 <p>Wil je een bekende partij met één aanspreekpunt? Lees hoe <a href="/blog/spouwmuurisolatie-essent/">spouwmuurisolatie via Essent</a> werkt; vergelijk die offerte met deze checklist.</p>
 <h2>Bronnen</h2>
 <ul class="src"><li><a href="https://www.milieucentraal.nl/energie-besparen/isoleren-en-besparen/checklist-offertes-spouwmuurisolatie/" rel="noopener">Milieu Centraal – Checklist voor offertes spouwmuurisolatie</a></li>
