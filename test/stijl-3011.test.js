@@ -35,7 +35,7 @@ test('stijl 30-11: title en meta, zonder hype of een dode "hierboven"', () => {
   assert.match(main(zb), /een zonneboiler voor 3 personen kost ongeveer € 4\.100 inclusief installatie, en je krijgt zo'n € 1\.200 subsidie/);
 
   const home = main('/');
-  assert.match(home, /Het bedrag voor lucht-water warmtepompen daalt dan van € 225 naar € 120 per kW\. Daarnaast komt er een bonus van € 200 voor slimme warmtepompen/);
+  assert.match(home, /Het bedrag voor lucht-waterwarmtepompen daalt dan van € 225 naar € 120 per kW\. Daarnaast komt er een bonus van € 200 voor slimme warmtepompen/);
   assert.doesNotMatch(home, /hierboven/i);
   assert.match(home, /href="\/isde-2027\/"/);
   assert.equal(title('/'), 'Huis verduurzamen: wat eerst? | VerduurzaamMatch');
