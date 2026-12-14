@@ -131,7 +131,7 @@ ${matchCta}${faqHtml(SPOUW_FAQ)}
 <p>Gemiddelden van Milieu Centraal voor uitbesteed werk in een standaardsituatie, zonder meerwerk. Milieu Centraal rekent per woningtype met een gemiddelde grootte en baseert de kosten per m² op een kostenoverzicht van RVO (stand 1 januari 2026). De subsidie geldt voor één maatregel; wat dak, spouw, vloer en glas samen kosten, zie je bij <a href="/blog/huis-isoleren-kosten/">huis isoleren kosten</a>. Bij een plat dak zitten de kosten vooral in het nieuwe dak: het isolatiemateriaal aanbrengen is maar 25 procent van het totaal. Een plat dak van 16 m² boven een leefruimte, vaak een uitbouw, kost € 5.500.</p>
 <p><strong>Niet in de prijs:</strong> natuurvriendelijk isoleren. Daarvoor noemt Milieu Centraal € 300 tot € 1.000, afhankelijk van je huis.</p>
 <h3>Binnenkant of buitenkant</h3>
-<ul><li><strong>Schuin dak, binnenkant:</strong> isolatie tegen de binnenkant van het dak. Dit kun je zelf doen of laten doen.</li><li><strong>Schuin dak, buitenkant:</strong> de pannen gaan eraf, de isolatie komt op het dakbeschot. Dat isoleert zeer goed en is vooral handig als je toch nieuwe pannen nodig hebt. Altijd een klus voor een bedrijf; je dak wordt waarschijnlijk wat hoger.</li><li><strong>Plat dak:</strong> altijd aan de buitenkant, door een bedrijf. Aan de binnenzijde is geen goed idee vanwege de kans op vocht en houtrot.</li><li><strong>Zolder alleen voor opslag:</strong> isoleer de zoldervloer. Dat bespaart ongeveer net zo veel als het dak en kost minder.</li></ul>
+<ul><li><strong>Schuin dak, binnenkant:</strong> isolatie tegen de binnenkant van het dak. Dit kun je zelf doen of laten doen.</li><li><strong>Schuin dak, buitenkant:</strong> de pannen gaan eraf, de isolatie komt op het dakbeschot. Dat isoleert zeer goed en is vooral handig als je toch nieuwe pannen nodig hebt. Altijd een klus voor een bedrijf; je dak wordt waarschijnlijk wat hoger.</li><li><strong>Plat dak:</strong> altijd aan de buitenkant, door een bedrijf. Aan de binnenzijde is geen goed idee vanwege de kans op vocht en houtrot.</li><li><strong>Zolder alleen voor opslag:</strong> isoleer de zoldervloer. Dat bespaart ongeveer net zoveel als het dak en kost minder.</li></ul>
 <p>Milieu Centraal geeft geen aparte prijs voor binnen- of buitenkant van een schuin dak, en ook geen dakoppervlak voor het schuine dak. Een prijs per m² is er dus alleen voor het platte dak. <strong>Voorbeeld (onze rekensom):</strong> plat dak hoekwoning € 19.000 / 55 m² = € 345,45 per m², inclusief nieuwe dakbedekking.</p>
 <h2>Terugverdientijd en besparing per m²</h2>
 <p>Milieu Centraal berekent deze besparing per jaar van geen naar goede isolatie (Rd 3,8):</p>${dakBesparing()}
@@ -298,11 +298,12 @@ ${metNoot(`<div class="table-wrap ov offerteblok"><table class="data ov-t"><thea
 const VRAAG1 = `<div class="wrap qwrap"><div class="hero-q"><p class="hero-q-step">Vraag 1 van ${Object.keys(VRAGEN).length}</p><p class="hero-q-title" id="hq">${esc(VRAGEN.woning.label)}</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${Object.entries(VRAGEN.woning.opties).map(([v, l]) => `<a class="choice" href="/verduurzaam-match/?woning=${v}" rel="nofollow">${woningIcoon(v)}<span class="choice-lbl">${esc(l)}</span></a>`).join('')}</div></div></div>`;
 
 export const home = {
-  path: '/', title: 'Huis verduurzamen: wat eerst? | VerduurzaamMatch', og: 'home', lastmod: '2026-12-06',
+  path: '/', title: 'Huis verduurzamen: wat eerst? | VerduurzaamMatch', og: 'home', lastmod: '2026-12-14',
   description: 'Huis verduurzamen in 2026: welke stap eerst, wat het kost en welke subsidie of lening je krijgt. Doe de gratis match en zie besparing en terugverdientijd.',
   // Organization en WebSite staan op elke pagina (layout.mjs, siteGraph). FAQPage hoort bij de zichtbare vragen hieronder.
+  // 14-12 taalronde: "Is jullie" -> "Is je" verzamelinkomen (Warmtefonds-alinea), bodywijziging (L7).
   // L7 30-11: de ISDE-2027-alinea noemt de bedragen zelf. dateModified hoort bij die tekstwijziging.
-  schema: [{ '@context': 'https://schema.org', '@type': 'FAQPage', dateModified: '2026-12-06', mainEntity: homeFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
+  schema: [{ '@context': 'https://schema.org', '@type': 'FAQPage', dateModified: '2026-12-14', mainEntity: homeFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
   full: true,
   body: `<section class="hero"><div class="wrap hero-in"><div class="hero-txt"><p class="brand">${BRAND}</p><h1 class="tagline">${esc(SITE.tagline)}</h1>
 <p class="lead">Vijf vragen over je huis. Je ziet welke maatregel het meeste oplevert, wat hij kost en hoe snel je hem terugverdient.</p>
@@ -339,7 +340,7 @@ ${OV_HTML}
 <p>Als woningeigenaar vraag je de subsidie aan nadat het werk klaar is, binnen 24 maanden na afronding. Je hebt een factuur met meldcode nodig. Bij isolatie lever je per maatregel ook één foto van het werk aan. Doe je binnen 24 maanden meer dan één isolatiemaatregel, of combineer je isolatie met een warmtepomp, zonneboiler of warmtenet? Dan verdubbelt het subsidiebedrag voor isolatie. Alle bedragen staan op <a href="/subsidie-isde/">ISDE-subsidie 2026</a>.</p>
 <p>Voor 2027 staan de wijzigingen vast: ze zijn op 27 november 2026 in de Staatscourant gepubliceerd. Het bedrag voor lucht-water warmtepompen daalt dan van € 225 naar € 120 per kW. Daarnaast komt er een bonus van € 200 voor slimme warmtepompen, en de bonus voor een A+++-label gaat van € 200 naar € 250. Koop je een warmtepomp vóór of op 31 december 2026 en laat je hem in 2027 installeren? Dan geldt een overgangsregeling met het bedrag van 2026. Meer in <a href="/isde-2027/">ISDE 2027</a>.</p>
 <h2>Geen spaargeld? De Energiebespaarlening</h2>
-<p>Bij het Nationaal Warmtefonds kun je als eigenaar-bewoner een Energiebespaarlening afsluiten. Is jullie gezamenlijke verzamelinkomen lager dan € 60.000, dan leen je tegen 0% rente. De andere voorwaarden staan op de site van het Warmtefonds.</p>
+<p>Bij het Nationaal Warmtefonds kun je als eigenaar-bewoner een Energiebespaarlening afsluiten. Is je gezamenlijke verzamelinkomen lager dan € 60.000, dan leen je tegen 0% rente. De andere voorwaarden staan op de site van het Warmtefonds.</p>
 <p>Hoe de lening werkt en waar je op let, lees je in <a href="/blog/energiebespaarlening-warmtefonds/">Energiebespaarlening van het Warmtefonds</a>.</p>
 </div></section>
 <section class="sec"><div class="wrap narrow">

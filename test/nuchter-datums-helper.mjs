@@ -26,4 +26,6 @@ export const PB9_TEST = new Set(['/spouwmuurisolatie-kosten/', '/blog/isolatie-o
 export const PB10_TEST = new Set(['/blog/huis-verduurzamen-waar-beginnen/', '/zonnepanelen-na-2027/']);
 // Partnerblog Huisassist isolatie 11-12: inlinks op isolatie-offertes-vergelijken en huis-isoleren-kosten.
 export const PB11_TEST = new Set(['/blog/isolatie-offertes-vergelijken/', '/blog/huis-isoleren-kosten/']);
-export const revisieDatum = (pad, vorige) => PB11_TEST.has(pad) ? '2026-12-11' /* partnerblog Huisassist 11-12 */ : PB10_TEST.has(pad) ? '2026-12-10' /* partnerblog P1 10-12 */ : PB9_TEST.has(pad) ? '2026-12-09' /* partnerblog Essent 9-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : AUTEUR_TEST.has(pad) ? '2026-12-06' : pad === '/subsidie-isde/' ? '2026-12-02' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
+// Taalronde 14-12: kleine taalfix op dakisolatie-kosten (bodywijziging).
+export const TAAL14_TEST = new Set(['/dakisolatie-kosten/']);
+export const revisieDatum = (pad, vorige) => TAAL14_TEST.has(pad) ? '2026-12-14' /* taalronde 14-12 */ : PB11_TEST.has(pad) ? '2026-12-11' /* partnerblog Huisassist 11-12 */ : PB10_TEST.has(pad) ? '2026-12-10' /* partnerblog P1 10-12 */ : PB9_TEST.has(pad) ? '2026-12-09' /* partnerblog Essent 9-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : AUTEUR_TEST.has(pad) ? '2026-12-06' : pad === '/subsidie-isde/' ? '2026-12-02' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
