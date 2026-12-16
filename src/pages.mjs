@@ -431,6 +431,14 @@ ${matchCta}${src('isde', 'isdeIsolatie', 'isdeWp', 'isde2027', 'saldering')}${to
 };
 
 
+// FAQPage-schema uit de zichtbare vragen (XXL AEO-ronde 17-12-2026): zelfde tekst als op de pagina, alleen in <head>.
+const faqUitBody = (body) => {
+  const blok = (body.split('<h2>Veelgestelde vragen</h2>')[1] || '').split(/<h2|\$\{|<\/article>/)[0];
+  const items = [...blok.matchAll(/<h3>(.*?)<\/h3><p>(.*?)<\/p>/g)].map(([, q, a]) => [q, a.replace(/<[^>]+>/g, '')]);
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+};
+subsidie.schema.push(faqUitBody(subsidie.body));
+
 // ---- ISDE 2027 (definitief, Staatscourant 27-11-2026; prijzencheck 3-12) ----
 export const isde2027 = {
   schema: [redactieArticle('/isde-2027/', 'ISDE 2027: dit verandert er', 'subsidie-isde', '2026-10-16', '2026-12-03')],
