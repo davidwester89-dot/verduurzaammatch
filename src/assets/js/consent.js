@@ -82,10 +82,13 @@ function onKey(e) {
   if (consent.choice()) { e.preventDefault(); close(); }
 }
 
+// 18-12: op de offertepagina's de cookiebanner niet vanzelf tonen: op mobiel dekte hij een derde van het offerteformulier af.
+// Zonder keuze laadt Google Analytics niet; via de footer blijft de banner te openen.
+const OFFERTE = /^\/offerte\//.test(location.pathname);
 if (consent.enabled) {
   const show = consent.init();
   if (wall) {
-    if (show) open(false);
+    if (show && !OFFERTE) open(false);
     else lockPage(false);
     wall.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-c]');
