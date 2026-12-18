@@ -2,12 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dateFields, readSitemap } from '../scripts/l7check.mjs';
-import { OFFERTEKNOP_TEST, STIJL_PADEN, AUTEUR_TEST } from './nuchter-datums-helper.mjs';
+import { PB18_TEST, OFFERTEKNOP_TEST, STIJL_PADEN, AUTEUR_TEST } from './nuchter-datums-helper.mjs';
 test('stijlrelease 13-11: exacte bijgewerkt-/lastmod-/dateModified-datums, uitsluitend op de vastgelegde pagina’s', () => {
   const out = 'dist';
   const sitemap = readSitemap(out);
   for (const pad of STIJL_PADEN) {
-    const dag = OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : AUTEUR_TEST.has(pad) ? '2026-12-06' /* auteursnamen 6-12 */ : '2026-11-17';
+    const dag = PB18_TEST.has(pad) ? '2026-12-18' /* partnerblog energiedirect 18-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : AUTEUR_TEST.has(pad) ? '2026-12-06' /* auteursnamen 6-12 */ : '2026-11-17';
     const file = pad.endsWith('.html') ? out + pad : out + pad + 'index.html';
     const fields = dateFields(readFileSync(file, 'utf8'));
     assert.equal(fields.visible, dag, pad + ': zichtbaar');

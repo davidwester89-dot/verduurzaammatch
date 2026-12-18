@@ -13,7 +13,7 @@ const title = (pad) => html(pad).match(/<title>([^<]*)<\/title>/)[1];
 const meta = (pad) => html(pad).match(/<meta name="description" content="([^"]*)"/)[1];
 
 const DAG_3011 = '2026-11-30';
-const BLOG_HUB = '2026-12-11'; // 11-12: /blog/ volgt de nieuwste post (partnerblog Huisassist). Was 2026-12-10 // 10-12: /blog/ volgt de nieuwste post (partnerblog P1). Was 2026-12-09 // 9-12: /blog/ volgt de nieuwste post (partnerblog Essent). Was // 6-12: kaarttekst energiebespaarlening (SEO/AEO-ronde). Was 2026-12-05 // /blog/ volgt de nieuwste post (energiecontract-zonnepanelen-2027, 5-12)
+const BLOG_HUB = '2026-12-18'; // 18-12: /blog/ volgt de nieuwste post (partnerblog energiedirect). Was 2026-12-11 // 11-12: /blog/ volgt de nieuwste post (partnerblog Huisassist). Was 2026-12-10 // 10-12: /blog/ volgt de nieuwste post (partnerblog P1). Was 2026-12-09 // 9-12: /blog/ volgt de nieuwste post (partnerblog Essent). Was // 6-12: kaarttekst energiebespaarlening (SEO/AEO-ronde). Was 2026-12-05 // /blog/ volgt de nieuwste post (energiecontract-zonnepanelen-2027, 5-12)
 // '/' is op 2-12 opnieuw herzien (homevolgorde zoals BoekhoudMatch); die datum test home-volgorde-0212.
 const GEWIJZIGD = ['/blog/huis-verduurzamen-waar-beginnen/', '/blog/zonneboiler-kosten/', '/blog/'];
 

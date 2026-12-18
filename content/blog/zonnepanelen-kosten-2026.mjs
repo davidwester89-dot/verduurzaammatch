@@ -5,6 +5,7 @@ export default {
   description: 'Wat kosten zonnepanelen in 2026? Prijs per paneel en per wattpiek, wat er in de installatie zit, de btw en hoe snel je ze terugverdient, ook na 2027.',
   date: '2026-10-19',
   checked: '2026-10-19',
+  updated: '2026-12-18',
   image: 'zonnepanelen-na-2027',
   alt: 'Zonnepanelen op een schuin dak met de zon erboven',
   body: `<p>Je wilt zonnepanelen, maar je weet niet of een offerte van € 4.000 normaal is of veel te duur. En sinds bekend is dat salderen stopt, vraag je je af of ze nog wel lonen. Hier lees je de kosten die Milieu Centraal voor zonnepanelen in 2026 noemt, wat er in die prijs zit en hoe snel je ze terugverdient.</p>
@@ -50,7 +51,7 @@ export default {
 <li>Kijk naar je contract: terugleververgoeding en terugleverkosten verschillen per leverancier. Hoe die kosten werken en hoe je ze beperkt, lees je bij <a href="https://thuisaccumatch.nl/terugleverkosten/">terugleverkosten en terugleververgoeding vanaf 2027</a> op ThuisaccuMatch.</li></ul>
 <p>Meer over lonen zonder saldering lees je in <a href="/zonnepanelen-na-2027/">zonnepanelen na 2027</a>. Reken je eigen situatie door met de <a href="/terugverdientijd-berekenen/">terugverdientijd-calculator</a> of de <a href="/besparing-berekenen/">besparingscalculator</a>. Denk je aan een thuisbatterij erbij? Op ThuisaccuMatch staat <a href="https://thuisaccumatch.nl/thuisaccu-kosten/">wat een thuisaccu kost</a>. Milieu Centraal verwacht dat je een thuisbatterij nu hoogstwaarschijnlijk niet terugverdient.</p>
 <h2>Waar let je op bij een offerte?</h2>
-<ol class="steps"><li><strong>Vraag minstens 3 offertes aan</strong> bij vakbekwame bedrijven. Vraag eventueel prijzen voor twee groottes, bijvoorbeeld 6 en 10 panelen.</li>
+<ol class="steps"><li><strong>Vraag minstens 3 offertes aan</strong> bij vakbekwame bedrijven. Vraag eventueel prijzen voor twee groottes, bijvoorbeeld 6 en 10 panelen. Ook energieleveranciers verkopen panelen; zo werkt het bij <a href="/blog/zonnepanelen-energiedirect/">zonnepanelen via energiedirect</a>.</li>
 <li><strong>Kies het aantal panelen bij je verbruik.</strong> Milieu Centraal raadt af je dak nu helemaal vol te leggen en veel terug te leveren. Wil je later een warmtepomp of laadpaal? Dan kunnen een paar panelen extra wel slim zijn.</li>
 <li><strong>Vergelijk per wattpiek.</strong> Deel de totaalprijs door het totale vermogen in Wp. Zo vergelijk je offertes met verschillende panelen eerlijk.</li>
 <li><strong>Check of alles erin staat:</strong> merk en type van panelen en omvormer, montage, aansluiting op de meterkast, steiger, monitoring en afvoer van afval.</li>

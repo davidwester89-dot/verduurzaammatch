@@ -27,7 +27,7 @@ test('wk48 energielabel: L7 26-11 op de nieuwe post; bronpost en /blog/ later op
   for (const d of [...f.ld, ...f.og]) assert.equal(d, dagP, P + ': dateModified');
   // Stijlronde 30-11 herschrijft de bronpost en de kaarttekst op /blog/; die eigen wijziging draagt de pushdatum.
   for (const pad of ['/blog/huis-verduurzamen-waar-beginnen/', '/blog/']) {
-    const want = PB11_TEST.has(pad) ? '2026-12-11' /* partnerblog Huisassist 11-12 */ : PB10_TEST.has(pad) ? '2026-12-10' /* partnerblog P1 10-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/blog/' ? '2026-12-11' /* nieuwste post 11-12 */ : AEO6_PADEN.has(pad) ? AEO6_DAG : '2026-11-30';
+    const want = PB11_TEST.has(pad) ? '2026-12-11' /* partnerblog Huisassist 11-12 */ : PB10_TEST.has(pad) ? '2026-12-10' /* partnerblog P1 10-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/blog/' ? '2026-12-18' /* nieuwste post 18-12 */ : AEO6_PADEN.has(pad) ? AEO6_DAG : '2026-11-30';
     const g = dateFields(html(pad));
     assert.equal(g.visible, want, pad + ': zichtbaar');
     assert.equal(sm.get(pad), want, pad + ': sitemap');
