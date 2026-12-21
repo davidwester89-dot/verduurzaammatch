@@ -1,11 +1,11 @@
 export default {
   slug: 'zonneboiler-kosten',
-  title: 'Kosten zonneboiler 2026: € 4.100, subsidie € 1.200',
-  h1: 'Zonneboiler kosten in 2026: prijs, subsidie en terugverdientijd',
+  title: 'Wat kost een zonneboiler? Prijs 2026: € 4.100',
+  h1: 'Wat kost een zonneboiler in 2026? Prijs, subsidie en terugverdientijd',
   description: 'Wat kost een zonneboiler in 2026? Voor 3 personen ongeveer € 4.100 inclusief installatie en ongeveer € 1.200 ISDE. Met subsidie terug in 13 tot 16 jaar.',
   date: '2026-10-27',
-  updated: '2026-12-06',
-  checked: '2026-10-27',
+  updated: '2026-12-21',
+  checked: '2026-12-21', // RVO ISDE-zonneboiler: budget 2026 op, aanvragen 2027 vanaf 5-1 (21-12)
   image: 'zonneboiler-kosten',
   alt: 'Getekend huis met een zonnecollector op het dak, verbonden met een boilervat voor warm water',
   // Zelfde feiten als de tabellen hierboven (Milieu Centraal, RVO). Geen extra bedragen.
@@ -13,12 +13,14 @@ export default {
     ['Wat kost een zonneboiler voor 3 personen?', 'Ongeveer € 4.100 inclusief installatie, met ongeveer € 1.200 subsidie. Voor 5 personen is dat € 5.800 met € 1.800 subsidie. Dat zijn de richtprijzen van Milieu Centraal.'],
     ['Hoeveel ISDE krijg je voor een zonneboiler?', 'RVO geeft gemiddeld € 300 tot € 1.750. Het bedrag hangt af van het collectoroppervlak en de inhoud van het voorraadvat. Staat het model op de meldcodelijst, dan staat het bedrag daarbij.'],
     ['Hoe snel verdien je een zonneboiler terug?', 'Met subsidie 16,1 jaar bij 3 personen en 12,9 jaar bij 5 personen. Dat is onze rekensom met de cijfers van Milieu Centraal: prijs min subsidie, gedeeld door de besparing per jaar. Zonder subsidie verdien je een kleine zonneboiler niet terug binnen de gemiddelde levensduur van 20 jaar.'],
+    ['Kan ik nu nog ISDE aanvragen voor een zonneboiler?', 'Het ISDE-budget voor 2026 is op; nieuwe aanvragen wijst RVO af. Vanaf 5 januari 2027 om 12:00 uur kun je weer aanvragen. Je vraagt aan na de installatie, binnen 24 maanden.'],
+    ['Wat is het verschil tussen een zonneboiler en een zonnestroomboiler?', 'Een zonneboiler vangt warmte van de zon op met een collector op het dak. Een zonnestroomboiler is een elektrische boiler die werkt op stroom van je zonnepanelen. Voor een zonnestroomboiler krijg je geen ISDE.'],
     ['Mag ik een zonneboiler zelf installeren?', 'Nee. Voor de ISDE moet een installatiebedrijf de hele installatie doen. Zelf installeren telt niet.'],
   ],
   body: `<p><strong>Kort gezegd:</strong> een zonneboiler voor 3 personen kost ongeveer € 4.100 inclusief installatie, en je krijgt zo'n € 1.200 subsidie. Voor 5 personen is dat € 5.800 met € 1.800 subsidie. Bij een hr-ketel bespaar je ongeveer 45 procent op je kosten voor warm water. Met subsidie verdien je hem in 13 tot 16 jaar terug (onze rekensom), bij een levensduur van gemiddeld 20 jaar.</p>
 <p>Hieronder lees je de kosten die Milieu Centraal voor een zonneboiler noemt, wat er in die prijs zit, hoeveel ISDE je krijgt en hoe snel je hem terugverdient.</p>
 <p>Weet je nog niet of een zonneboiler bij jouw huis de beste stap is? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
-<h2>Wat kost een zonneboiler?</h2>
+<h2>Wat kost een zonneboiler? Prijzen 2026</h2>
 <p>Een zonneboiler maakt warm water met de warmte van de zon. Op je dak ligt een collector, in huis staat een voorraadvat. Je cv-ketel warmt het water bij als de zon te weinig levert. Milieu Centraal geeft deze richtprijzen, inclusief installatie:</p>
 <div class="tbl"><table><thead><tr><th>Huishouden</th><th>Collector</th><th>Voorraadvat</th><th>Prijs</th><th>Subsidie</th></tr></thead><tbody>
 <tr><td>3 personen</td><td>2,5 m²</td><td>120 liter</td><td>€ 4.100</td><td>€ 1.200</td></tr>
@@ -45,6 +47,7 @@ export default {
 <li><strong>Een display.</strong> Milieu Centraal raadt een schermpje aan op een zichtbare plek, zodat je ziet of de zonneboiler werkt of een storing heeft.</li></ul>
 <p>Een vergunning heb je meestal niet nodig als je je aan de regels houdt. Broeden er vogels onder je dakpannen? Laat de collector dan vóór 1 april of na 1 augustus plaatsen.</p>
 <h2>Subsidie zonneboiler 2026: hoeveel ISDE krijg je?</h2>
+<p><strong>Let op:</strong> het ISDE-budget voor 2026 is op en RVO wijst nieuwe aanvragen af. Vanaf 5 januari 2027 om 12:00 uur kun je weer aanvragen; voor 2027 is € 544 miljoen beschikbaar. Je vraagt de subsidie pas aan na de installatie.</p>
 <p>RVO geeft voor een zonneboiler gemiddeld € 300 tot € 1.750 ISDE. Het bedrag hangt af van het collectoroppervlak en de inhoud van het voorraadvat. Staat jouw zonneboiler op de meldcodelijst, dan zie je daar het bedrag. De voorwaarden in het kort:</p>
 <ul><li>De zonneboiler is nieuw en bestaat uit collectoren, een boilervat en een circulatiepomp.</li>
 <li>Een installatiebedrijf doet de hele installatie. Zelf installeren telt niet.</li>
@@ -64,7 +67,7 @@ export default {
 <li><strong>Bij een volledig elektrische warmtepomp</strong> is hij geen vanzelfsprekende keuze. De warmtepomp maakt al zuinig warm water, juist in de zomer. Een bestaande zonneboiler kun je blijven gebruiken, maar het voorraadvat moet dan meestal worden aangepast of vervangen. Meer over de warmtepompkeuze lees je bij <a href="https://warmtepompenmatch.nl/hybride-warmtepomp-kosten/">hybride warmtepomp kosten</a> op WarmtepompenMatch.</li>
 <li><strong>Bij een warmtenet</strong> hangt het van je situatie af of een zonneboiler voordeel geeft.</li>
 <li><strong>Naast zonnepanelen.</strong> Dek je met zonnepanelen al (bijna) je hele stroomverbruik, dan kan een zonneboiler een betere keuze zijn dan extra panelen. Ook als je dak deels in de schaduw ligt, want een zonneboiler heeft daar minder last van. De Rijksoverheid beëindigt de salderingsregeling op 1 januari 2027. Wat panelen kosten en opleveren, lees je in <a href="/blog/zonnepanelen-kosten-2026/">zonnepanelen kosten 2026</a>.</li></ul>
-<p>Verwar een zonneboiler niet met een zonnestroomboiler. Die laatste is een elektrische boiler die werkt op stroom van je zonnepanelen. Milieu Centraal noemt hem minder zuinig dan een zonneboiler.</p>
+<p>Verwar een zonneboiler niet met een zonnestroomboiler. Die laatste is een elektrische boiler die werkt op stroom van je zonnepanelen. Milieu Centraal noemt hem minder zuinig dan een zonneboiler, en ISDE krijg je er niet voor. Wat hij kost en wanneer hij loont, lees je bij <a href="/blog/zonnestroomboiler/">zonnestroomboiler</a>.</p>
 <h2>Offertes vergelijken</h2>
 <ol class="steps"><li>Vraag minimaal twee offertes aan voor dezelfde collectorgrootte en vatinhoud.</li>
 <li>Check of het model op de meldcodelijst van RVO staat, en welk subsidiebedrag erbij hoort.</li>
