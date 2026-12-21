@@ -19,9 +19,9 @@ test('subsidie-isde linkt naar /blog/zonneboiler-kosten/ (gewone interne link)',
 
 test('subsidie-isde: laatste inhoudswijziging 6-12 (link subsidie per gemeente, L7): dateModified, zichtbaar bijgewerkt, lastmod = 2026-12-06, controledatum blijft 2026-10-26', async () => {
   const { subsidie } = await import('../src/pages.mjs');
-  assert.equal(subsidie.lastmod, '2026-12-06');
+  assert.equal(subsidie.lastmod, '2026-12-06'); // build tilt naar 21-12 (ISDE-budget op)
   assert.equal(subsidie.stamp.updated, '2026-12-06');
   assert.equal(subsidie.stamp.checked, '2026-10-26');
   assert.equal(subsidie.schema[0].dateModified, '2026-12-06');
-  if (existsSync('dist/sitemap.xml')) assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /<loc>https:\/\/verduurzaammatch\.nl\/subsidie-isde\/<\/loc><lastmod>2026-12-08<\/lastmod>/); // build-lift offerteknop 8-12
+  if (existsSync('dist/sitemap.xml')) assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /<loc>https:\/\/verduurzaammatch\.nl\/subsidie-isde\/<\/loc><lastmod>2026-12-21<\/lastmod>/); // ISDE-budget op 21-12
 });

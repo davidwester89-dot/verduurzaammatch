@@ -1,3 +1,4 @@
+import { ISDE_BUDGET_NOTE } from './isde-budget.mjs';
 // Ronde 2: rekentools + vergelijkingsoverzicht. Alleen cijfers uit maatregelen.js (Milieu Centraal) en rekenen.js (RVO).
 import { SITE, esc, ORG } from './layout.mjs';
 import { MAATREGELEN, SOURCES, WONINGEN, CHECKED } from './lib/maatregelen.js';
@@ -81,6 +82,7 @@ export const isdePage = base({
   description: ISDE_DESC,
   scripts: ['/js/rekentools.js'],
   body: `<article><h1>${icoon('rekenmachine', 'ico h')} ISDE-subsidie berekenen</h1><p class="lead">Vul de m² in per maatregel. Je ziet direct de ISDE-indicatie voor 2026, met de verdubbeling bij twee maatregelen.</p>
+${ISDE_BUDGET_NOTE}
 <form class="calc" data-tool="isde" novalidate>
 <fieldset><legend>Isolatie en glas (m²)</legend><div class="m2">${Object.entries(ISDE_ISOLATIE).map(([id, t]) => `<label class="fld"><span>${esc(t.naam)} <small>€ ${String(t.perM2).replace('.', ',')}/m², ${t.min}–${t.max} m²</small></span><input name="${id}" inputmode="decimal" autocomplete="off"${id === 'spouw' ? ' value="50"' : id === 'vloer' ? ' value="45"' : ''}></label>`).join('')}</div></fieldset>
 <fieldset><legend>${icoon('warmtepomp')} Lucht-waterwarmtepomp</legend><div class="m2"><label class="fld"><span>Vermogen (kW) <small>leeg = geen warmtepomp</small></span><input name="kw" inputmode="decimal" autocomplete="off"></label><label class="chk"><input type="checkbox" name="aplus"> Energielabel A+++</label></div></fieldset>
