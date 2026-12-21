@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dateFields, readSitemap } from '../scripts/l7check.mjs';
-import { PB11_TEST, PB10_TEST, PB9_TEST, OFFERTEKNOP_TEST, STIJL_PADEN, AEO6_PADEN, AEO6_DAG } from './nuchter-datums-helper.mjs';
+import { ZOEK21_TEST, PB11_TEST, PB10_TEST, PB9_TEST, OFFERTEKNOP_TEST, STIJL_PADEN, AEO6_PADEN, AEO6_DAG } from './nuchter-datums-helper.mjs';
 
 execSync('node build.mjs', { stdio: 'ignore' });
 const html = (pad) => readFileSync('dist' + (pad === '/' ? '/index.html' : pad + 'index.html'), 'utf8');
@@ -27,11 +27,11 @@ test('stijl 30-11: title en meta, zonder hype of een dode "hierboven"', () => {
   assert.doesNotMatch(html(hv), /slimste\b|iedereen roept|Gelukkig is de basis/i);
 
   const zb = '/blog/zonneboiler-kosten/';
-  assert.equal(title(zb), 'Kosten zonneboiler 2026: € 4.100, subsidie € 1.200');
+  assert.equal(title(zb), 'Wat kost een zonneboiler? Prijs 2026: € 4.100' /* zoekronde 21-12: GSC 'wat kost een zonneboiler' */);
   assert.ok(title(zb).length < 60, title(zb));
   assert.equal(meta(zb), 'Wat kost een zonneboiler in 2026? Voor 3 personen ongeveer € 4.100 inclusief installatie en ongeveer € 1.200 ISDE. Met subsidie terug in 13 tot 16 jaar.');
   assert.ok(meta(zb).length >= 120 && meta(zb).length <= 155, 'meta zonneboiler ' + meta(zb).length);
-  assert.match(html(zb), /<h1>Zonneboiler kosten in 2026: prijs, subsidie en terugverdientijd<\/h1>/);
+  assert.match(html(zb), /<h1>Wat kost een zonneboiler in 2026\? Prijs, subsidie en terugverdientijd<\/h1>/ /* zoekronde 21-12 */);
   assert.match(main(zb), /een zonneboiler voor 3 personen kost ongeveer € 4\.100 inclusief installatie, en je krijgt zo'n € 1\.200 subsidie/);
 
   const home = main('/');
@@ -44,7 +44,7 @@ test('stijl 30-11: title en meta, zonder hype of een dode "hierboven"', () => {
 test('stijl 30-11: dateModified, zichtbare stempel en lastmod op gewijzigde pagina\'s; /gidsen/ niet gelift', () => {
   const sm = readSitemap('dist');
   for (const pad of GEWIJZIGD) {
-    const DAG = PB11_TEST.has(pad) ? '2026-12-11' /* partnerblog Huisassist 11-12 */ : PB10_TEST.has(pad) ? '2026-12-10' /* partnerblog P1 10-12 */ : PB9_TEST.has(pad) ? '2026-12-09' /* partnerblog Essent 9-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/blog/' ? BLOG_HUB : AEO6_PADEN.has(pad) ? AEO6_DAG : DAG_3011;
+    const DAG = ZOEK21_TEST.has(pad) ? '2026-12-21' /* zoekronde 21-12 */ : PB11_TEST.has(pad) ? '2026-12-11' /* partnerblog Huisassist 11-12 */ : PB10_TEST.has(pad) ? '2026-12-10' /* partnerblog P1 10-12 */ : PB9_TEST.has(pad) ? '2026-12-09' /* partnerblog Essent 9-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/blog/' ? BLOG_HUB : AEO6_PADEN.has(pad) ? AEO6_DAG : DAG_3011;
     assert.equal(STIJL_PADEN.has(pad), false, pad + ' blijft niet op de 17-11-pin');
     const f = dateFields(html(pad));
     assert.equal(f.visible, DAG, pad + ': zichtbaar');

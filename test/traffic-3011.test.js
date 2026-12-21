@@ -16,14 +16,14 @@ const DAG = '2026-11-30';
 test('traffic 30-11: zonneboiler houdt title/meta en krijgt een zichtbare FAQPage', () => {
   const pad = '/blog/zonneboiler-kosten/';
   const h = html(pad);
-  assert.equal(h.match(/<title>([^<]*)<\/title>/)[1], 'Kosten zonneboiler 2026: € 4.100, subsidie € 1.200');
+  assert.equal(h.match(/<title>([^<]*)<\/title>/)[1], 'Wat kost een zonneboiler? Prijs 2026: € 4.100' /* zoekronde 21-12: GSC 'wat kost een zonneboiler' */);
   const meta = h.match(/<meta name="description" content="([^"]*)"/)[1];
   assert.equal(meta, 'Wat kost een zonneboiler in 2026? Voor 3 personen ongeveer € 4.100 inclusief installatie en ongeveer € 1.200 ISDE. Met subsidie terug in 13 tot 16 jaar.');
   assert.ok(meta.length >= 120 && meta.length <= 155);
   const faq = ld(pad).find((x) => x['@type'] === 'FAQPage');
   const post = ld(pad).find((x) => x['@type'] === 'BlogPosting');
   assert.ok(faq && faq.mainEntity.length >= 3);
-  assert.equal(post.dateModified, AEO6_PADEN.has(pad) ? AEO6_DAG : DAG); // 6-12: direct antwoord eerst
+  assert.equal(post.dateModified, '2026-12-21'); // zoekronde 21-12 (was 6-12: direct antwoord eerst)
   assert.equal(post.datePublished, '2026-10-27');
   for (const q of faq.mainEntity) {
     assert.ok(main(pad).includes(`<h3>${q.name}</h3>`), q.name);
