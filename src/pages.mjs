@@ -1,3 +1,4 @@
+import { ISDE_BUDGET_NOTE } from './isde-budget.mjs';
 import { SITE, esc, BRAND, ORG, AUTHOR, fmtDate, GA_ID } from './layout.mjs';
 import { AUTEUR } from './auteurs.mjs';
 import { MAATREGELEN, SOURCES, WONINGEN, CHECKED, terugverdien } from './lib/maatregelen.js';
@@ -398,6 +399,7 @@ export const subsidie = {
   description: 'ISDE-subsidie 2026 voor isolatie en glas: bedragen per m², de verdubbeling bij twee maatregelen, voorwaarden en hoe je aanvraagt. Bron: RVO.',
   body: `<article><h1>ISDE-subsidie isolatie 2026</h1>${img('subsidie-isde', 'Huis met een euroteken en een vinkje voor subsidie')}${BYLINE}
 <p class="lead">Met de ISDE krijg je als eigenaar-bewoner geld terug voor isolatie, een warmtepomp of een zonneboiler. Je vraagt het aan ná de installatie, binnen 24 maanden.</p>
+${ISDE_BUDGET_NOTE}
 <p><strong>Kort gezegd:</strong> in 2026 krijg je voor isolatie een bedrag per m², bijvoorbeeld € 16,25 voor je dak en € 5,50 voor je vloer. Doe je binnen 24 maanden twee maatregelen, dan verdubbelt het isolatiebedrag. Een lucht-waterwarmtepomp levert minimaal € 500 op, een zonneboiler gemiddeld € 300 tot € 1.750. Alle bedragen komen van RVO.</p>
 <p><strong>Ook subsidie van je gemeente?</strong> Veel gemeenten geven er een eigen bedrag of lening bij. Zie <a href="/subsidie-per-gemeente/">subsidie voor isolatie en warmtepomp per gemeente</a>.</p>
 <h2>Isolatie</h2>
@@ -446,7 +448,7 @@ export const isde2027 = {
   parents: [['/subsidie-isde/', 'ISDE-subsidie']],
   description: 'ISDE 2027 (definitief): hr++-glas € 30 per m², triple glas € 55, lucht-waterwarmtepomp € 120 per kW. Koop vóór 31-12 voor het bedrag van 2026.',
   body: `<article><h1>ISDE 2027: dit verandert er</h1>${BYLINE}
-<p class="lead">De ISDE verandert per 1 januari 2027. Aanvragen kan vanaf dinsdag 5 januari 2027, 12:00 uur. <strong>De bedragen hieronder zijn definitief</strong>: de regeling staat sinds 27 november 2026 in de Staatscourant.</p>
+<p class="lead">De ISDE verandert per 1 januari 2027. Het budget voor 2026 is op; aanvragen kan weer vanaf dinsdag 5 januari 2027, 12:00 uur. <strong>De bedragen hieronder zijn definitief</strong>: de regeling staat sinds 27 november 2026 in de Staatscourant.</p>
 <h2>Bedragen 2026 en 2027</h2>
 <div class="tbl"><table><thead><tr><th></th><th>2026</th><th>2027</th></tr></thead><tbody>
 <tr><td>Lucht-waterwarmtepomp per kW</td><td>€ 225</td><td>€ 120</td></tr>

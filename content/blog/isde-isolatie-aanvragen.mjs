@@ -1,3 +1,4 @@
+import { ISDE_BUDGET_NOTE } from '../../src/isde-budget.mjs';
 export default {
   slug: 'isde-isolatie-aanvragen',
   title: 'ISDE isolatie aanvragen: stappen, eisen en valkuilen',
@@ -9,6 +10,7 @@ export default {
   image: 'subsidie-isde',
   alt: 'Huis met een euroteken en een vinkje voor subsidie',
   body: `<p>Je laat je spouwmuur of dak isoleren en wilt de ISDE-subsidie van RVO. Die krijg je pas achteraf, en een aanvraag wordt afgewezen als er iets ontbreekt: een meldcode, het aantal m² op de factuur of een foto van het werk. Hier lees je per stap wat je regelt, welke eisen RVO stelt en waar het vaak misgaat.</p>
+${ISDE_BUDGET_NOTE}
 <p><strong>Kort gezegd:</strong> check vóór je koopt of het isolatiemateriaal op de meldcodelijst staat. Laat het werk door een bedrijf doen en maak tijdens het werk een foto op je adres. Zorg dat de meldcode en het aantal m² op de factuur staan, en vraag binnen 24 maanden aan met DigiD. Doe je binnen 24 maanden twee isolatiemaatregelen, of isolatie plus een warmtepomp, dan verdubbelt het isolatiebedrag.</p>
 <p>Weet je nog niet welke isolatie bij jouw huis het meeste oplevert? Doe eerst de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
 <h2>Kom je in aanmerking?</h2>
