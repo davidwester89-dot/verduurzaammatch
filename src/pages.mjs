@@ -373,7 +373,7 @@ export const quiz = {
   // L7: partnerlinks in quiz.js en woningpictogrammen. dateModified = lastmod = stempel. 3-12-2026: partnerlinks naar productpagina. 6-12: Slimster bovenaan in het offerteblok, partnerzin herschreven. 7-12: knop 'Ontvang offerte' zonder partnernaam (Slimster pas onder het formulier).
   lastmod: '2026-12-07', stamp: { updated: '2026-12-07' },
   scripts: ['/js/quiz.js'],
-  schema: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'VerduurzaamMatch', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: SITE.domain + '/verduurzaam-match/', dateModified: '2026-12-06' }],
+  schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'VerduurzaamMatch', isAccessibleForFree: true, url: SITE.domain + '/verduurzaam-match/', dateModified: '2026-12-06' }],
   body: `<h1>VerduurzaamMatch</h1><p class="lead">Welke stap levert in jouw huis het meeste op?</p>
 <form class="quiz stap" id="form" novalidate>
 <div class="qprog"><p id="q-prog">0 van ${Object.keys(VRAGEN).length} vragen beantwoord</p><div class="qbar" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="${Object.keys(VRAGEN).length}" aria-valuenow="0"><span id="q-bar"></span></div></div>

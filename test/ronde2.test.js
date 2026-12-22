@@ -46,7 +46,7 @@ test('voorlopig advies: zonder woning niets, met alle antwoorden gelijk aan matc
   assert.deepEqual(voorlopig(a).top, match(a));
   assert.equal(voorlopig({ woning: 'hoek', email: 'x' }).beantwoord, 1);
 });
-test('nieuwe pagina\'s: in sitemap, eigen OG, bron + controledatum, WebApplication, geen ratings', () => {
+test('nieuwe pagina\'s: in sitemap, eigen OG, bron + controledatum, WebPage, geen ratings', () => {
   const sm = r('/sitemap.xml');
   for (const p of NIEUW) {
     const h = r(p + 'index.html'); assert.ok(sm.includes(`https://verduurzaammatch.nl${p}</loc>`), p);
@@ -56,7 +56,7 @@ test('nieuwe pagina\'s: in sitemap, eigen OG, bron + controledatum, WebApplicati
     assert.ok(h.match(/<title>(.*?)<\/title>/)[1].length <= 60, p);
     assert.doesNotMatch(h.replace(/<footer[\s\S]*<\/footer>/, ''), /aggregateRating|partnerlink/i, p); // footer-disclosure (3-11) telt niet: test/footer-disclosure-0311.test.js
   }
-  for (const p of NIEUW.slice(1, 4)) assert.ok(r(p + 'index.html').includes('"@type":"WebApplication"'));
+  for (const p of NIEUW.slice(1, 4)) assert.ok(r(p + 'index.html').includes('"@type":"WebPage"'));
 });
 test('links: elke gids naar rekentools en vergelijken, check naar vergelijken', () => {
   for (const g of GIDSEN) { const h = r(`/${g.slug}/index.html`); assert.ok(h.includes('href="/vergelijken/"'), g.slug); if (g.id !== 'batterij') assert.ok(h.includes('href="/terugverdientijd-berekenen/?m='), g.slug); }
