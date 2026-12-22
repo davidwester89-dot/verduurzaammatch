@@ -54,7 +54,7 @@ export default {
 ${HUISASSIST_KAART('blog_offertes_huisassist')}
 <p>Wil je een bekende partij met één aanspreekpunt? Lees hoe <a href="/blog/spouwmuurisolatie-essent/">spouwmuurisolatie via Essent</a> werkt; vergelijk die offerte met deze checklist.</p>
 <h2>Bronnen</h2>
-<ul class="src"><li><a href="https://www.milieucentraal.nl/energie-besparen/isoleren-en-besparen/checklist-offertes-spouwmuurisolatie/" rel="noopener">Milieu Centraal – Checklist voor offertes spouwmuurisolatie</a></li>
+<ul class="src"><li><a href="https://www.milieucentraal.nl/energie-besparen/isoleren-en-besparen/spouwmuurisolatie/" rel="noopener">Milieu Centraal – Spouwmuurisolatie</a></li>
 <li><a href="https://www.milieucentraal.nl/energie-besparen/isoleren-en-besparen/checklist-offertes-dakisolatie/" rel="noopener">Milieu Centraal – Checklist voor offertes dakisolatie</a></li>
 <li><a href="https://www.milieucentraal.nl/energie-besparen/isoleren-en-besparen/checklist-offertes-vloerisolatie/" rel="noopener">Milieu Centraal – Checklist voor offertes vloerisolatie</a></li>
 <li><a href="https://www.milieucentraal.nl/energie-besparen/isoleren-en-besparen/dakisolatie/" rel="noopener">Milieu Centraal – Dakisolatie</a></li>
