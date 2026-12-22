@@ -12,7 +12,7 @@ const bron = (keys, datum, extra = []) => `<p class="src bronregel">Bron: ${[...
 const ISDE_2026_BRON = { title: 'RVO – ISDE: wat is er gewijzigd vanaf 2026?', url: 'https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2026' };
 const UPDATED = '2026-10-19';
 const woningSelect = (id, def = 'tussen') => `<label class="fld"><span>${icoon('huis')} Woningtype</span><select id="${id}" name="woning">${Object.entries(WONINGEN).map(([k, v]) => `<option value="${k}"${k === def ? ' selected' : ''}>${v}</option>`).join('')}</select></label>`;
-const app = (name, path, description) => ({ '@context': 'https://schema.org', '@type': 'WebApplication', name, description, url: SITE.domain + path, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', inLanguage: 'nl', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: ORG });
+const app = (name, path, description) => ({ '@context': 'https://schema.org', '@type': 'WebPage', name, description, url: SITE.domain + path, inLanguage: 'nl', isAccessibleForFree: true, publisher: ORG });
 const base = (p) => ({ parents: [['/rekentools/', 'Rekentools']], navPath: '/rekentools/', lastmod: UPDATED, stamp: { checked: p.checked || CHECKED, updated: UPDATED }, schema: [app(p.h1, p.path, p.description)], ...p });
 
 export const TOOLS = [

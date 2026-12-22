@@ -18,8 +18,8 @@ test('stijlrelease 13-11: exacte bijgewerkt-/lastmod-/dateModified-datums, uitsl
 
 import { nuchterDatum } from '../src/nuchter-datums.mjs';
 // /verduurzaam-match/ verliet de stijlpin: quiz.js toont nieuwe partnerlinks. Squash naar main op 30-11.
-// Woningpictogrammen (zelfde dag) voegen dateModified toe op het WebApplication-schema; datePublished blijft afwezig.
-test('verduurzaam-match: partnerlinks naar productpagina (3-12) dragen 2026-12-07 (knop Ontvang offerte), dateModified op WebApplication', () => {
+// Woningpictogrammen (zelfde dag) voegen dateModified toe op het WebPage-schema; datePublished blijft afwezig.
+test('verduurzaam-match: partnerlinks naar productpagina (3-12) dragen 2026-12-07 (knop Ontvang offerte), dateModified op WebPage', () => {
   assert.equal(STIJL_PADEN.has('/verduurzaam-match/'), false);
   const html = readFileSync('dist/verduurzaam-match/index.html', 'utf8');
   const fields = dateFields(html);
@@ -27,7 +27,7 @@ test('verduurzaam-match: partnerlinks naar productpagina (3-12) dragen 2026-12-0
   assert.equal(readSitemap('dist').get('/verduurzaam-match/'), '2026-12-07');
   assert.deepEqual(fields.ld, ['2026-12-07']);
   assert.deepEqual(fields.og, []);
-  const apps = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((j) => j['@type'] === 'WebApplication');
+  const apps = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((j) => j['@type'] === 'WebPage');
   assert.equal(apps.length, 1);
   assert.equal(apps[0].dateModified, '2026-12-07');
   assert.equal('datePublished' in apps[0], false);
@@ -63,7 +63,7 @@ test('ISDE-rekenhulp: warmtepomp-H2 met RVO-bedragen, gelabeld rekenvoorbeeld en
   assert.equal(readSitemap('dist').get('/isde-subsidie-berekenen/'), '2026-12-21');
   assert.deepEqual(fields.ld, ['2026-12-21']);
   const apps = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
-    .map((m) => JSON.parse(m[1])).filter((j) => j['@type'] === 'WebApplication');
+    .map((m) => JSON.parse(m[1])).filter((j) => j['@type'] === 'WebPage');
   assert.equal(apps.length, 1);
   assert.equal(apps[0].dateModified, '2026-12-21'); // offerteknop 8-12
   assert.equal('datePublished' in apps[0], false);
