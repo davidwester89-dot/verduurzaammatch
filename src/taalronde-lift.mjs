@@ -1,5 +1,6 @@
 // Taalronde 14-12-2026: kleine taal- en stijlfixes in de lopende tekst. Bodywijziging, dus de pagina tilt mee (L7).
 export const TAAL_LIFT = {
+  '/vloerisolatie-kosten/': '2026-12-23', // volledige zinnen in de voorwaardenlijst (taalronde 23-12)
   '/dakisolatie-kosten/': '2026-12-14', // "net zo veel" -> "net zoveel"
   '/blog/spouwmuurisolatie-essent/': '2026-12-21', // "Hoe dat werkt lees je" -> "Hoe dat werkt, lees je" (21-12)
   // ISDE-budget 2026 op (RVO, 21-12): melding met bron op de ISDE-pagina's.
