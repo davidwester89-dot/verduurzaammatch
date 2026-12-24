@@ -4,10 +4,10 @@ export const TAAL_LIFT = {
   '/dakisolatie-kosten/': '2026-12-14', // "net zo veel" -> "net zoveel"
   '/blog/spouwmuurisolatie-essent/': '2026-12-21', // "Hoe dat werkt lees je" -> "Hoe dat werkt, lees je" (21-12)
   // ISDE-budget 2026 op (RVO, 21-12): melding met bron op de ISDE-pagina's.
-  '/subsidie-isde/': '2026-12-21',
-  '/isde-2027/': '2026-12-21',
-  '/isde-subsidie-berekenen/': '2026-12-21',
-  '/blog/isde-isolatie-aanvragen/': '2026-12-21',
+  '/subsidie-isde/': '2026-12-24', // taalronde 24-12 (eerder 21-12)
+  '/isde-2027/': '2026-12-24', // taalronde 24-12 (eerder 21-12)
+  '/isde-subsidie-berekenen/': '2026-12-24', // taalronde 24-12 (eerder 21-12)
+  '/blog/isde-isolatie-aanvragen/': '2026-12-24', // taalronde 24-12 (eerder 21-12)
 };
 export const tilTaal = (pg) => {
   const d = TAAL_LIFT[pg.path];
