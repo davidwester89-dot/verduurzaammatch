@@ -16,7 +16,7 @@ test('footer: partner-disclosure op elke pagina', () => {
   for (const f of pages) {
     const h = readFileSync(f, 'utf8');
     const footer = h.slice(h.indexOf('<footer'), h.indexOf('</footer>'));
-    assert.ok(footer.includes('<p class="fine">© 2026 VerduurzaamMatch. Wij kunnen mogelijk een vergoeding krijgen via links.</p>'), f);
+    assert.ok(footer.includes('<p class="fine">© 2026 VerduurzaamMatch. Wij kunnen mogelijk een vergoeding krijgen via links. Website: <a href="https://toolmatch.nl/">ToolMatch.nl</a>.</p>'), f);
     assert.ok(!footer.includes(NOOT_HTML), `${f}: footer is geen partnerblok`);
   }
 });
