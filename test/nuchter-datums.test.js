@@ -59,13 +59,13 @@ test('ongewijzigde rekentools behouden alle eigen datumvelden van 19 oktober', (
 test('ISDE-rekenhulp: warmtepomp-H2 met RVO-bedragen, gelabeld rekenvoorbeeld en datum 2026-12-03 (ISDE 2027 definitief, prijzencheck 3-12)', () => {
   const html = readFileSync('dist/isde-subsidie-berekenen/index.html', 'utf8');
   const fields = dateFields(html);
-  assert.equal(fields.visible, '2026-12-24'); // offerteknop bovenaan 8-12 (daarvoor 3-12)
-  assert.equal(readSitemap('dist').get('/isde-subsidie-berekenen/'), '2026-12-24');
-  assert.deepEqual(fields.ld, ['2026-12-24']);
+  assert.equal(fields.visible, '2026-12-25'); // offerteknop bovenaan 8-12 (daarvoor 3-12)
+  assert.equal(readSitemap('dist').get('/isde-subsidie-berekenen/'), '2026-12-25');
+  assert.deepEqual(fields.ld, ['2026-12-25']);
   const apps = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
     .map((m) => JSON.parse(m[1])).filter((j) => j['@type'] === 'WebPage');
   assert.equal(apps.length, 1);
-  assert.equal(apps[0].dateModified, '2026-12-24'); // offerteknop 8-12
+  assert.equal(apps[0].dateModified, '2026-12-25'); // offerteknop 8-12
   assert.equal('datePublished' in apps[0], false);
   assert.match(html, /<h2>Subsidie warmtepomp berekenen<\/h2>/);
   assert.match(html, /Rekenvoorbeeld van VerduurzaamMatch/);

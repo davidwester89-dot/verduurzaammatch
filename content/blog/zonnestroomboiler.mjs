@@ -49,7 +49,7 @@ export default {
 <ol class="steps"><li>Vraag wat er in de prijs zit: boiler, installatie, aansluiting op je cv-ketel en de meterkast.</li>
 <li>Check of je cv-ketel geschikt is en of er ruimte is dicht bij de ketel.</li>
 <li>Vraag hoeveel liter past bij jouw warmwatergebruik.</li>
-<li>Vraag een berekening van de besparing met jouw opbrengst van zonnepanelen.</li></ol>
+<li>Vraag een berekening van de besparing met de opbrengst van jouw zonnepanelen.</li></ol>
 <p>Twijfel je over de volgorde van maatregelen? Lees <a href="/blog/huis-verduurzamen-waar-beginnen/">huis verduurzamen: waar begin je?</a></p>
 <h2>Bronnen</h2>
 <ul class="src"><li><a href="https://www.gaslicht.com/zonnepanelen/zonnestroomboiler" rel="noopener">Gaslicht.com – Zonnestroomboiler</a></li>

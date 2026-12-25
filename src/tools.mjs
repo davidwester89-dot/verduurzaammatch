@@ -84,7 +84,7 @@ export const isdePage = base({
   body: `<article><h1>${icoon('rekenmachine', 'ico h')} ISDE-subsidie berekenen</h1><p class="lead">Vul de m² in per maatregel. Je ziet direct de ISDE-indicatie voor 2026, met de verdubbeling bij twee maatregelen.</p>
 ${ISDE_BUDGET_NOTE}
 <form class="calc" data-tool="isde" novalidate>
-<fieldset><legend>Isolatie en glas (m²)</legend><div class="m2">${Object.entries(ISDE_ISOLATIE).map(([id, t]) => `<label class="fld"><span>${esc(t.naam)} <small>€ ${String(t.perM2).replace('.', ',')}/m², ${t.min}–${t.max} m²</small></span><input name="${id}" inputmode="decimal" autocomplete="off"${id === 'spouw' ? ' value="50"' : id === 'vloer' ? ' value="45"' : ''}></label>`).join('')}</div></fieldset>
+<fieldset><legend>Isolatie en glas (m²)</legend><div class="m2">${Object.entries(ISDE_ISOLATIE).map(([id, t]) => `<label class="fld"><span>${esc(t.naam)} <small>€ ${(Number.isInteger(t.perM2) ? String(t.perM2) : t.perM2.toFixed(2)).replace('.', ',')}/m², ${t.min}–${t.max} m²</small></span><input name="${id}" inputmode="decimal" autocomplete="off"${id === 'spouw' ? ' value="50"' : id === 'vloer' ? ' value="45"' : ''}></label>`).join('')}</div></fieldset>
 <fieldset><legend>${icoon('warmtepomp')} Lucht-waterwarmtepomp</legend><div class="m2"><label class="fld"><span>Vermogen (kW) <small>leeg = geen warmtepomp</small></span><input name="kw" inputmode="decimal" autocomplete="off"></label><label class="chk"><input type="checkbox" name="aplus"> Energielabel A+++</label></div></fieldset>
 <label class="chk"><input type="checkbox" name="samen"> Ik doe binnen 24 maanden nog een tweede isolatiemaatregel of een warmtepomp</label>
 </form>
