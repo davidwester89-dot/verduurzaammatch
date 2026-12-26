@@ -612,10 +612,10 @@ export const GEMEENTEN = [
     warmtepomp: [],
     lening: null,
     voorbeeld: '<p>Je hebt een laag inkomen en laat 45 m² dak isoleren voor € 2.400. De gemeente vergoedt 100% tot € 2.500, dus de hele rekening. Heb je een hoger inkomen, dan blijft de ISDE over: 45 × € 16,25 = € 731,25, dubbel als je binnen 24 maanden een tweede maatregel neemt.</p>',
-    tip: 'De bredere Emmer regeling voor alle eigenaar-bewoners (tot € 1.500) sloot op 1 november 2026. Wat nu nog open staat, is de regeling voor lage inkomens. Vraag die aan vóór het werk begint.',
+    tip: 'De bredere Emmer regeling voor alle eigenaar-bewoners (tot € 1.500) sloot op 1 november 2026. Wat nu nog openstaat, is de regeling voor lage inkomens. Vraag die aan vóór het werk begint.',
     faq: [
       ['Geeft Emmen nog isolatiesubsidie?', 'Ja, voor eigenaar-bewoners met een laag inkomen: 100% van de kosten tot € 2.500, aan te vragen tot en met 31 december 2027. De regeling voor iedereen sloot op 1 november 2026.'],
-      ['Welke inkomensgrens geldt in Emmen?', 'Het gezamenlijke inkomen is bedoeld onder € 34.100. Vanaf € 42.000 wijst de gemeente de aanvraag af. Vraag bij twijfel na hoe de gemeente het tussenstuk beoordeelt.'],
+      ['Welke inkomensgrens geldt in Emmen?', 'De regeling is bedoeld voor een gezamenlijk inkomen onder € 34.100. Vanaf € 42.000 wijst de gemeente de aanvraag af. Vraag bij twijfel na hoe de gemeente het tussenstuk beoordeelt.'],
     ],
   },
   {
@@ -674,7 +674,7 @@ export const GEMEENTEN = [
     warmtepomp: [],
     lening: null,
     voorbeeld: '<p>Zonder laag inkomen draait het in Deventer om de ISDE. Je laat 40 m² dak en 50 m² vloer isoleren: 40 × € 16,25 + 50 × € 5,50 = € 925, en omdat het twee maatregelen binnen 24 maanden zijn, verdubbelt dat naar € 1.850. Heb je een laag inkomen, dan kan Deventer Helpt Isoleren tot € 4.500 aan maatregelen betalen.</p>',
-    tip: 'De algemene Deventer isolatieregeling voor alle eigenaar-bewoners (tot € 1.300) liep tot 1 december 2026. Wat nu open staat, is Deventer Helpt Isoleren voor lage inkomens. Combineer anders twee maatregelen binnen 24 maanden, dan verdubbelt de ISDE.',
+    tip: 'De algemene Deventer isolatieregeling voor alle eigenaar-bewoners (tot € 1.300) liep tot 1 december 2026. Wat nu openstaat, is Deventer Helpt Isoleren voor lage inkomens. Combineer anders twee maatregelen binnen 24 maanden, dan verdubbelt de ISDE.',
     faq: [
       ['Geeft Deventer nog isolatiesubsidie?', 'Voor eigenaar-bewoners met een inkomen tot 150% van de bijstandsnorm: tot € 4.500 via Deventer Helpt Isoleren, aan te vragen tot en met 1 december 2027. De regeling voor iedereen liep tot 1 december 2026.'],
       ['Wat als ik geen laag inkomen heb in Deventer?', 'Dan krijg je de ISDE van het Rijk, dubbel bij twee maatregelen binnen 24 maanden, en kun je lenen bij het Warmtefonds.'],

@@ -45,7 +45,7 @@ export default {
 <h2>Wat kosten nieuwe kozijnen met triple glas?</h2>
 <p>Milieu Centraal noemt voor triple glas in nieuwe isolerende kozijnen € 19.000 tot € 28.000 voor alle ramen, afhankelijk van je woningtype. Hr++-glas in je bestaande kozijnen kost € 4.400 tot € 7.000. Alle bedragen per woningtype en de terugverdientijd staan op <a href="/glasisolatie-kosten/">glasisolatie kosten</a>.</p>
 <h2>Zo vergelijk je offertes</h2>
-<ol class="steps"><li>Vraag of de prijs per m² glas of per kozijn is, en wat er in zit: kozijn, glas, montage en afwerking.</li>
+<ol class="steps"><li>Vraag of de prijs per m² glas of per kozijn is, en wat erin zit: kozijn, glas, montage en afwerking.</li>
 <li>Laat de U-waarde van het glas en de meldcode op de offerte zetten.</li>
 <li>Vraag minstens 2 offertes en vergelijk op dezelfde oppervlakte.</li>
 <li>Teken je nog in 2026? Zorg voor een datum op de opdrachtbevestiging.</li></ol>
