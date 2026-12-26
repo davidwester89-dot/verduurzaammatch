@@ -26,13 +26,13 @@ export default {
 <p><strong>Niet in de prijs:</strong> natuurvriendelijk isoleren. Daarvoor reken je € 300 tot € 1.000 extra, afhankelijk van je huis.</p>
 <h2>Volledig isoleren: zo tel je het op</h2>
 <p>Pak je dak, spouwmuur, vloer en glas allemaal aan? Tel dan de bedragen voor jouw woningtype op. De subsidie mag je dan dubbel rekenen, want bij twee of meer isolatiemaatregelen binnen 24 maanden verdubbelt het bedrag.</p>
-<div class="tbl"><table><thead><tr><th>Woning</th><th>Dak, spouw en vloer</th><th>ISDE, verdubbeld</th><th>Je betaalt netto</th></tr></thead><tbody>
+<div class="tbl"><table><thead><tr><th>Woning</th><th>Kosten</th><th>ISDE</th><th>Netto</th></tr></thead><tbody>
 <tr><td>Tussenwoning</td><td>€ 8.950</td><td>€ 2.620</td><td>€ 6.330</td></tr>
 <tr><td>Hoekwoning</td><td>€ 10.540</td><td>€ 3.260</td><td>€ 7.280</td></tr>
 <tr><td>2-onder-1-kap</td><td>€ 11.300</td><td>€ 3.500</td><td>€ 7.800</td></tr>
 <tr><td>Vrijstaand</td><td>€ 16.900</td><td>€ 5.400</td><td>€ 11.500</td></tr>
 </tbody></table></div>
-<p>Dit is onze optelsom van de bedragen hierboven, met een schuin dak en zonder glas.</p>
+<p>Dit is onze optelsom van dak, spouwmuur en vloer uit de bedragen hierboven, met een schuin dak, zonder glas en met de verdubbelde ISDE.</p>
 <p><strong>Voorbeeld met glas erbij, hoekwoning:</strong></p>
 <ul><li>Kosten: € 6.500 (dak) + € 1.800 (spouw) + € 2.240 (vloer) + € 4.700 (glas) = € 15.240.</li>
 <li>Subsidie, verdubbeld: € 1.800 + € 900 + € 560 + € 1.100 = € 4.360.</li>
