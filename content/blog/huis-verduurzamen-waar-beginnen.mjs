@@ -10,6 +10,7 @@ export default {
   faq: [
     ['Waar begin je met huis verduurzamen?', 'Met isoleren en ventileren. Daarna verwarm je zuiniger met een (hybride) warmtepomp, en zonnepanelen komen als aanvulling. Die volgorde volgt Milieu Centraal.'],
     ['Wat moet je eerst isoleren?', 'De delen van je huis die nog niet geïsoleerd zijn en waar je in de winter stookt. Spouwmuurisolatie is vaak de goedkoopste stap: volgens Milieu Centraal vanaf € 800, met € 200 ISDE.'],
+    ['Wat is de goedkoopste eerste stap om mijn woning te verduurzamen?', 'Meestal spouwmuurisolatie. Voor een tussenwoning kost dat € 800, met € 200 ISDE-subsidie en ongeveer € 240 besparing per jaar. Heb je geen lege spouw, begin dan bij een ander deel van je huis dat nog niet geïsoleerd is.'],
     ['Isoleren of warmtepomp eerst?', 'Eerst isoleren. Een warmtepomp verwarmt met water van 50 graden of minder, dus je huis moet de warmte goed vasthouden. Een hybride warmtepomp vraagt minder isolatie dan een volledig elektrische.'],
     ['Wanneer is een thuisbatterij zinvol?', 'Een thuisbatterij komt als laatste stap, na isoleren, zuinig verwarmen en zonnepanelen. Milieu Centraal verwacht dat je een thuisbatterij nu hoogstwaarschijnlijk niet terugverdient.'],
   ],

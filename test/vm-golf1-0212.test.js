@@ -40,7 +40,7 @@ test('golf 1: alleen spouw en dak gaan naar 2026-12-02; vloer, glas, zonneboiler
     assert.equal(sm.get(pad), want, pad);
     for (const d of [...f.ld, ...f.og]) assert.equal(d, want, pad + ' ' + d);
   }
-  assert.equal(sm.get('/vloerisolatie-kosten/'), '2026-12-23'); // taalronde 23-12; eerder offerteknop 8-12
+  assert.equal(sm.get('/vloerisolatie-kosten/'), '2026-12-26'); // zoekronde 26-12, eerder taalronde 23-12; eerder offerteknop 8-12
   assert.equal(sm.get('/glasisolatie-kosten/'), '2026-12-06'); // 6-12: offerteblok korte route
   assert.equal(sm.get('/blog/zonneboiler-kosten/'), '2026-12-21'); // zoekronde 21-12 (was 6-12 SEO/AEO-ronde)
   assert.equal(sm.get('/gidsen/'), '2026-11-05');

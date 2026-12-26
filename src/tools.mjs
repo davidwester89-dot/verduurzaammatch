@@ -74,6 +74,13 @@ const WP2027 = { perKw: 120, aplus: 250, slim: 200 }; // RVO 'ISDE: wat wijzigt 
 const HK_WP2026 = ISDE_WP.vast + 5 * ISDE_WP.perKw + ISDE_WP.aplus;
 const HK_WP2026_RVO = ISDE_WP.vast + 4 * ISDE_WP.perKw + ISDE_WP.aplus; // officieel 4 kW-voorbeeld op de RVO-pagina 2026
 const HK_WP2027 = ISDE_WP.vast + 5 * WP2027.perKw + WP2027.aplus;
+// Vragen uit Search Console (26-12): zelfde bedragen als in de rekentool en de tekst hierboven.
+const ISDE_FAQ = [
+  ['Hoe bereken je de ISDE-subsidie voor isolatie?', `Vermenigvuldig het aantal m² met het bedrag per m²: € 5,25 voor de spouwmuur, € 16,25 voor het dak, € 5,50 voor de vloer en € 25 voor hr++-glas. Doe je binnen 24 maanden een tweede isolatiemaatregel of een warmtepomp, dan verdubbelt het isolatiebedrag. 50 m² spouwmuur en 45 m² vloer geeft samen ${eur(isde({ m2: { spouw: 50, vloer: 45 } }).totaal)}.`],
+  ['Hoe bereken je de subsidie voor een warmtepomp?', `In 2026 krijg je € ${ISDE_WP.vast.toLocaleString('nl-NL')} plus € ${ISDE_WP.perKw} per kW, plus € ${ISDE_WP.aplus} bij energielabel A+++. Een lucht-waterwarmtepomp van 4 kW met A+++ komt zo op ${eur(HK_WP2026_RVO)}. Vanaf 2027 is het € ${ISDE_WP.vast.toLocaleString('nl-NL')} plus € ${WP2027.perKw} per kW, plus € ${WP2027.aplus} bij A+++ en € ${WP2027.slim} voor slimme aansturing.`],
+  ['Hoeveel ISDE-subsidie kan ik krijgen?', 'Dat hangt af van de m², het soort maatregel en het vermogen van je warmtepomp. Per maatregel geldt een minimum en een maximum: voor dak bijvoorbeeld 20 tot 200 m², voor vloer 20 tot 130 m². Vul je m² in de rekentool in, dan zie je het bedrag meteen.'],
+  ['Wanneer kan ik weer ISDE aanvragen?', 'Vanaf dinsdag 5 januari 2027, 12:00 uur. Het budget voor 2026 is op. Je hebt na de installatie 24 maanden de tijd om aan te vragen, dus wachten tot januari kan meestal (RVO).'],
+];
 const isdeDef = isde({ m2: { spouw: 50, vloer: 45 } });
 const ISDE_DESC = 'Bereken je ISDE-subsidie 2026 voor spouw-, dak- en vloerisolatie en glas, met de verdubbeling bij twee maatregelen. Ook de warmtepomp. Tarieven van RVO.';
 export const isdePage = base({
@@ -99,9 +106,10 @@ ${ISDE_BUDGET_NOTE}
 <p>Vanaf 2027 geldt een lager bedrag (definitief): € ${WP2027.perKw} per kW, met een A+++-bonus van € ${WP2027.aplus} en een bonus van € ${WP2027.slim} voor slimme aansturing. Dezelfde warmtepomp zonder slimme aansturing geeft dan € ${ISDE_WP.vast.toLocaleString('nl-NL')} + 5 × € ${WP2027.perKw} + € ${WP2027.aplus} = ${eur(HK_WP2027)}. Koop je de warmtepomp vóór of op 31 december 2026 en laat je die in 2027 installeren, dan geldt het bedrag per kW van 2026. De bonus voor slimme aansturing en de hogere A+++-bonus van 2027 krijg je dan niet. Meer in <a href="/isde-2027/">ISDE 2027</a> en <a href="/subsidie-isde/">ISDE-subsidie</a>.</p>
 <p>RVO heeft ook een eigen <a href="https://www.rvo.nl/onderwerpen/isde/woningeigenaren/rekentool" rel="noopener">ISDE-rekentool</a>. Weet je nog niet of een warmtepomp of isolatie de beste eerste stap is? <a href="/verduurzaam-match/">Doe de check</a> of bekijk alle <a href="/rekentools/">rekentools</a>.</p>
 <p><strong>Ook van ons:</strong> alles over de warmtepomp-ISDE lees je in <a href="https://warmtepompenmatch.nl/isde-subsidie-warmtepomp-2026/">ISDE-subsidie warmtepomp 2026</a> op WarmtepompenMatch.</p>
+<h2>Veelgestelde vragen</h2>${ISDE_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
 ${bron(['isdeIsolatie', 'isdeWp', 'isde2027'], ISDE_CHECKED, [ISDE_2026_BRON])}</article>`,
   lastmod: ISDE_UPD, stamp: { checked: ISDE_CHECKED, updated: ISDE_UPD },
-  schema: [{ ...app(TOOLS[2].h1, TOOLS[2].path, ISDE_DESC), dateModified: ISDE_UPD }],
+  schema: [{ ...app(TOOLS[2].h1, TOOLS[2].path, ISDE_DESC), dateModified: ISDE_UPD }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ISDE_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
 });
 
 export const toolsHub = {
