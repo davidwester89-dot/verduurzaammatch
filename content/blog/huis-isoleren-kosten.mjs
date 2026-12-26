@@ -5,7 +5,12 @@ export default {
   date: '2026-11-18',
   updated: '2026-12-11',
   checked: '2026-11-18',
-  body: `<p>Je wilt je huis isoleren, maar wat gaat dat kosten? Voordat je offertes aanvraagt, is het handig om een budget te hebben. Hier zie je per maatregel wat isoleren gemiddeld kost, hoe je het optelt als je alles tegelijk aanpakt en hoeveel de ISDE-subsidie scheelt.</p>
+  faq: [
+    ['Hoeveel kost het om een huis te isoleren?', 'Dak, spouwmuur en vloer samen kosten € 8.950 voor een tussenwoning, € 10.540 voor een hoekwoning, € 11.300 voor een 2-onder-1-kap en € 16.900 voor een vrijstaand huis. Dat is onze optelsom van de gemiddelden van Milieu Centraal, zonder glas en vóór subsidie.'],
+    ['Hoeveel kost het isoleren van een tussenwoning en hoeveel subsidie krijg ik?', 'Spouwmuur, schuin dak en vloer kosten samen € 8.950. Doe je ze binnen 24 maanden, dan verdubbelt de ISDE tot € 2.620. Je betaalt dan netto € 6.330 (onze rekensom).'],
+    ['Wat kost het om een oud huis te isoleren?', 'Een huis van vóór 1920 heeft waarschijnlijk geen spouwmuur. Je isoleert de gevel dan aan de binnen- of buitenkant, en dat is duurder dan een spouw vullen. Bij een huis uit 1920 tot 1975 is er meestal wel een spouw, en die vullen kost € 800 tot € 2.700.'],
+  ],
+  body: `<p>Je huis isoleren kost € 8.950 tot € 16.900 voor dak, spouwmuur en vloer samen, afhankelijk van je woningtype. Met de dubbele ISDE-subsidie betaal je netto € 6.330 tot € 11.500. Hieronder zie je de kosten per maatregel en per woning.</p>
 <p><strong>Kort gezegd:</strong> spouwmuurisolatie kost € 800 tot € 2.700, een schuin dak € 6.000 tot € 10.000 en vloerisolatie € 2.150 tot € 4.200, afhankelijk van je woningtype. Hr++-glas voor alle ramen van een hoekwoning kost ongeveer € 4.700. Doe je twee of meer maatregelen binnen 24 maanden, dan verdubbelt de ISDE voor isolatie.</p>
 <p>Weet je nog niet welke stap bij jouw huis past? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
 <h2>Kosten per maatregel</h2>
@@ -21,7 +26,14 @@ export default {
 <p><strong>Niet in de prijs:</strong> natuurvriendelijk isoleren. Daarvoor reken je € 300 tot € 1.000 extra, afhankelijk van je huis.</p>
 <h2>Volledig isoleren: zo tel je het op</h2>
 <p>Pak je dak, spouwmuur, vloer en glas allemaal aan? Tel dan de bedragen voor jouw woningtype op. De subsidie mag je dan dubbel rekenen, want bij twee of meer isolatiemaatregelen binnen 24 maanden verdubbelt het bedrag.</p>
-<p><strong>Voorbeeld (onze rekensom), hoekwoning:</strong></p>
+<div class="tbl"><table><thead><tr><th>Woning</th><th>Dak, spouw en vloer</th><th>ISDE, verdubbeld</th><th>Je betaalt netto</th></tr></thead><tbody>
+<tr><td>Tussenwoning</td><td>€ 8.950</td><td>€ 2.620</td><td>€ 6.330</td></tr>
+<tr><td>Hoekwoning</td><td>€ 10.540</td><td>€ 3.260</td><td>€ 7.280</td></tr>
+<tr><td>2-onder-1-kap</td><td>€ 11.300</td><td>€ 3.500</td><td>€ 7.800</td></tr>
+<tr><td>Vrijstaand</td><td>€ 16.900</td><td>€ 5.400</td><td>€ 11.500</td></tr>
+</tbody></table></div>
+<p>Dit is onze optelsom van de bedragen hierboven, met een schuin dak en zonder glas.</p>
+<p><strong>Voorbeeld met glas erbij, hoekwoning:</strong></p>
 <ul><li>Kosten: € 6.500 (dak) + € 1.800 (spouw) + € 2.240 (vloer) + € 4.700 (glas) = € 15.240.</li>
 <li>Subsidie, verdubbeld: € 1.800 + € 900 + € 560 + € 1.100 = € 4.360.</li>
 <li>Je betaalt netto ongeveer € 10.880.</li></ul>

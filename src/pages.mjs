@@ -10,7 +10,7 @@ import { PARTNERLINKS, AANBIEDERS, partnerUrl, uitgaand, metNoot } from './lib/p
 import { amazonBlok } from './amazon.mjs';
 import { leadCta, privacyOffertes } from './offerte.mjs';
 import { HERO_ART } from './hero-art.mjs';
-import { jaarTekst } from './lib/rekenen.js';
+import { ISDE_ISOLATIE, jaarTekst } from './lib/rekenen.js';
 const ICOON_VRAAG = { woning: 'huis', bouwjaar: 'kalender', label: 'label', budget: 'euro', doel: 'doel' };
 
 const eur = (n) => '€ ' + n.toLocaleString('nl-NL');
@@ -67,9 +67,13 @@ const DAK_FAQ = [
 const VLOER_M3 = { tussen: 80, hoek: 130, twee: 170, vrij: 250 };
 const VLOER_NET = { tussen: 1890, hoek: 1960, twee: 2550, vrij: 3700 };
 const vloerKosten = () => { const m = MAATREGELEN.vloer; return `<div class="tbl"><table><thead><tr><th>Woning</th><th>Kosten</th><th>ISDE-subsidie</th><th>Je betaalt netto</th></tr></thead><tbody>${WON4().map(([w, n]) => `<tr><td>${n}</td><td>${eur(m.kosten[w])}</td><td>${eur(m.subsidie[w])}</td><td>${eur(VLOER_NET[w])}</td></tr>`).join('')}</tbody></table></div>`; };
+// Vierkante meters volgen uit het ISDE-bedrag van Milieu Centraal gedeeld door het RVO-tarief per m².
+const vloerPerM2 = () => { const m = MAATREGELEN.vloer; const tarief = ISDE_ISOLATIE.vloer.perM2; return `<div class="tbl"><table><thead><tr><th>Woning</th><th>Vloer</th><th>Kosten</th><th>Kosten per m²</th></tr></thead><tbody>${WON4().map(([w, n]) => { const m2 = m.subsidie[w] / tarief; return `<tr><td>${n}</td><td>ongeveer ${Math.round(m2)} m²</td><td>${eur(m.kosten[w])}</td><td>${eur(Math.round(m.kosten[w] / m2))}</td></tr>`; }).join('')}</tbody></table></div>`; };
 const vloerBesparing = () => { const m = MAATREGELEN.vloer; return `<div class="tbl"><table><thead><tr><th>Woning</th><th>Minder gas per jaar</th><th>Besparing per jaar</th></tr></thead><tbody>${WON4().map(([w, n]) => `<tr><td>${n}</td><td>${VLOER_M3[w]} m³</td><td>${eur(m.besparing[w])}</td></tr>`).join('')}</tbody></table></div>`; };
 const vloerTerug = () => { const m = MAATREGELEN.vloer; return WON4().map(([w, n]) => `<li>${n}: (${eur(m.kosten[w])} − ${eur(m.subsidie[w])}) / ${eur(m.besparing[w])} = ${jaarTekst((m.kosten[w] - m.subsidie[w]) / m.besparing[w])}, zonder subsidie ${jaarTekst(m.kosten[w] / m.besparing[w])}.</li>`).join(''); };
 const VLOER_FAQ = [
+  ['Wat kost vloerisolatie per m²?', 'Ongeveer € 45 per m² als je het laat doen. Dat is onze rekensom met de gemiddelden van Milieu Centraal en de ISDE van € 5,50 per m². Een tussenwoning komt uit op € 2.150, een vrijstaand huis op € 4.200.'],
+  ['Wat is de terugverdientijd van vloerisolatie?', 'Ongeveer 11 jaar bij een hoekwoning, 2-onder-1-kap of vrijstaand huis en ruim 17 jaar bij een tussenwoning, met ISDE-subsidie. Dat is onze rekensom: de prijs min de subsidie, gedeeld door de besparing per jaar.'],
   ['Kan ik vloerisolatie zelf doen?', 'Ja, als je handig bent. Materiaal voor een gemiddelde hoekwoning kost volgens Milieu Centraal € 1.100. Voor de ISDE moet een bouwbedrijf het volledige werk doen. Zelf doen telt niet.'],
   ['Hoe hoog moet de kruipruimte zijn?', 'Minstens 35 cm onder de balken, met een luik waar je door kunt. Isolatiebedrijven verschillen in hun eisen voor hoogte en toegang. Vraag daarom meer dan één offerte.'],
   ['Wat als de kruipruimte te laag is?', 'Dan kun je de kruipruimte laten vullen of isolatie boven op de vloer leggen. Volledig vullen adviseert Milieu Centraal alleen als isolatie aan de onderkant echt niet kan. Boven op de vloer komt de vloer hoger te liggen. Dat raakt drempels, deuren en plinten.'],
@@ -158,17 +162,19 @@ ${matchCta}${faqHtml(DAK_FAQ)}
   },
   {
     slug: 'vloerisolatie-kosten', updated: '2026-12-06', checked: '2026-11-30', id: 'vloer', crumb: 'Vloerisolatie',
-    title: 'Vloerisolatie kosten: € 2.150 tot € 4.200',
-    h1: 'Vloerisolatie kosten: € 2.150 tot € 4.200',
-    description: 'Vloerisolatie kost € 2.150 tot € 4.200, afhankelijk van de woning. Met ISDE per m², besparing per jaar en wanneer de kruipruimte te laag is.',
+    title: 'Vloerisolatie kosten per m² en per woning in 2026',
+    h1: 'Vloerisolatie kosten: per m² en per woning',
+    description: 'Vloerisolatie kost ongeveer € 45 per m²: € 2.150 voor een tussenwoning tot € 4.200 voor een vrijstaand huis. Met ISDE, besparing en terugverdientijd.',
     alt: 'Kruipruimte met isolatieplaten tegen de onderkant van de vloer',
     faq: VLOER_FAQ,
     body: () => `<p class="lead">Isolatie tegen de onderkant van de vloer houdt kou en vocht uit de kruipruimte tegen.</p>
-<p><strong>Kort gezegd:</strong> Milieu Centraal rekent voor vloerisolatie laten doen € 2.150 tot € 4.200, afhankelijk van je woning. Zelf doen kost bij een hoekwoning € 1.100 aan materiaal. De ISDE is € 5,50 per m².</p>
+<p><strong>Kort gezegd:</strong> Milieu Centraal rekent voor vloerisolatie laten doen € 2.150 tot € 4.200, afhankelijk van je woning. Dat is ongeveer € 45 per m² (onze rekensom). Zelf doen kost bij een hoekwoning € 1.100 aan materiaal. De ISDE is € 5,50 per m².</p>
 <h2>Kosten per woningtype</h2>${vloerKosten()}
 <p>Gemiddelden van Milieu Centraal voor uitbesteed werk in een standaardsituatie, zonder meerwerk. Per woningtype hoort daar een gemiddelde grootte bij. De kosten per m² komen uit een kostenoverzicht van RVO (stand 1 januari 2026). De subsidie geldt voor één maatregel; wat dak, spouw, vloer en glas samen kosten, zie je bij <a href="/blog/huis-isoleren-kosten/">huis isoleren kosten</a>.</p>
-<p>Milieu Centraal noemt geen vloeroppervlak per woningtype, en dus ook geen vaste prijs per m² voor het werk zelf. Wat wel per m² vastligt, is de ISDE. Hieronder staat een rekenvoorbeeld.</p>
 <p><strong>Niet in de prijs:</strong> natuurvriendelijk isoleren. Daarvoor noemt Milieu Centraal € 300 tot € 1.000, afhankelijk van je huis.</p>
+<h2>Vloerisolatie kosten per m²</h2>
+<p>Reken op ongeveer € 45 per m² om je vloer te laten isoleren. Milieu Centraal noemt zelf geen vaste prijs per m², maar je kunt hem terugrekenen. De ISDE is € 5,50 per m², dus uit het subsidiebedrag volgt met hoeveel vierkante meter vloer er is gerekend (onze rekensom, afgerond):</p>${vloerPerM2()}
+<p>Voor je eigen huis vermenigvuldig je het aantal m² vloer met € 45. Een vloer van 60 m² komt zo op ongeveer € 2.700, en na € 330 ISDE op zo'n € 2.370.</p>
 <h2>Besparing per jaar</h2>
 <p>Milieu Centraal berekent deze besparing van geen naar goede vloerisolatie (Rd 3,5):</p>${vloerBesparing()}
 <p>Voor een huis met een hr-combiketel en een gasprijs van € 1,37 per m³ (de verwachte prijs voor 2026–2040). Zit er al wat isolatie, dan is de besparing kleiner dan in deze tabel.</p>
