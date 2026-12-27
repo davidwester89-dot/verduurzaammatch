@@ -4,8 +4,7 @@ import { readFileSync } from 'node:fs';
 
 import { jaarRijen } from '../src/lib/jaren.js';
 import { gemeenteTegels, gemeenteTreffers } from '../src/lib/gemeente-tegels.js';
-import { GEMEENTEN } from '../dist/js/lib/gemeenten-kort.js';
-import { ISDE_NIEUW } from '../src/home.mjs';
+import { GEMEENTEN_KORT as GEMEENTEN, ISDE_NIEUW } from '../src/home.mjs';
 
 // 27-12: homepage in de rustige stijl (src/home.mjs): hero, match, warmtebeeld, terugverdientijd, subsidie, gemeente, uitleg, FAQ, offertes.
 const h = readFileSync('dist/index.html', 'utf8');
