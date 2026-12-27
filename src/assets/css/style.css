@@ -25,17 +25,12 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .logo{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:800 1.2rem/1 var(--head);letter-spacing:-.01em;min-height:48px}
 .logo svg{width:34px;height:34px;flex:none}
 .logo b{color:var(--sun);font-weight:800}
-footer .logo b,.hero .brand b{color:var(--leaf)}
+footer .logo b{color:var(--leaf)}
 nav.main{display:flex;gap:4px;flex-wrap:wrap}
 nav.main a{color:#e6f4ef;text-decoration:none;padding:12px 10px;min-height:48px;display:inline-flex;align-items:center}
 nav.main a[aria-current]{color:#fff;box-shadow:inset 0 -3px var(--sun)}
-nav.main a.nav-cta{background:var(--sun);color:#1b2a1f;font-weight:700;border-radius:4px;padding:8px 14px;margin:8px 0}
 .crumbs{font-size:15px;color:var(--muted);margin:16px 0 0}.crumbs a{display:inline-block;padding:12px 0}
 main{padding-bottom:40px}
-.hero{padding:34px 0 10px}
-.hero .brand{font-family:var(--head);letter-spacing:-.01em;font-weight:700;line-height:1.15;font-size:clamp(26px,7.4vw,58px);margin:.3em 0 .05em}
-.hero .brand b{font-weight:800}
-.tagline{line-height:1.35;font-size:clamp(19px,3.5vw,24px);color:var(--teal-d);margin:0 0 18px;font-weight:600}
 .lead{font-size:19px;color:var(--muted);max-width:680px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;border-radius:4px;border:0;font-size:17px;cursor:pointer}
 .btn:hover{background:var(--teal-d);color:#fff}
@@ -120,7 +115,6 @@ details.menu[open] .burger{background:transparent}details.menu[open] .burger::be
 details.menu nav{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--teal-d);box-shadow:0 12px 24px rgba(0,0,0,.25);padding:8px 20px 16px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 details.menu nav a{color:#fff;text-decoration:none;display:flex;align-items:center;min-height:48px;padding:0 12px;border:1px solid rgba(255,255,255,.25);border-radius:4px}
 details.menu nav a[aria-current]{box-shadow:inset 0 -3px var(--sun)}
-details.menu nav a.nav-cta{grid-column:1/-1;justify-content:center;background:var(--sun);color:#1b2a1f;font-weight:700;border-color:var(--sun)}
 @media (max-width:760px){nav.main{display:none}details.menu{display:block}header.site .wrap{flex-wrap:nowrap}}
 details.menu{flex:none}
 @media (max-width:480px){header.site .wrap{gap:10px}header.site .logo{font-size:1.1rem;gap:8px}header.site .logo svg{width:30px;height:30px}details.menu summary{width:48px;padding:0;justify-content:center}details.menu .menu-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
@@ -187,11 +181,8 @@ header.site .wrap{min-height:68px}
 nav.main a{border-radius:99px;padding:0 14px;font-weight:600;transition:background .15s}
 nav.main a:hover{background:rgba(255,255,255,.1);color:#fff}
 nav.main a[aria-current]{box-shadow:none;background:rgba(255,255,255,.14)}
-nav.main a.nav-cta{border-radius:99px;padding:0 18px;margin:10px 0 10px 6px;min-height:44px}
-nav.main a.nav-cta:hover{background:#ffc94f;color:#1b2a1f}
 details.menu summary{border-radius:99px}
 details.menu nav a{border-radius:12px}
-details.menu nav a.nav-cta{border-radius:99px}
 .btn{border-radius:99px;min-height:54px;padding:12px 28px;font-size:1.05rem;transition:background .15s,transform .15s,box-shadow .15s;box-shadow:0 8px 20px -10px rgba(10,79,73,.6)}
 .btn:hover{transform:translateY(-1px)}
 .btn.sun{box-shadow:0 8px 20px -8px rgba(190,130,10,.55)}
@@ -203,21 +194,6 @@ article{max-width:780px}
 main{padding-bottom:56px}
 main.full{padding:0}
 main.full .report{margin:0;padding:24px 0 40px;border:0}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:0;background:radial-gradient(900px 520px at 88% 0%,#fdecc0 0,rgba(253,236,192,0) 60%),radial-gradient(900px 600px at 0% 100%,#cfe8db 0,rgba(207,232,219,0) 62%),linear-gradient(180deg,#f2f8f4,#fbfaf2)}
-.hero-in{display:grid;gap:32px;align-items:center;padding-top:48px;padding-bottom:56px}
-@media(min-width:960px){.hero-in{grid-template-columns:1.05fr .95fr;gap:48px;padding-top:80px;padding-bottom:96px}}
-.hero .brand{display:block;font-size:1.05rem;font-weight:700;letter-spacing:0;margin:0 0 14px;color:var(--teal-d)}
-.hero .brand::before{content:"";display:inline-block;vertical-align:middle;margin-right:10px;width:26px;height:3px;border-radius:3px;background:var(--sun)}
-.hero h1.tagline{font-size:clamp(2.3rem,6vw,3.9rem);line-height:1.06;letter-spacing:-.02em;color:var(--ink);font-weight:700;margin:0 0 22px;hyphens:manual}
-.hero .lead{font-size:clamp(1.1rem,1.6vw,1.25rem);color:#2f4642;max-width:34em;margin:0}
-.hero .actions{margin:28px 0 0}
-.trust{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:28px 0 0}
-.trust li{display:inline-flex;align-items:center;gap:8px;font-size:.95rem;font-weight:600;color:var(--teal-d);background:rgba(255,255,255,.8);border:1px solid rgba(14,107,99,.18);border-radius:99px;padding:6px 14px 6px 10px}
-.trust .ico{width:18px;height:18px;vertical-align:0;color:var(--leaf)}
-.hero-art{max-width:540px;width:100%;margin:0 auto}
-.hero-art svg{display:block;width:100%;height:auto}
-@media(max-width:959px){.hero-art{max-width:400px}}
 /* secties */
 .sec{padding:72px 0}
 @media(min-width:900px){.sec{padding:100px 0}}
@@ -234,19 +210,7 @@ main.full .report{margin:0;padding:24px 0 40px;border:0}
 .sec-body{min-width:0}
 .sec h2{border:0;padding:0;margin:1.4em 0 .5em;font-size:clamp(1.7rem,3.4vw,2.35rem)}
 .sec .sec-kop h2{margin:0;flex:1 1 auto;min-width:0;overflow-wrap:break-word}
-.sec .wrap>h2:first-child,.sec .sec-head h2{margin-top:0}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
-.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--sun)}
-.sec-head{max-width:720px;margin-bottom:36px}
-/* zo werkt het: genummerde blokken */
-.how{list-style:none;margin:0;padding:0;counter-reset:how;display:grid;gap:20px}
-@media(min-width:860px){.how{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
-.how li{counter-increment:how;position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:2px var(--r) var(--r) 2px;padding:28px 24px 26px;font-size:1.05rem;font-weight:600;transition:transform .18s,box-shadow .18s}
-.how li:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(11,47,43,.35)}
-.how li::after{content:counter(how);position:absolute;right:18px;top:4px;font:700 5rem/1 var(--head);color:var(--tint)}
-.how .hi{position:relative;z-index:1;display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:var(--mint);color:var(--teal-d);margin-bottom:16px}
-.how li:nth-child(2) .hi{background:#fdecc0;color:#6b4a00}
-.how .ico.big{width:30px;height:30px;margin:0;color:inherit}
+.sec .wrap>h2:first-child{margin-top:0}
 .sec .note{margin:32px 0 0;border-radius:2px 12px 12px 2px;max-width:820px}
 /* stappen (genummerde lijst) */
 ol.steps{list-style:none;counter-reset:st;padding:0;margin:20px 0;display:grid;gap:14px}
@@ -269,18 +233,6 @@ ol.steps>li:nth-child(even)::before{background:var(--sun);color:#1b2a1f}
 .faq details[open] summary::after{transform:rotate(45deg);background-color:#fdecc0}
 .faq summary:hover{color:var(--teal)}
 .faq details p{margin:0 0 24px;padding:0 56px 0 4px;color:#2f4642}
-/* waarom */
-.why{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:20px}
-@media(min-width:860px){.why{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.why li{background:#fff;border:1px solid #f0e3bd;border-radius:var(--r);padding:24px;transition:transform .18s,box-shadow .18s}.why li:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(11,47,43,.35)}
-.why .ico.big{display:block;width:60px;height:60px;padding:15px;border-radius:16px;background:var(--mint);color:var(--teal-d);margin:0 0 14px}
-/* cta-band */
-.cta-band{margin-top:56px;background:linear-gradient(120deg,var(--teal) 0,var(--teal-d) 60%,#083f3a 100%);color:#fff;border-radius:2px 28px 28px 2px;border-left:8px solid var(--sun);padding:40px 28px;display:grid;gap:24px;align-items:center;position:relative;overflow:hidden}
-@media(min-width:900px){.cta-band{grid-template-columns:1fr auto;padding:52px 60px}}
-.cta-band::after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(242,182,50,.4),rgba(242,182,50,0) 70%);pointer-events:none}
-.cta-band h2{color:#fff;margin:0 0 .3em;border:0;padding:0}
-.cta-band p{margin:0;color:#dff1ea;font-size:1.1rem}
-.cta-band .btn{position:relative;z-index:1}
 /* footer */
 footer.site{background:var(--deep);padding:64px 0 36px;font-size:1rem}
 footer .cols{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -331,7 +283,6 @@ footer.site .fine{color:#cfe3dc;border-top:1px solid rgba(255,255,255,.12);margi
 .sec-ico .ani-pulse,
 .sec-ico .ani-wave{animation:none}
 }
-nav.main a.nav-cta[aria-current]{background:var(--sun);color:#1b2a1f;box-shadow:inset 0 0 0 2px #fff}
 main:not(.full){background:linear-gradient(180deg,#eef6f1 0,#fff 440px)}
 .quiz{background:#fff;border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:2px var(--r) var(--r) 2px;padding:24px;max-width:900px;box-shadow:0 18px 40px -28px rgba(11,47,43,.35);font-family:var(--sans)}
 @media(min-width:700px){.quiz{padding:32px 36px}}
@@ -340,7 +291,6 @@ main:not(.full){background:linear-gradient(180deg,#eef6f1 0,#fff 440px)}
 .calc{border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:2px var(--r) var(--r) 2px}
 .hero-img{border-radius:2px 18px 18px 2px}
 table{background:#fff}
-
 /* Partnerzin per blok met partnerlinks (vervangt het label per knop) */
 .pnoot{font-size:.875rem;color:var(--muted);margin:6px 0 0}
 /* Amazon.nl-blok (2-12-2026): productlink + verplichte Amazon-zin */
@@ -353,46 +303,9 @@ ul.src li,article ul li,.wrap>ul>li{margin:0}ul.src li>a,article ul li>a:only-ch
 footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}table a{padding:12px 0;margin:-12px 0}
 .crumbs a{min-height:44px;line-height:44px}
 }
-
-/* Conversie-design (2-12-2026): op mobiel geen hero-illustratie, de keuzehulp staat direct in beeld */
-@media(max-width:699px){.hero-art{display:none}}
-/* Hero zoals BoekhoudMatch, ShopMatch en KassaMatch (2-12-2026): merknaam groot, tagline eronder in merkkleur */
-.hero .brand{font:800 clamp(1.6rem,7.4vw,4.2rem)/1.04 var(--head);letter-spacing:-.04em;color:var(--ink);margin:0 0 .25em}
-.hero .brand::before{content:none;display:none}
-.hero h1.tagline{font-size:clamp(1.2rem,2.6vw,1.75rem);line-height:1.25;font-weight:700;letter-spacing:-.02em;color:var(--teal-d);margin:0 0 .55em}
-/* Home: vraag 1 onder de hero, beste eerste stap per situatie, overzichtstabel */
-.qwrap{position:relative;z-index:2;margin-top:-56px}
-.hero-q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 24px 60px -30px rgba(10,79,73,.45)}
-.hero-q-step{margin:0 0 4px;font-size:.85rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.04em}
-.hero-q-title{font:800 1.3rem/1.25 var(--head);letter-spacing:-.02em;margin:0 0 16px}
-.hero-q-opts{display:grid;gap:8px}
-.choice{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:600;text-decoration:none;transition:border-color .15s,background .15s,transform .15s}
-.choice:hover{border-color:var(--teal);background:#fff;color:var(--ink);transform:translateY(-2px)}
-.choice .ico{color:var(--teal);flex:none;width:26px;height:26px}
-.choice-lbl{min-width:0;line-height:1.2;text-align:center}
-@media(min-width:900px){.hero-q{padding:28px 32px}.hero-q-opts{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.choice{flex-direction:column;gap:4px;min-height:96px;padding:12px 10px}}
 .ptag{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin-left:6px;font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:2px 7px 2px 9px;border-radius:99px;background:#fff;color:var(--ink);border:1px solid var(--line);white-space:nowrap;line-height:1.4}
 .ptag svg{width:13px;height:13px;color:var(--leaf)}
-.picks-sec{padding-top:40px;padding-bottom:0}.picks-sec h2{margin-top:0}
-.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:20px 0 12px;align-items:stretch}
-.pick{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 40px -30px rgba(10,79,73,.4);transition:transform .15s,box-shadow .15s}
-.pick:hover{transform:translateY(-2px);box-shadow:0 24px 48px -28px rgba(10,79,73,.5)}
-.pick-badge{align-self:flex-start;margin:0 0 12px;background:var(--leaf);color:#fff;font-size:.8rem;font-weight:700;padding:4px 12px;border-radius:99px;line-height:1.3}
-.pick .ptag{margin-left:8px}
-.pick-name{font-size:1.1rem;margin:4px 0 0}
-.pick-price{margin:4px 0 12px;color:var(--muted)}.pick-price b{font-size:1.15rem;color:var(--ink)}
-.pick-pts{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px;font-size:.95rem}
-.pick-pts li{display:flex;gap:8px;align-items:flex-start}
-.pick-pts li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%230a4f49' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
-.pick-rule{margin:auto 0 16px;padding-top:12px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--muted);line-height:1.45}
-.pick-act{display:grid;gap:2px;text-align:center}.pick-act .btn{width:100%;min-height:52px;font-size:1rem;padding:10px 16px}
-.pick-why{display:inline-flex;justify-content:center;align-items:center;min-height:44px;font-size:.9rem;font-weight:600}
-.pick-q{background:var(--mint)}
-@media(max-width:699px){.picks{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin-inline:-2px}.pick{scroll-snap-align:start}}
-.ov{overflow-x:auto}.ov-t th,.ov-t td{vertical-align:middle}.ov-t th[scope=row]{white-space:nowrap}
 .btn.sm{min-height:44px;padding:8px 16px;font-size:.95rem;white-space:nowrap;box-shadow:none}
-@media(max-width:699px){.ov-t thead{display:none}.ov-t,.ov-t tbody,.ov-t tr,.ov-t th,.ov-t td{display:block}.ov-t tr{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:#fff}.ov-t th[scope=row]{white-space:normal;border:0;padding:0 0 6px;font-size:1.05rem}.ov-t td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px}.ov-t td[data-l]::before{content:attr(data-l);color:var(--muted)}.ov-t td:last-child{padding-top:10px}.ov-t td:last-child .btn{width:100%}}
-
 /* Partnertag: label "Official Partner" (3-12) */
 .ptag::before{content:"Official";margin-right:.25em}
 /* 3-12-2026: geen kleine bron-/uitlegtekstjes zichtbaar (bronregels, Bronnen-blokken, onderschriften). */
@@ -410,7 +323,6 @@ footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}table a{p
 .check{display:flex;gap:10px;align-items:flex-start;min-height:48px;cursor:pointer}.check input{margin-top:4px;width:22px;height:22px;accent-color:var(--teal);flex:none}
 .leadstap .actions{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 12px}
 .pembed{margin-top:14px}
-
 /* Energiecontract-kaarten (5-12-2026) */
 .ekaarten{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch;margin:16px 0}
 @media(min-width:640px){.ekaarten{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -435,7 +347,6 @@ footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}table a{p
 .ob-knop .mlogo{display:inline-block;width:20px;height:20px;object-fit:contain;margin:0 .5em 0 0;flex:none}
 .ob-rest{margin-top:10px!important;font-size:.95rem}
 @media(max-width:699px){.ob-knop{width:100%}}
-
 /* offerte korte route (6-12): vinkje + knop direct in beeld, knop op mobiel over de volle breedte */
 .lead.kort{max-width:740px;margin:12px 0 24px}.lead.kort .toestemming{display:flex;gap:10px;align-items:flex-start;padding:10px 0}.lead.kort fieldset{margin-bottom:8px}
 @media(max-width:600px){.lead.kort .actions .btn{width:100%}}

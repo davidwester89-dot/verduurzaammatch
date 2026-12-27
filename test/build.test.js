@@ -8,7 +8,7 @@ test('geen noindex behalve 404, canonicals aanwezig', () => {
   const h = r('/index.html'); assert.ok(!h.includes('noindex')); assert.ok(h.includes('<link rel="canonical" href="https://verduurzaammatch.nl/">'));
   assert.ok(r('/404.html').includes('noindex'));
 });
-test('H1 home = tagline, logo geen H1', () => { const h = r('/index.html'); assert.match(h, /<p class="brand">Verduurzaam<b>Match<\/b>\.nl<\/p><h1 class="tagline">Verduurzamen\? Begin bij de juiste stap\.<\/h1>/); assert.equal((h.match(/<h1[\s>]/g) || []).length, 1); });
+test('H1 home = tagline, logo geen H1', () => { const h = r('/index.html'); assert.match(h, /<h1>Verduurzamen\? Begin bij de juiste stap\.<\/h1>/); assert.equal((h.match(/<h1[\s>]/g) || []).length, 1); });
 test('titels < 60 tekens', () => { for (const p of ['/index.html', '/verduurzaam-match/index.html', '/subsidie-isde/index.html', '/spouwmuurisolatie-kosten/index.html', '/dakisolatie-kosten/index.html', '/vloerisolatie-kosten/index.html', '/hybride-warmtepomp-kosten/index.html', '/zonnepanelen-na-2027/index.html']) { const t = r(p).match(/<title>(.*?)<\/title>/)[1]; assert.ok(t.length < 60, `${p}: ${t}`); } });
 test('sitemap, robots, CNAME', () => { assert.ok(r('/sitemap.xml').includes('/spouwmuurisolatie-kosten/')); assert.ok(r('/robots.txt').includes('Sitemap:')); assert.equal(r('/CNAME').trim(), 'verduurzaammatch.nl'); });
 test('netwerkfooter: verwante zustersites + Matchcheck (audit 6-12), niet deze site, geen goodfellas of vanlangenart', () => {

@@ -7,7 +7,7 @@ import { ISDE_ISOLATIE } from '../src/lib/rekenen.js';
 
 const html = (pad) => readFileSync(`dist${pad}index.html`, 'utf8');
 const faq = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((j) => j['@type'] === 'FAQPage');
-const eur = (n) => '€ ' + n.toLocaleString('nl-NL');
+const eur = (n) => '€\u00a0' + n.toLocaleString('nl-NL');
 
 test('zoekronde 26-12: elke pagina heeft één FAQPage en de gezochte vraag staat ook zichtbaar', () => {
   for (const [pad, vraag] of [

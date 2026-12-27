@@ -9,7 +9,7 @@ import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bew
 import { PARTNERLINKS, AANBIEDERS, partnerUrl, uitgaand, metNoot } from './lib/partnerlinks.js';
 import { amazonBlok } from './amazon.mjs';
 import { leadCta, privacyOffertes } from './offerte.mjs';
-import { HERO_ART } from './hero-art.mjs';
+import { homeBody } from './home.mjs';
 import { ISDE_ISOLATIE, jaarTekst } from './lib/rekenen.js';
 const ICOON_VRAAG = { woning: 'huis', bouwjaar: 'kalender', label: 'label', budget: 'euro', doel: 'doel' };
 
@@ -252,122 +252,23 @@ export const gidsHub = {
 // ---- Home ----
 // Home: controledatum van de bronnen in de hometekst (Milieu Centraal, RVO, Warmtefonds, Rijksoverheid).
 const HOME_CHECKED = '2026-10-20';
+const HOME_UPD = '2026-12-27'; // nieuwe opbouw en stijl
 const homeFaq = [
   ['Hoe verduurzaam je je huis?', 'Begin bij de basis: isoleren, ventileren en zon weren. Daarna kijk je naar je verwarming en, als je dak geschikt is, naar zonnepanelen. De volgorde staat volgens Milieu Centraal niet vast: je kunt ook instappen als je toch gaat verbouwen of als je cv-ketel aan vervanging toe is.'],
   ['Welke subsidies zijn er voor verduurzaming?', 'Landelijk is er de ISDE van RVO. Daarmee krijg je geld terug voor een (hybride) warmtepomp, een zonneboiler, isolatie of een aansluiting op een warmtenet, en sinds 2026 ook voor ventilatie als je die combineert met isolatie. Wil je lenen, dan is er de Energiebespaarlening van het Warmtefonds, met 0% rente als je gezamenlijke verzamelinkomen lager is dan € 60.000.'],
   ['Wat kost huis verduurzamen?', 'Dat hangt af van de maatregel en van je woningtype, dus één totaalbedrag is er niet. In onze gidsen zie je per maatregel de kosten, de subsidie, de besparing per jaar en de terugverdientijd per woningtype, met cijfers van Milieu Centraal.'],
   ['Hoe verduurzaam je een oud huis?', 'Volgens Milieu Centraal geldt: hoe ouder je huis, hoe slechter het bij de bouw is geïsoleerd. Kijk dus eerst wat er al geïsoleerd is en pak de rest aan, samen met goede ventilatie. Is je huis in 2000 of later gebouwd, dan is het al goed geïsoleerd en kun je meteen door naar je ventilatie.'],
 ];
-// ---- Home: vraag 1, beste eerste stap per situatie, overzicht (zelfde volgorde als BoekhoudMatch) ----
-const VB = 'hoek'; // referentiewoning: Milieu Centraal geeft glas en warmtepompen alleen voor een hoekwoning
-const jr = (t) => (t ? (t.length > 1 ? `${t[0]}–${t[1]} jaar` : `${t[0]} jaar`) : 'niet');
-const PTAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-/** Eerste aanbieder (vaste volgorde AANBIEDERS) met een partnerlink voor deze maatregel, of null. */
-const partnerVoor = (mid) => Object.keys(AANBIEDERS).find((a) => AANBIEDERS[a].voor.includes(mid) && partnerUrl(a, mid)) || null;
-const extern = (m) => m.gids.startsWith('http'); // gidsen op zustersites: geen extra kruislink op home
-const gidsLink = (m) => `<a href="${m.gids}">`;
-const naamLink = (m) => (extern(m) ? esc(m.naam) : `${gidsLink(m)}${esc(m.naam)}</a>`);
-const maatKnop = (mid, cls = 'btn') => {
-  const a = partnerVoor(mid), m = MAATREGELEN[mid];
-  if (!a) return `${gidsLink(m).replace('<a ', `<a class="${cls}" data-cta="home_pick" `)}Lees wat het kost</a>`;
-  const l = uitgaand(a, PARTNERLINKS, mid);
-  return `<a class="${cls}" href="${l.href}" rel="${l.rel}" data-vendor="${a}" data-cta="home_pick">Offerte bij ${esc(l.naam)}</a>`;
-};
-export const STAPPEN = [
-  { id: 'spouw', titel: 'Snelst terugverdiend' },
-  { id: 'hybride', titel: 'Minder gas, ook bij matige isolatie' },
-  { id: 'zon', titel: 'Zelf stroom opwekken' },
-];
-const stapKaart = ({ id, titel }) => {
-  const m = MAATREGELEN[id], p = partnerVoor(id), t = terugverdien(m, VB);
-  const pts = [`Kosten ca. ${eur(m.kosten[VB])}`, m.subsidie[VB] ? `ISDE-subsidie ca. ${eur(m.subsidie[VB])}` : 'Geen subsidie, wel 0% btw', `Terugverdiend in ${jr(t)}`];
-  return `<article class="pick"><p class="pick-badge">${esc(titel)}</p><h3 class="pick-name">${esc(m.naam)}${p ? PTAG : ''}</h3><p class="pick-price"><b>${eur(m.besparing[VB])} per jaar</b> besparing</p><ul class="pick-pts">${pts.map((x) => `<li>${x}</li>`).join('')}</ul><p class="pick-rule">${esc(m.kort)}</p><div class="pick-act">${maatKnop(id)}${p && !extern(m) ? `${gidsLink(m).replace('<a ', '<a class="pick-why" ')}Lees eerst de gids</a>` : ''}</div></article>`;
-};
-const STAPPEN_HTML = `<section class="sec picks-sec" aria-labelledby="h-picks"><div class="wrap">
-<h2 id="h-picks">Beste eerste stap per situatie</h2>
-<p class="sub">Cijfers van Milieu Centraal voor een hoekwoning. Voor jouw huis rekent de match het uit.</p>
-${metNoot(`<div class="picks out offerteblok">
-${STAPPEN.map(stapKaart).join('\n')}
-<article class="pick pick-q"><p class="pick-badge">Twijfel je nog?</p><h3 class="pick-name">Advies voor jouw huis</h3><p class="pick-price"><b>5 vragen</b></p><ul class="pick-pts"><li>Welke stap eerst</li><li>Kosten en subsidie</li><li>Terugverdientijd</li></ul><p class="pick-rule">Gratis, zonder account. Je antwoorden blijven in je browser.</p><div class="pick-act"><a class="btn" href="/verduurzaam-match/" data-cta="home_pick">Doe de match</a></div></article>
-</div>`)}
-</div></section>`;
-const OV_IDS = Object.keys(MAATREGELEN).filter((id) => MAATREGELEN[id].kosten).sort((a, b) => terugverdien(MAATREGELEN[a], VB)[0] - terugverdien(MAATREGELEN[b], VB)[0]);
-const ovRij = (id) => {
-  const m = MAATREGELEN[id], p = partnerVoor(id);
-  return `<tr><th scope="row">${naamLink(m)}${p ? PTAG : ''}</th><td data-l="Kosten">${eur(m.kosten[VB])}</td><td data-l="Subsidie">${m.subsidie[VB] ? eur(m.subsidie[VB]) : '–'}</td><td data-l="Besparing">${eur(m.besparing[VB])} per jaar</td><td data-l="Terugverdiend">${jr(terugverdien(m, VB))}</td><td>${maatKnop(id, 'btn sm')}</td></tr>`;
-};
-const OV_HTML = `<section class="sec"><div class="wrap">
-<h2>Alle maatregelen op een rij</h2>
-<p class="sub">Op terugverdientijd, snelste eerst. Hoekwoning, cijfers van Milieu Centraal en RVO.</p>
-${metNoot(`<div class="table-wrap ov offerteblok"><table class="data ov-t"><thead><tr><th scope="col">Maatregel</th><th scope="col">Kosten</th><th scope="col">Subsidie</th><th scope="col">Besparing</th><th scope="col">Terugverdiend</th><th scope="col"><span class="sr">Actie</span></th></tr></thead><tbody>${OV_IDS.map(ovRij).join('')}</tbody></table></div>`)}
-<p><a class="vlink" href="/vergelijken/">Alle maatregelen per woningtype vergelijken →</a></p>
-</div></section>`;
-const VRAAG1 = `<div class="wrap qwrap"><div class="hero-q"><p class="hero-q-step">Vraag 1 van ${Object.keys(VRAGEN).length}</p><p class="hero-q-title" id="hq">${esc(VRAGEN.woning.label)}</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${Object.entries(VRAGEN.woning.opties).map(([v, l]) => `<a class="choice" href="/verduurzaam-match/?woning=${v}" rel="nofollow">${woningIcoon(v)}<span class="choice-lbl">${esc(l)}</span></a>`).join('')}</div></div></div>`;
-
 export const home = {
-  path: '/', title: 'Huis verduurzamen: wat eerst? | VerduurzaamMatch', og: 'home', lastmod: '2026-12-24',
+  path: '/', title: 'Huis verduurzamen: wat eerst? | VerduurzaamMatch', og: 'home', lastmod: HOME_UPD,
   description: 'Huis verduurzamen in 2026: welke stap eerst, wat het kost en welke subsidie of lening je krijgt. Doe de gratis match en zie besparing en terugverdientijd.',
   // Organization en WebSite staan op elke pagina (layout.mjs, siteGraph). FAQPage hoort bij de zichtbare vragen hieronder.
   // 14-12 taalronde: "Is jullie" -> "Is je" verzamelinkomen (Warmtefonds-alinea), bodywijziging (L7).
   // L7 30-11: de ISDE-2027-alinea noemt de bedragen zelf. dateModified hoort bij die tekstwijziging.
-  schema: [{ '@context': 'https://schema.org', '@type': 'FAQPage', dateModified: '2026-12-24', mainEntity: homeFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
-  full: true,
-  body: `<section class="hero"><div class="wrap hero-in"><div class="hero-txt"><p class="brand">${BRAND}</p><h1 class="tagline">${esc(SITE.tagline)}</h1>
-<p class="lead">Vijf vragen over je huis. Je ziet welke maatregel het meeste oplevert, wat hij kost en hoe snel je hem terugverdient.</p>
-<div class="actions"><a class="btn sun" href="/verduurzaam-match/">Start de match</a><a class="btn ghost" href="/subsidie-isde/">Subsidie bekijken</a></div>
-<ul class="trust"><li>${icoon('vink')}Cijfers van Milieu Centraal en RVO</li><li>${icoon('vink')}Volgorde op wat het oplevert</li><li>${icoon('vink')}Gratis en zonder account</li></ul></div>
-<div class="hero-art">${HERO_ART}</div></div></section>
-${VRAAG1}
-${STAPPEN_HTML}
-${OV_HTML}
-<section class="sec warm method-band"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">In 2 minuten</p><h2>Zo werkt het</h2></div>
-<ol class="how"><li><span class="hi">${icoon('huis', 'ico big')}</span>Beantwoord 5 vragen over je woning en je doel.</li><li><span class="hi">${icoon('euro', 'ico big')}</span>Zie welke stap eerst, met kosten, subsidie en terugverdientijd.</li><li><span class="hi">${icoon('vink', 'ico big')}</span>Lees de gids en vraag offertes aan.</li></ol>
-<div class="note"><strong>Let op 2027:</strong> de salderingsregeling stopt op 1 januari 2027. En de ISDE-wijzigingen voor 2027 zijn definitief (Staatscourant, 27 november 2026): het bedrag voor lucht-waterwarmtepompen daalt dan van € 225 naar € 120 per kW; andere warmtepompen houden hetzelfde bedrag per kW. <a href="/isde-2027/">Wat dat betekent</a></div>
-</div></section>
-<section class="sec"><div class="wrap">
-<h2>Waarom VerduurzaamMatch?</h2>
-<ul class="why"><li>${icoon('tabel', 'ico big')}<strong>Cijfers van Milieu Centraal en RVO</strong>, met bronlink.</li><li>${icoon('doel', 'ico big')}<strong>Volgorde op wat het oplevert</strong>, nooit op vergoeding.</li><li>${icoon('vink', 'ico big')}<strong>Gratis en zonder account.</strong></li></ul>
-</div></section>
-<section class="sec tint"><div class="wrap narrow">
-<h2>Huis verduurzamen in 4 stappen</h2>
-<p>Je huis verduurzamen hoeft niet in één keer. Milieu Centraal geeft aan dat de volgorde niet vaststaat. Je kunt instappen op een moment dat voor jou logisch is: als je keuken aan vervanging toe is, je cv-ketel oud wordt of je een aanbouw plaatst.</p>
-<p>De basis is wel altijd hetzelfde: isoleren, ventileren en zon weren. Hoe minder warmte je verliest, hoe minder energie je nodig hebt om je huis warm te houden.</p>
-<ol class="steps"><li><strong>Inzicht.</strong> Kijk hoe je isolatie, ventilatie en zonwering ervoor staan. Is je huis in 2000 of later gebouwd? Milieu Centraal beschouwt het dan als al goed geïsoleerd.</li><li><strong>Isoleren en ventileren.</strong> Isoleer wat nog niet geïsoleerd is. Zorg tegelijk voor genoeg verse lucht: een goed geïsoleerd huis mag niet potdicht worden.</li><li><strong>Verwarming.</strong> Kijk hoe oud je cv-ketel is; gemiddeld gaat die twaalf tot vijftien jaar mee. Een hybride warmtepomp komt naast je ketel, en je huis hoeft daarvoor niet perfect geïsoleerd te zijn.</li><li><strong>Zelf opwekken.</strong> Is je dak geschikt, dan kun je aan de slag met zonnepanelen.</li></ol>
-<p>Milieu Centraal werkt dit uit in 7 stappen. De hele volgorde, met uitleg per stap, lees je in onze blog <a href="/blog/huis-verduurzamen-waar-beginnen/">Huis verduurzamen: welke maatregel eerst?</a></p>
-</div></section>
-<section class="sec"><div class="wrap narrow">
-<h2>Wat kost verduurzamen en wat levert het op?</h2>
-<p>Dat hangt af van de maatregel en van je huis. Spouwmuurisolatie in een tussenwoning is iets heel anders dan een warmtepomp in een vrijstaand huis. Daarom noemen we hier geen totaalbedrag.</p>
-<p>In de gidsen hieronder staat per maatregel wat hij kost, hoeveel subsidie je krijgt, wat je per jaar bespaart en hoe snel je hem terugverdient. Steeds per woningtype, met de cijfers van Milieu Centraal. Wil je het voor je eigen huis uitrekenen? Gebruik dan <a href="/besparing-berekenen/">besparing berekenen</a> of <a href="/terugverdientijd-berekenen/">terugverdientijd berekenen</a>.</p>
-</div></section>
-<section class="sec warm"><div class="wrap narrow">
-<h2>Subsidie: ISDE in 2026 en wat er in 2027 verandert</h2>
-<p>Met de ISDE van RVO krijg je geld terug voor een (hybride) warmtepomp, een zonneboiler, isolatie of een aansluiting op een warmtenet. Sinds 2026 kan dat ook voor ventilatie, als je die combineert met een of meer isolatiemaatregelen.</p>
-<p>Als woningeigenaar vraag je de subsidie aan nadat het werk klaar is, binnen 24 maanden na afronding. Je hebt een factuur met meldcode nodig. Bij isolatie lever je per maatregel ook één foto van het werk aan. Doe je binnen 24 maanden meer dan één isolatiemaatregel, of combineer je isolatie met een warmtepomp, zonneboiler of warmtenet? Dan verdubbelt het subsidiebedrag voor isolatie. Alle bedragen staan op <a href="/subsidie-isde/">ISDE-subsidie 2026</a>.</p>
-<p>Voor 2027 staan de wijzigingen vast: ze zijn op 27 november 2026 in de Staatscourant gepubliceerd. Het bedrag voor lucht-waterwarmtepompen daalt dan van € 225 naar € 120 per kW. Daarnaast komt er een bonus van € 200 voor slimme warmtepompen, en de bonus voor een A+++-label gaat van € 200 naar € 250. Koop je een warmtepomp vóór of op 31 december 2026 en laat je hem in 2027 installeren? Dan geldt een overgangsregeling met het bedrag van 2026. Meer in <a href="/isde-2027/">ISDE 2027</a>.</p>
-<h2>Geen spaargeld? De Energiebespaarlening</h2>
-<p>Bij het Nationaal Warmtefonds kun je als eigenaar-bewoner een Energiebespaarlening afsluiten. Is je gezamenlijke verzamelinkomen lager dan € 60.000, dan leen je tegen 0% rente. De andere voorwaarden staan op de site van het Warmtefonds.</p>
-<p>Hoe de lening werkt en waar je op let, lees je in <a href="/blog/energiebespaarlening-warmtefonds/">Energiebespaarlening van het Warmtefonds</a>.</p>
-</div></section>
-<section class="sec"><div class="wrap narrow">
-<h2>Zonnepanelen na de salderingsregeling</h2>
-<p>De salderingsregeling stopt op 1 januari 2027. Daarna kun je stroom die je teruglevert niet meer wegstrepen tegen je verbruik. Je krijgt wel een vergoeding van je energieleverancier: tot 2030 minimaal 50% van het kale leveringstarief, dus het stroomtarief zonder belastingen.</p>
-<p>Leveranciers mogen terugleverkosten rekenen, maar alleen voor de kosten die ze maken om die stroom te verwerken. De ACM houdt daar toezicht op. De Rijksoverheid gaat voor zonnepanelen uit van een levensduur van gemiddeld 25 jaar. Je verdient ze volgens haar ruim binnen die tijd terug, ook na het einde van de saldering. Lees meer in <a href="/zonnepanelen-na-2027/">zonnepanelen na 2027</a>.</p>
-${srcOp(HOME_CHECKED, 'stappenplan', 'verbeterjehuis', 'isde', 'isde2027', 'warmtefondsNul', 'warmtefondsVoorwaarden', 'saldering')}
-</div></section>
-<section class="sec tint"><div class="wrap">
-<h2>Gidsen</h2>
-<div class="grid">${GIDSEN.map((g) => `<a class="card link" href="/${g.slug}/"><img src="/img/${g.slug}-600.webp" width="600" height="315" alt="${esc(g.alt)}" loading="lazy"><h3>${esc(g.crumb)}</h3><p>${esc(MAATREGELEN[g.id].kort)}</p></a>`).join('')}</div>
-<p class="src">Verdieping: <a href="https://warmtepompenmatch.nl/warmtepomp-keuzehulp/">warmtepomp kiezen op WarmtepompenMatch</a> · <a href="https://thuisaccumatch.nl/thuisaccu-keuzehulp/">thuisaccu kiezen op ThuisaccuMatch</a></p>
-</div></section>
-<section class="sec"><div class="wrap faq">
-${faqAcc(homeFaq)}
-</div></section>
-<section class="sec"><div class="wrap">
-<div class="cta-band"><div><h2>Klaar om te kiezen?</h2><p>Doe de VerduurzaamMatch en zie welke stap in jouw huis het meeste oplevert.</p></div><a class="btn sun" href="/verduurzaam-match/">Doe de VerduurzaamMatch</a></div>
-
-</div></section>`,
+  schema: [{ '@context': 'https://schema.org', '@type': 'FAQPage', dateModified: HOME_UPD, mainEntity: homeFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
+  full: true, noCta: true, scripts: ['/js/home.js'],
+  // Opbouw en teksten: src/home.mjs.
+  body: homeBody({ faq: homeFaq, tagline: SITE.tagline, bijgewerkt: HOME_UPD, bronnen: srcOp(HOME_CHECKED, 'stappenplan', 'verbeterjehuis', 'isde', 'isde2027', 'warmtefondsNul', 'warmtefondsVoorwaarden', 'saldering') }),
 };
 
 // ---- Quiz ----

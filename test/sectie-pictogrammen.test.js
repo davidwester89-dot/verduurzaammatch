@@ -117,16 +117,8 @@ test('elke gebouwde tweekoloms-sectie heeft een pictogram bij de h2', () => {
     }
     pages.push([file, secs.map((s) => `${s.id}: ${s.heading}`)]);
   }
-  assert.deepEqual(pages, [[
-    '/index.html',
-    [
-      'stappen: Huis verduurzamen in 4 stappen',
-      'kosten: Wat kost verduurzamen en wat levert het op?',
-      'subsidie: Subsidie: ISDE in 2026 en wat er in 2027 verandert',
-      'lening: Geen spaargeld? De Energiebespaarlening',
-      'zon: Zonnepanelen na de salderingsregeling',
-    ],
-  ]]);
+  // Sinds 27-12-2026 heeft de homepage secties zonder pictogram (src/home.mjs); geen andere pagina gebruikt .wrap.narrow.
+  assert.deepEqual(pages, []);
   const home = readFileSync('dist/index.html', 'utf8');
   const style = home.match(/<style>([\s\S]*?)<\/style>/)[1];
   const blok = reduceBlocks(style).find((b) => b.includes('.sec-ico'));

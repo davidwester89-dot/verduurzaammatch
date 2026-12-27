@@ -29,7 +29,7 @@ function consentDialog() {
 
 export const SITE = {
   name: 'VerduurzaamMatch', domain: 'https://verduurzaammatch.nl', email: 'info@verduurzaammatch.nl',
-  tagline: 'Verduurzamen? Begin bij de juiste stap.', updated: '2026-10-15', theme: '#0a4f49', owner: 'Redactie VerduurzaamMatch',
+  tagline: 'Verduurzamen? Begin bij de juiste stap.', updated: '2026-10-15', theme: '#ffffff', owner: 'Redactie VerduurzaamMatch',
 };
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const BRAND = 'Verduurzaam<b>Match</b>.nl';
@@ -39,21 +39,27 @@ export const LOGO_TEXT = 'Verduurzaam<b>Match</b>';
 export const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="11" fill="#0e6b63"/><path d="M8 19.5 20 10l12 9.5V31a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z" fill="#fff"/><path d="M14.5 29c0-6.6 4.1-10.6 11-11.6-.7 6.9-4.5 10.8-11 11.6z" fill="#0e6b63"/><path d="m14.5 29 6-6.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="32" cy="8" r="4" fill="#e7a33e"/></svg>';
 
 const NAV = [
-  ['/verduurzaam-match/', 'Start de match', 'nav-cta'],
+  ['/verduurzaam-match/', 'Match'],
   ['/subsidie-isde/', 'Subsidie'],
   ['/gidsen/', 'Gidsen'],
   ['/rekentools/', 'Rekentools'],
   ['/blog/', 'Blog'],
   ['/over/', 'Over ons'],
 ];
-const CSS = readFileSync(new URL('./assets/css/style.css', import.meta.url), 'utf8')
+// style.css is de basis, apple.css (27-12-2026) legt de rustige stijl eroverheen, home.css staat alleen op de homepage.
+const leesCss = (...namen) => namen.map((n) => readFileSync(new URL(`./assets/css/${n}.css`, import.meta.url), 'utf8')).join('\n')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/;}/g, '}');
+const CSS = leesCss('style', 'apple');
+const CSS_HOME = leesCss('home');
 
 const navLinks = (cur) => NAV.map(([h, t, c]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${cur.startsWith(h) ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
 
+/** Bedragen in tabelcellen breken niet tussen het euroteken en het getal (smalle kolommen op mobiel). */
+const bedragVast = (html) => html.replace(/<td[^>]*>[^<]*/g, (cel) => cel.replace(/€ (?=\d)/g, '€\u00a0'));
+
 /** Scrollbare tabellen (.tbl) bereikbaar met het toetsenbord: tabindex + role=region + label uit caption of kolomkoppen; lege kopcel krijgt verborgen tekst. */
 export function a11yTabellen(html) {
-  return html.replace(/<div class="tbl">(\s*<table[^>]*>)([\s\S]*?<\/table>)/g, (m, open, rest) => {
+  return bedragVast(html).replace(/<div class="tbl">(\s*<table[^>]*>)([\s\S]*?<\/table>)/g, (m, open, rest) => {
     const cap = rest.match(/<caption[^>]*>([\s\S]*?)<\/caption>/);
     const koppen = [...(rest.match(/<thead>[\s\S]*?<\/thead>/)?.[0] || '').matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((x) => x[1].replace(/<[^>]+>/g, '').trim()).filter(Boolean);
     const label = cap ? cap[1].replace(/<[^>]+>/g, '').trim() : `Tabel: ${koppen.join(', ')}`;
@@ -96,8 +102,8 @@ ${p.article ? `<meta property="article:published_time" content="${p.article.date
 <meta name="theme-color" content="${SITE.theme}">
 <meta name="e08923fead07e26" content="c805cc3c2262098e1a99fce841da04b0" />
 <meta name='impact-site-verification' value='5b4a9b36-7093-47ee-9ea3-4f706059276e'>
-<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>${CSS}</style>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>${CSS}${p.path === '/' ? CSS_HOME : ''}</style>
 ${CONSENT_BOOT ? `<script>${CONSENT_BOOT}</script>` : ''}
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
@@ -107,6 +113,7 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(
 <header class="site"><div class="wrap">
 <a class="logo" href="/">${LOGO}<span>${LOGO_TEXT}</span></a>
 <nav class="main" aria-label="Hoofdmenu">${navLinks(p.navPath || p.path)}</nav>
+${p.path.startsWith('/offerte/') ? '' : '<a class="btn kop-offerte" href="/offerte/" data-lead="isolatie" data-pos="kop">Offertes</a>'}
 <details class="menu"><summary><span class="burger" aria-hidden="true"></span><span class="menu-txt">Menu</span></summary><nav aria-label="Hoofdmenu">${navLinks(p.navPath || p.path)}</nav></details>
 </div></header>
 ${p.full ? `<main id="inhoud" class="full">
