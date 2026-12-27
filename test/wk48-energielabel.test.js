@@ -36,8 +36,8 @@ test('wk48 energielabel: L7 26-11 op de nieuwe post; bronpost en /blog/ later op
   assert.match(html('/blog/huis-verduurzamen-waar-beginnen/'), /Wat een beter label kost, lees je in <a href="\/blog\/energielabel-verbeteren-kosten\/">energielabel verbeteren: kosten<\/a>\./);
 });
 test('wk48 energielabel: bedragen gelijk aan de eigen kostenpagina\'s', () => {
-  const h = html(P);
-  const pillar = html('/blog/huis-isoleren-kosten/');
+  const h = html(P).replace(/\u00a0/g, ' ');
+  const pillar = html('/blog/huis-isoleren-kosten/').replace(/\u00a0/g, ' ');
   for (const b of ['€ 800 (subsidie € 200)', '€ 6.000 (subsidie € 850)', '€ 2.150 (subsidie € 260)', '€ 2.700 (subsidie € 700)', '€ 10.000 (subsidie € 1.500)', '€ 4.200 (subsidie € 500)', '€ 4.700']) {
     assert.ok(h.includes(b), 'post mist ' + b); assert.ok(pillar.includes(b), 'pillar mist ' + b);
   }

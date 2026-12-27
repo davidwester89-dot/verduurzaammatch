@@ -11,6 +11,7 @@ import { toolPages } from './src/tools.mjs';
 import { offertePages } from './src/offerte.mjs';
 import { gemeenteHub, gemeentePages } from './src/gemeenten.mjs';
 import { LEADS, ROUTING, LEADS_PREVIEW } from './src/leads.config.mjs';
+import { GEMEENTEN_KORT } from './src/home.mjs';
 import { tilOfferteknop, offerteknopHtml } from './src/offerteknop-top.mjs';
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
@@ -47,6 +48,7 @@ if (OFFERTE_AAN) {
   const pub = Object.fromEntries(Object.entries(LEADS).map(([id, x]) => [id, { naam: x.naam, type: x.type, url: x.url, origin: x.origin, privacy: x.privacy, max: x.max, prefill: x.prefill, subidParam: x.subidParam, klaar: x.klaar, script: x.script, product: x.product, producten: x.producten }]));
   write(join(OUT, 'js/lib/leads.config.js'), `// Gegenereerd door build.mjs${LEADS_PREVIEW ? ' (LEADS_PREVIEW)' : ''}. Niet bewerken.\nexport const LEADS = ${JSON.stringify(pub)};\nexport const ROUTING = ${JSON.stringify(ROUTING)};\n`);
 }
+write(join(OUT, 'js/lib/gemeenten-kort.js'), `// Gegenereerd door build.mjs uit src/gemeenten-data.mjs. Niet bewerken.\nexport const GEMEENTEN = ${JSON.stringify(GEMEENTEN_KORT)};\n`);
 cpSync('src/assets/img', join(OUT, 'img'), { recursive: true });
 cpSync('src/assets/og', join(OUT, 'og'), { recursive: true });
 cpSync('src/assets/icons', OUT, { recursive: true });

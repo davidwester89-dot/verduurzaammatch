@@ -34,7 +34,7 @@ test('stijl 30-11: title en meta, zonder hype of een dode "hierboven"', () => {
   assert.match(html(zb), /<h1>Wat kost een zonneboiler in 2026\? Prijs, subsidie en terugverdientijd<\/h1>/ /* zoekronde 21-12 */);
   assert.match(main(zb), /een zonneboiler voor 3 personen kost ongeveer € 4\.100 inclusief installatie, en je krijgt zo'n € 1\.200 subsidie/);
 
-  const home = main('/');
+  const home = main('/').replace(/\u00a0/g, ' ');
   assert.match(home, /Het bedrag voor lucht-waterwarmtepompen daalt dan van € 225 naar € 120 per kW\. Daarnaast komt er een bonus van € 200 voor slimme warmtepompen/);
   assert.doesNotMatch(home, /hierboven/i);
   assert.match(home, /href="\/isde-2027\/"/);
