@@ -3,6 +3,10 @@ import { execSync, execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { rekentoolClientData } from './rekentool-client.mjs';
 export const CFG = {
+  stripCta: [
+    /<!--a-->[\s\S]*?<!--\/a-->/g, // Aankleding 28-12 (src/aankleding.mjs): beeld in de kop, op kaarten en in het slotblok. Alleen vormgeving, de tekst van de pagina blijft gelijk.
+    /<div class="hero-img">[\s\S]*?<\/div>/g, /<img src="\/img\/[a-z0-9-]+-600\.webp"[^>]*>/g, // De oude tekeningen in kop en kaarten zijn door dat beeld vervangen.
+  ],
   // Bestaande L7-clientOutput-hook: ongebruikte batterij.kort is geen rekentoolwijziging.
   // Prijzen, opties, functies en echte render-/rekencode blijven onder de check vallen.
   clientOutput: Object.fromEntries(['/besparing-berekenen/', '/isde-subsidie-berekenen/', '/terugverdientijd-berekenen/']
