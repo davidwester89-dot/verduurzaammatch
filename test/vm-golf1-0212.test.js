@@ -8,7 +8,7 @@ import { dateFields, readSitemap } from '../scripts/l7check.mjs';
 
 execSync('node build.mjs', { stdio: 'ignore' });
 const html = (pad) => readFileSync('dist' + pad + 'index.html', 'utf8');
-const main = (pad) => { const h = html(pad); return h.slice(h.indexOf('<main'), h.indexOf('</main>')); };
+const main = (pad) => { const h = html(pad).replace(/<!--a-->[\s\S]*?<!--\/a-->/g, ''); /* zonder het beeld van de aankleding (28-12) */ return h.slice(h.indexOf('<main'), h.indexOf('</main>')); };
 const GOLF1 = '2026-12-02';
 const OFFERTE_3_12 = '2026-12-06'; // 6-12: offerteblok korte route. // 4-12: offerteformulier Slimster actief op spouw, dak, vloer en glas
 

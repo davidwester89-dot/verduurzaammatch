@@ -130,7 +130,8 @@ export function stripPageDates(s) {
 }
 // cfg.stripBlocks: [RegExp] op de ruwe html van <main>, voor automatisch gegenereerde teaserlijsten (alleen met SC-OK).
 export function bodyFingerprint(html, cfg = {}) {
-  let b = (cfg.stripBlocks || []).reduce((t, re) => t.replace(re, ' ‹teaser› '), mainHtml(html))
+  // cfg.stripCta: [RegExp] voor vaste blokken en beeld van de vormgeving (zoals bij WPM en SM): spoorloos weg, telt niet als bodywijziging.
+  let b = (cfg.stripBlocks || []).reduce((t, re) => t.replace(re, ' ‹teaser› '), (cfg.stripCta || []).reduce((t, re) => t.replace(re, ' '), mainHtml(html)))
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<(script|style|noscript|template)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<time\b[^>]*>[\s\S]*?<\/time>/gi, ' ‹datum› ')
