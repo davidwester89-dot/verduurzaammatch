@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
+import { isdeJaar, perM2, JAREN } from '../src/lib/isde-jaar.js';
 import { isde, besparing, terugverdientijd, overzicht, sorteer, MET_CIJFERS, jaarTekst } from '../src/lib/rekenen.js';
 import { MAATREGELEN } from '../src/lib/maatregelen.js';
 import { match, voorlopig } from '../src/lib/match.js';
@@ -52,7 +53,7 @@ test('nieuwe pagina\'s: in sitemap, eigen OG, bron + controledatum, WebPage, gee
     const h = r(p + 'index.html'); assert.ok(sm.includes(`https://verduurzaammatch.nl${p}</loc>`), p);
     const og = h.match(/property="og:image" content="https:\/\/verduurzaammatch\.nl\/og\/([^"]+)\.png"/)[1];
     assert.notEqual(og, 'home', p); assert.ok(existsSync(`dist/og/${og}.png`), og);
-    assert.match(h, /Bron: <a href="https:\/\/(www\.milieucentraal|www\.rvo)\.nl/); assert.match(h, /Gecontroleerd op <time datetime="2026-10-1\d"/);
+    assert.match(h, /Bron: <a href="https:\/\/(www\.milieucentraal|www\.rvo)\.nl/); assert.match(h, p === '/isde-subsidie-berekenen/' ? /Gecontroleerd op <time datetime="2026-12-29"/ : /Gecontroleerd op <time datetime="2026-10-1\d"/);
     assert.ok(h.match(/<title>(.*?)<\/title>/)[1].length <= 60, p);
     assert.doesNotMatch(h.replace(/<footer[\s\S]*<\/footer>/, ''), /aggregateRating|partnerlink/i, p); // footer-disclosure (3-11) telt niet: test/footer-disclosure-0311.test.js
   }
@@ -111,4 +112,30 @@ test('jaarTekst: altijd één decimaal met komma; /vergelijken/ toont all-electr
   assert.equal(jaarTekst(10.25), '10,3 jaar'); assert.equal(jaarTekst(null), '–'); assert.equal(jaarTekst(undefined), '–');
   const ae = overzicht('hoek').find((r) => r.id === 'allelectric');
   assert.equal(jaarTekst(ae.tvMet), '9,0 jaar'); assert.equal(jaarTekst(ae.tvZonder), '12,0 jaar');
+});
+
+// ISDE-rekentool per jaar (29-12-2026; RVO 'wat wijzigt er vanaf 2027' en Staatscourant 2026, 40906).
+test('ISDE 2027: spouw, hr++ en triple, warmtepomp met slimme bonus en overgang voor aankoop in 2026', () => {
+  assert.deepEqual(['spouw', 'hrglas', 'triple', 'dak', 'vloer'].map((id) => perM2(id, '2027')), [6, 30, 55, 16.25, 5.5]);
+  assert.deepEqual(['spouw', 'hrglas', 'triple', 'dak'].map((id) => perM2(id, 'koop26')), [6, 30, 111, 16.25]);
+  assert.deepEqual(['spouw', 'hrglas', 'triple'].map((id) => perM2(id, '2026')), [5.25, 25, 111]);
+  assert.equal(isdeJaar({ wp: { kw: 4, aplus: true, slim: true } }).totaal, 1955); // rekenvoorbeeld RVO 2027
+  assert.equal(isdeJaar({ jaar: '2026', wp: { kw: 4, aplus: true } }).totaal, 2125); // rekenvoorbeeld RVO 2026
+  assert.equal(isdeJaar({ jaar: 'koop26', wp: { kw: 4, aplus: true, slim: true } }).totaal, 2125); // geen slimme bonus bij aankoop in 2026
+  assert.equal(isdeJaar({ m2: { spouw: 50, vloer: 45 } }).totaal, Math.round(2 * (300 + 247.5)));
+  assert.equal(isdeJaar({ m2: { spouw: 9 } }).totaal, 0);
+  assert.equal(isdeJaar({ m2: { triple: 60 } }).totaal, 45 * 55);
+});
+test('ISDE 2026 via isdeJaar is gelijk aan isde()', () => {
+  for (const x of [{ m2: { spouw: 50 } }, { m2: { vloer: 12, bodem: 10 } }, { m2: { dak: 250, hrglas: 12 }, wp: { kw: '5,5', aplus: true } }, { wp: { kw: 0.1 } }, { m2: { spouw: 50 }, samen: true }]) {
+    const a = isde(x), b = isdeJaar({ ...x, jaar: '2026' });
+    for (const k of ['isolatie', 'warmtepomp', 'totaal', 'dubbel']) assert.equal(b[k], a[k], k);
+  }
+});
+test('ISDE-pagina: keuze van het jaar, 2027 voorop, bedragen uit de rekenregels', () => {
+  const h = r('/isde-subsidie-berekenen/index.html');
+  for (const j of JAREN) assert.ok(h.includes(`<option value="${j}"`), j);
+  assert.match(h, /<option value="2027" selected>/); assert.match(h, /<title>ISDE subsidie berekenen 2027/);
+  assert.match(h, /src="\/js\/isde-tool\.js/); assert.doesNotMatch(h, /js\/rekentools\.js/);
+  assert.match(h, /<span data-m2="spouw"[^>]*>€ 6<\/span>/);
 });
