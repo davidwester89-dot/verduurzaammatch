@@ -8,6 +8,7 @@ import { leadCta } from './offerte.mjs';
 import { GEMEENTEN } from './gemeenten-data.mjs';
 
 const PUB = '2026-12-06';
+const UPD = '2026-12-29'; // alinea Warmtefonds zonder rentepercentage (dat wijzigt per maand)
 const HUB = '/subsidie-per-gemeente/';
 const eur = (n) => `€ ${n.toLocaleString('nl-NL')}`;
 const AANVRAGEN = { vooraf: 'Vóór het werk', achteraf: 'Na het werk', beide: 'Vóór of na het werk' };
@@ -28,7 +29,7 @@ const regelingKaart = (r) => `<div class="card regeling"><h3>${esc(r.naam)}</h3>
 ${r.aanvragen ? `<p><strong>Aanvragen:</strong> ${AANVRAGEN[r.aanvragen]}, ${/^\d/.test(r.tot) ? `tot en met ${esc(r.tot)}` : esc(r.tot)}.</p>` : ''}
 <p><a href="${esc(r.url)}" rel="noopener" target="_blank">Bekijk de regeling: ${esc(r.link)}</a></p></div>`;
 
-const WARMTEFONDS = `<p>Met de <a href="/blog/energiebespaarlening-warmtefonds/">Energiebespaarlening van het Nationaal Warmtefonds</a> leen je € 1.000 tot € 29.000 voor isolatie, een warmtepomp of zonnepanelen. Is het inkomen van je huishouden lager dan € 60.000 bruto per jaar, dan betaal je 0% rente; anders 4,32% tot 4,77% (stand 27 november 2026).</p>`;
+const WARMTEFONDS = `<p>Met de <a href="/blog/energiebespaarlening-warmtefonds/">Energiebespaarlening van het Nationaal Warmtefonds</a> leen je € 1.000 tot € 29.000 voor isolatie, een warmtepomp of zonnepanelen. Is het inkomen van je huishouden lager dan € 60.000 bruto per jaar, dan betaal je 0% rente. Is het hoger, dan betaal je het gewone tarief; de actuele percentages staan in die gids.</p>`;
 
 const ISDE_WP = `<p>Voor een lucht-waterwarmtepomp of hybride warmtepomp krijg je altijd de ISDE van het Rijk. Koop je in 2026, dan is dat € 1.025 + € 225 per kW + € 200 bij een A+++-label, met een minimum van € 500. Vanaf 2027 wordt het € 120 per kW. Reken het verschil uit met de <a href="https://warmtepompenmatch.nl/isde-subsidie-berekenen/">ISDE-rekentool op WarmtepompenMatch</a>.</p>`;
 
@@ -66,7 +67,7 @@ function faqVan(g) {
 
 const faqHtml = (faq) => `<h2>Veelgestelde vragen</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`;
 const faqSchema = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-const article = (path, headline, d) => ({ '@context': 'https://schema.org', '@type': 'Article', headline, mainEntityOfPage: SITE.domain + path, image: `${SITE.domain}/og/subsidie-isde.png`, datePublished: d, dateModified: d, author: AUTHOR, publisher: ORG, inLanguage: 'nl' });
+const article = (path, headline, d, upd = UPD) => ({ '@context': 'https://schema.org', '@type': 'Article', headline, mainEntityOfPage: SITE.domain + path, image: `${SITE.domain}/og/subsidie-isde.png`, datePublished: d, dateModified: upd, author: AUTHOR, publisher: ORG, inLanguage: 'nl' });
 
 function leadZin(g) {
   if (!g.isolatie.length) return `In ${esc(g.naam)} vonden we geen stadsbrede isolatiesubsidie van de gemeente voor eigenaar-bewoners. Je krijgt wel altijd de ISDE van het Rijk, en lenen kan via het Warmtefonds. Hieronder wat er wél is, hoe je het meeste uit de ISDE haalt en een rekenvoorbeeld, gecontroleerd op ${fmtDate(g.checked)}.`;
@@ -98,9 +99,9 @@ export const gemeentePages = GEMEENTEN.map((g) => {
   const h1 = `Subsidie isolatie en warmtepomp in ${g.naam}`;
   return {
     path, title: titelVan(g),
-    h1, crumb: g.naam, parents: [[HUB, 'Subsidie per gemeente']], navPath: '/subsidie-isde/', og: 'subsidie-isde', ogType: 'article', lastmod: PUB, scripts: ['/js/gemeentezoeker.js'], connect: PDOK,
+    h1, crumb: g.naam, parents: [[HUB, 'Subsidie per gemeente']], navPath: '/subsidie-isde/', og: 'subsidie-isde', ogType: 'article', lastmod: UPD, scripts: ['/js/gemeentezoeker.js'], connect: PDOK,
     description: beschrijving(g),
-    article: { date: PUB, updated: PUB }, stamp: { checked: g.checked, updated: PUB },
+    article: { date: PUB, updated: UPD }, stamp: { checked: g.checked, updated: UPD },
     schema: [article(path, h1, PUB), faqSchema(faq)],
     body: `<article><h1 class="gem-kop">${wapen(g)}<span>${esc(h1)}</span></h1><p class="src">Door ${AUTEUR}</p>
 <p class="lead">${leadZin(g)}</p>
@@ -138,7 +139,7 @@ const HUB_FAQ = [
 
 export const gemeenteHub = {
   path: HUB, title: 'Subsidie isolatie per gemeente 2026: regelingen en leningen', h1: 'Subsidie voor isolatie en warmtepomp per gemeente', crumb: 'Subsidie per gemeente',
-  navPath: '/subsidie-isde/', og: 'subsidie-isde', lastmod: PUB, stamp: { checked: PUB, updated: PUB }, scripts: ['/js/gemeentezoeker.js'], connect: PDOK,
+  navPath: '/subsidie-isde/', og: 'subsidie-isde', lastmod: UPD, stamp: { checked: PUB, updated: UPD }, scripts: ['/js/gemeentezoeker.js'], connect: PDOK,
   description: 'Subsidie voor isolatie en warmtepomp per gemeente: bedragen, voorwaarden en leningen van de grootste gemeenten, naast de ISDE en het Warmtefonds.',
   schema: [article(HUB, 'Subsidie voor isolatie en warmtepomp per gemeente', PUB), faqSchema(HUB_FAQ)],
   body: `<article><h1>Subsidie voor isolatie en warmtepomp per gemeente</h1><p class="src">Door ${AUTEUR}</p>
