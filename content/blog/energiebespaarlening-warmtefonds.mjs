@@ -14,7 +14,7 @@ export default {
     ['Kan ik de lening combineren met ISDE-subsidie?', 'Ja. Voor isolatie en warmtepompen vraag je de ISDE apart aan bij RVO, naast de lening.'],
   ],
   alt: 'Huis met een euroteken en een bord met 0% rente',
-  body: `<p><strong>Met de Energiebespaarlening van het Nationaal Warmtefonds leen je € 1.000 tot € 29.000 voor isolatie, een warmtepomp of zonnepanelen.</strong> Is het bruto inkomen van je huishouden lager dan € 60.000 per jaar, dan betaal je 0% rente. Anders is de rente 4,16% tot 4,57%, vast voor de hele looptijd van 7 tot 20 jaar.</p>
+  body: `<p><strong>Met de Energiebespaarlening van het Nationaal Warmtefonds leen je € 1.000 tot € 29.000 voor isolatie, een warmtepomp of zonnepanelen.</strong> Is het bruto-inkomen van je huishouden lager dan € 60.000 per jaar, dan betaal je 0% rente. Anders is de rente 4,16% tot 4,57%, vast voor de hele looptijd van 7 tot 20 jaar.</p>
 <p>Het Warmtefonds is een stichting zonder winstoogmerk, opgericht op initiatief van de Rijksoverheid. Hieronder staan de voorwaarden en de rente zoals het Warmtefonds ze in december 2026 publiceert. Wil je weten welke maatregel je het eerst aanpakt? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
 <h2>Hoeveel kun je lenen?</h2>
 <ul><li>Minimaal € 1.000 en maximaal € 29.000.</li><li>Looptijd van 7, 10 of 15 jaar. Leen je meer dan € 15.000, dan kan ook 20 jaar.</li><li>De rente staat vast voor de hele looptijd. Er zijn geen andere kosten dan rente.</li></ul>
