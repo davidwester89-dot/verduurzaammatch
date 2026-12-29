@@ -119,6 +119,7 @@ ${WARMTEFONDS}
 ${g.voorbeeld}
 <h2>Goed om te weten in ${esc(g.naam)}</h2>
 <p>${esc(g.tip)}</p>
+${g.provincie === 'Utrecht' ? '<p>Woon je in de provincie Utrecht? Lees ook over de <a href="/blog/subsidie-isolatie-provincie-utrecht/">isolatiesubsidie van de provincie Utrecht</a>: tot € 1.250 extra bij een tweede maatregel.</p>' : ''}
 <h2>Zo vraag je het aan</h2>
 ${stappen(g)}
 <p>Welke maatregel levert in jouw huis het meeste op? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>, of reken je landelijke subsidie uit met <a href="/isde-subsidie-berekenen/">ISDE-subsidie berekenen</a>. Alle ISDE-bedragen staan op <a href="/subsidie-isde/">ISDE-subsidie isolatie 2026</a>.</p>
