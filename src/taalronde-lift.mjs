@@ -1,5 +1,7 @@
 // Taalronde 14-12-2026: kleine taal- en stijlfixes in de lopende tekst. Bodywijziging, dus de pagina tilt mee (L7).
 export const TAAL_LIFT = {
+  '/blog/gevelisolatie-kosten/': '2026-12-29', // taalronde 29-12: 'nettoprijs'
+  '/glasisolatie-kosten/': '2026-12-29', // taalronde 29-12: zin over het draaiende raam
   '/blog/subsidie-kozijnen/': '2026-12-26', // taalronde 26-12: 'wat erin zit'
   '/vloerisolatie-kosten/': '2026-12-26', // zoekronde 26-12: kosten per m², terugverdientijd (eerder 23-12)
   '/dakisolatie-kosten/': '2026-12-25', // taalronde 25-12 (eerder 14-12): "net zo veel" -> "net zoveel"

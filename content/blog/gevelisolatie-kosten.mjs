@@ -58,7 +58,7 @@ export default {
 <tr><td>2-onder-1-kap</td><td>90 m²</td><td>550 m³</td><td>€ 750</td><td>29,5 jaar</td></tr>
 <tr><td>Vrijstaande woning</td><td>129 m²</td><td>800 m³</td><td>€ 1.100</td><td>28,5 jaar</td></tr>
 </tbody></table></div>
-<p>De terugverdientijd is onze rekensom: netto prijs gedeeld door de besparing per jaar, op één decimaal. Voor een hoekwoning is dat € 21.250 / € 750 = 28,3 jaar. Milieu Centraal berekent voor een voorzetwand met Rd 3,5 een besparing van 260 m³ gas, ongeveer € 360 per jaar. Laat je hem plaatsen, dan is dat (€ 6.500 − € 700) / € 360 = 16,1 jaar.</p>
+<p>De terugverdientijd is onze rekensom: nettoprijs gedeeld door de besparing per jaar, op één decimaal. Voor een hoekwoning is dat € 21.250 / € 750 = 28,3 jaar. Milieu Centraal berekent voor een voorzetwand met Rd 3,5 een besparing van 260 m³ gas, ongeveer € 360 per jaar. Laat je hem plaatsen, dan is dat (€ 6.500 − € 700) / € 360 = 16,1 jaar.</p>
 <p>Milieu Centraal noemt als voordeel dat je buitenmuren er weer jaren goed uitzien en je huis waarschijnlijk meer waard wordt. Reken je eigen offerte door met <a href="/terugverdientijd-berekenen/">terugverdientijd berekenen</a>, of tel meerdere maatregelen op met <a href="/besparing-berekenen/">besparing berekenen</a>.</p>
 <h2>Offertes vergelijken</h2>
 <ol class="steps"><li>Vraag bij minstens 2 bedrijven een offerte, het liefst bij een bedrijf dat natuurvriendelijk kan isoleren.</li>
