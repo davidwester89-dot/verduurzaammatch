@@ -1,5 +1,10 @@
 // Taalronde 14-12-2026: kleine taal- en stijlfixes in de lopende tekst. Bodywijziging, dus de pagina tilt mee (L7).
 export const TAAL_LIFT = {
+  // 30-12: Belastingplan 2027 aangenomen, tarieven in de Staatscourant.
+  '/blog/energiebelasting-2027-isoleren/': '2026-12-30',
+  '/zonnepanelen-na-2027/': '2026-12-30',
+  '/besparing-berekenen/': '2026-12-30',
+  '/terugverdientijd-berekenen/': '2026-12-30',
   '/blog/subsidie-isolatie-provincie-utrecht/': '2026-12-30', // taalronde 30-12
   '/blog/gevelisolatie-kosten/': '2026-12-29', // taalronde 29-12: 'nettoprijs'
   '/glasisolatie-kosten/': '2026-12-29', // taalronde 29-12: zin over het draaiende raam
@@ -15,7 +20,7 @@ export const TAAL_LIFT = {
   '/blog/huis-isoleren-kosten/': '2026-12-26', // zoekronde 26-12: totaal per woning, veelgestelde vragen
   '/blog/huis-verduurzamen-waar-beginnen/': '2026-12-30', // taalronde 30-12; zoekronde 26-12: goedkoopste eerste stap
   // Nachtrun 29-12: nieuwe rente Warmtefonds, terugverdientijd zonnestroomboiler, prijzen Essent.
-  '/blog/': '2026-12-29', // kaartteksten van drie posts
+  '/blog/': '2026-12-30', // kaarttekst energiebelasting 2027 (eerder 29-12)
   '/blog/zonnestroomboiler/': '2026-12-29',
   '/blog/energiebespaarlening-warmtefonds/': '2026-12-29',
   '/blog/isde-isolatie-aanvragen/': '2026-12-24', // taalronde 24-12 (eerder 21-12)
