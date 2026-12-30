@@ -13,8 +13,8 @@ export const TAAL_LIFT = {
   '/dakisolatie-kosten/': '2026-12-25', // taalronde 25-12 (eerder 14-12): "net zo veel" -> "net zoveel"
   '/blog/spouwmuurisolatie-essent/': '2026-12-29', // eerder 21-12
   // ISDE-budget 2026 op (RVO, 21-12): melding met bron op de ISDE-pagina's.
-  '/subsidie-isde/': '2026-12-24', // taalronde 24-12 (eerder 21-12)
-  '/isde-2027/': '2026-12-24', // taalronde 24-12 (eerder 21-12)
+  '/subsidie-isde/': '2026-12-30', // link naar alle bedragen van 2027 (eerder 24-12)
+  '/isde-2027/': '2026-12-30', // volledig overzicht van de bedragen 2027 (eerder 24-12)
   '/rekentools/': '2026-12-29', // kaart van de ISDE-rekentool
   '/isde-subsidie-berekenen/': '2026-12-29', // rekent ook met de bedragen van 2027 (eerder 26-12)
   '/blog/huis-isoleren-kosten/': '2026-12-26', // zoekronde 26-12: totaal per woning, veelgestelde vragen

@@ -5,12 +5,13 @@ import { MAATREGELEN, SOURCES, WONINGEN, CHECKED, terugverdien } from './lib/maa
 import { VRAGEN } from './lib/match.js';
 import { icoon, woningIcoon } from './lib/iconen.js';
 import { toolLinks } from './tools.mjs';
+import { WP_2027, isdeJaar, perM2 } from './lib/isde-jaar.js';
 import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten } from './privacy-avg.mjs';
 import { PARTNERLINKS, AANBIEDERS, partnerUrl, uitgaand, metNoot } from './lib/partnerlinks.js';
 import { amazonBlok } from './amazon.mjs';
 import { leadCta, privacyOffertes } from './offerte.mjs';
 import { homeBody } from './home.mjs';
-import { ISDE_ISOLATIE, jaarTekst } from './lib/rekenen.js';
+import { ISDE_ISOLATIE, ISDE_WP, jaarTekst } from './lib/rekenen.js';
 const ICOON_VRAAG = { woning: 'huis', bouwjaar: 'kalender', label: 'label', budget: 'euro', doel: 'doel' };
 
 const eur = (n) => '€ ' + n.toLocaleString('nl-NL');
@@ -331,7 +332,7 @@ ${ISDE_BUDGET_NOTE}
 <p>RVO geeft voor een zonneboiler gemiddeld € 300 tot € 1.750 ISDE. Het bedrag hangt af van het collectoroppervlak en de inhoud van het boilervat; staat je zonneboiler op de meldcodelijst, dan zie je daar het bedrag. Wat een zonneboiler kost en hoe snel je hem terugverdient, lees je in <a href="/blog/zonneboiler-kosten/">zonneboiler kosten in 2026</a>.</p>
 <p class="src bronregel">Bedragen per m², minimale en maximale oppervlakken en de biobased bonus: RVO, <a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/isolatiemaatregelen" rel="noopener">ISDE isolatiemaatregelen</a> ("Subsidiebedrag voor uitvoering in 2025 of later"). Warmtepomp (€ 225 per kW en € 200 A+++-bonus in 2026, vast deel € 1.025 in het rekenvoorbeeld) en alle 2027-bedragen: RVO, <a href="https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027" rel="noopener">ISDE: wat wijzigt er vanaf 2027?</a>. Minimaal € 500: RVO, <a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp" rel="noopener">ISDE warmtepomp</a>. Ventilatie, startbedrag 2025, tweede warmtepomp en split-warmtepompen: RVO, <a href="https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2026" rel="noopener">ISDE: wat is er gewijzigd vanaf 2026?</a>. Zonneboiler: RVO, <a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/zonneboiler" rel="noopener">ISDE zonneboiler</a>. Gecontroleerd op 26 oktober 2026.</p>
 <h2>Wat verandert er in 2027?</h2>
-<p>Vanaf 2027 gaat de ISDE voor lucht-waterwarmtepompen en triple glas omlaag en voor hr++-glas omhoog. Die wijzigingen zijn definitief. Alle bedragen en de overgangsregeling staan op <a href="/isde-2027/">ISDE 2027: dit verandert er</a>.</p>
+<p>Vanaf 2027 gaat de ISDE voor lucht-waterwarmtepompen en triple glas omlaag en voor hr++-glas omhoog. Die wijzigingen zijn definitief. Alle bedragen, rekenvoorbeelden en de overgangsregeling staan op <a href="/isde-2027/">ISDE-subsidie 2027: alle bedragen</a>.</p>
 <h2>Zonnepanelen en thuisbatterij</h2><p>Geen ISDE. Zonnepanelen hebben 0% btw. De salderingsregeling stopt op 1 januari 2027.</p>
 <h2>Zo vraag je het aan</h2><ol class="steps"><li>Check de meldcodelijst vóór je koopt.</li><li>Laat meldcode en m² op de factuur zetten en maak een foto van het werk.</li><li>Vraag aan via rvo.nl met DigiD, binnen 24 maanden.</li></ol>
 <p>Elke stap uitgewerkt, met de eisen per maatregel en de fouten waardoor RVO een aanvraag afwijst: <a href="/blog/isde-isolatie-aanvragen/">ISDE-subsidie voor isolatie aanvragen</a>.</p>
@@ -348,35 +349,70 @@ const faqUitBody = (body) => {
 };
 subsidie.schema.push(faqUitBody(subsidie.body));
 
-// ---- ISDE 2027 (definitief, Staatscourant 27-11-2026; prijzencheck 3-12) ----
+// ---- ISDE 2027 (30-12-2026: volledig overzicht van alle bedragen, was alleen de wijzigingen) ----
+// Bronnen: RVO 'ISDE: wat wijzigt er vanaf 2027?', RVO-pagina's per maatregel en Staatscourant 2026, 40906 (art. 4.5.3 en 4.5.4). Dak, gevel, vloer, bodem
+// en zolder staan niet in de wijziging en houden dus het bedrag van 2026. Bedragen en voorbeelden komen uit src/lib/isde-jaar.js, net als in de rekentool.
+const STCRT_2027 = { title: 'Staatscourant 2026, 40906', url: 'https://zoek.officielebekendmakingen.nl/stcrt-2026-40906.html' };
+const m2Bedrag = (n) => '€\u00a0' + (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ','));
+const euroHeel = (n) => '€\u00a0' + n.toLocaleString('nl-NL');
+const ISDE27_NAAM = { triple: 'Triple- of vacuümglas in nieuwe kozijnen' };
+const isde27Rij = ([id, t]) => `<tr><td>${ISDE27_NAAM[id] || t.naam}</td><td>${m2Bedrag(perM2(id, '2026'))}</td><td>${m2Bedrag(perM2(id, '2027'))}</td><td>${t.min} tot ${t.max}\u00a0m²</td></tr>`;
+const ISDE27_VB = [
+  ['50 m² spouwmuur', { m2: { spouw: 50 } }],
+  ['50 m² spouwmuur en 45 m² vloer', { m2: { spouw: 50, vloer: 45 } }],
+  ['60 m² dak en 22 m² hr++-glas', { m2: { dak: 60, hrglas: 22 } }],
+  ['Slimme warmtepomp van 4 kW met A+++', { wp: { kw: 4, aplus: true, slim: true } }],
+  ['60 m² dak en slimme warmtepomp van 4 kW met A+++', { m2: { dak: 60 }, wp: { kw: 4, aplus: true, slim: true } }],
+].map(([naam, inv]) => [naam, isdeJaar({ ...inv, jaar: '2027' })]);
+const ISDE27_FAQ = [
+  ['Wanneer kan ik ISDE-subsidie voor 2027 aanvragen?', 'Vanaf dinsdag 5 januari 2027, 12:00 uur, via rvo.nl. RVO behandelt de aanvragen op volgorde van binnenkomst. Je hebt na de installatie 24 maanden de tijd.'],
+  ['Hoeveel ISDE-subsidie is er in 2027?', 'Voor woningeigenaren is er € 544 miljoen. In 2026 was het budget voor het einde van het jaar op.'],
+  ['Ik heb in 2026 geïsoleerd en vraag in 2027 aan. Welk bedrag krijg ik?', `Het bedrag van het jaar waarin het werk is gedaan. Voor een spouwmuur die in 2026 is geïsoleerd is dat ${m2Bedrag(perM2('spouw', '2026'))} per m², ook als je de aanvraag in 2027 doet.`],
+  ['Mijn aanvraag is in 2026 afgewezen omdat het budget op was. Wat nu?', 'Vraag opnieuw aan in 2027. RVO bewaart afgewezen aanvragen niet. Is de installatie korter dan 24 maanden geleden, dan kan dat gewoon vanaf 5 januari.'],
+  ['Hoeveel subsidie krijg ik voor een warmtepomp in 2027?', `Voor een lucht-waterwarmtepomp ${euroHeel(WP_2027.vast)} plus € ${WP_2027.perKw} per kW, plus € ${WP_2027.aplus} bij label A+++ en € ${WP_2027.slim} als hij slim aan te sturen is. Een slimme warmtepomp van 4 kW met A+++ komt op ${euroHeel(ISDE27_VB[3][1].totaal)}.`],
+  ['Krijg ik in 2027 subsidie voor zonnepanelen of een thuisbatterij?', 'Nee, daarvoor is er geen ISDE. Ook voor een elektrische kookplaat die je vanaf 2027 koopt, krijg je niets meer.'],
+];
 export const isde2027 = {
-  schema: [redactieArticle('/isde-2027/', 'ISDE 2027: dit verandert er', 'subsidie-isde', '2026-10-16', '2026-12-03')],
-  path: '/isde-2027/', title: 'ISDE 2027: wat verandert er voor glas en warmtepomp?', h1: 'ISDE 2027', crumb: 'ISDE 2027', og: 'subsidie-isde', lastmod: '2026-12-03', stamp: { checked: '2026-12-03', updated: '2026-12-03' },
+  schema: [redactieArticle('/isde-2027/', 'ISDE-subsidie 2027: alle bedragen', 'subsidie-isde', '2026-10-16', '2026-12-30'), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ISDE27_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
+  path: '/isde-2027/', title: 'ISDE-subsidie 2027: alle bedragen en zo vraag je aan', h1: 'ISDE-subsidie 2027', crumb: 'ISDE 2027', og: 'subsidie-isde', lastmod: '2026-12-30', stamp: { checked: '2026-12-30', updated: '2026-12-30' },
   parents: [['/subsidie-isde/', 'ISDE-subsidie']],
-  description: 'ISDE 2027 (definitief): hr++-glas € 30 per m², triple glas € 55, lucht-waterwarmtepomp € 120 per kW. Koop vóór 31-12 voor het bedrag van 2026.',
-  body: `<article><h1>ISDE 2027: dit verandert er</h1>${BYLINE}
-<p class="lead">De ISDE verandert per 1 januari 2027. Het budget voor 2026 is op; aanvragen kan weer vanaf dinsdag 5 januari 2027, 12:00 uur. <strong>De bedragen hieronder zijn definitief</strong>: de regeling staat sinds 27 november 2026 in de Staatscourant.</p>
-<h2>Bedragen 2026 en 2027</h2>
-<div class="tbl"><table><thead><tr><th></th><th>2026</th><th>2027</th></tr></thead><tbody>
-<tr><td>Lucht-waterwarmtepomp per kW</td><td>€ 225</td><td>€ 120</td></tr>
-<tr><td>Bonus A+++-label</td><td>€ 200</td><td>€ 250</td></tr>
-<tr><td>Bonus slimme warmtepomp (EEBus, S2 of Matter)</td><td>–</td><td>€ 200</td></tr>
-<tr><td>Hr++-glas per m²</td><td>€ 25</td><td>€ 30</td></tr>
-<tr><td>Triple- of vacuümglas in nieuwe kozijnen per m²</td><td>€ 111</td><td>€ 55</td></tr>
-<tr><td>Spouwmuurisolatie per m² (aangebracht vanaf 1 januari 2027)</td><td>€ 5,25</td><td>€ 6</td></tr>
-<tr><td>Elektrische kookvoorziening</td><td>wel subsidie</td><td>geen subsidie</td></tr>
+  description: 'Alle ISDE-bedragen voor 2027: isolatie en glas per m², warmtepomp, zonneboiler en ventilatie. Aanvragen kan vanaf 5 januari 2027, 12:00 uur.',
+  body: `<article><h1>ISDE-subsidie 2027: alle bedragen</h1>${BYLINE}
+<p class="lead">Aanvragen kan vanaf <strong>dinsdag 5 januari 2027, 12:00 uur</strong>. Er is € 544 miljoen voor woningeigenaren. Hieronder staan alle bedragen voor 2027, naast die van 2026.</p>
+<p><strong>Kort gezegd:</strong> voor hr++-glas en spouwmuurisolatie krijg je in 2027 meer, voor triple glas en lucht-waterwarmtepompen minder. Dak, gevel, vloer en bodem blijven gelijk. Doe je binnen 24 maanden twee maatregelen, dan verdubbelt het isolatiebedrag. Je eigen bedrag weet je meteen met <a href="/isde-subsidie-berekenen/">ISDE-subsidie berekenen</a>.</p>
+<h2>Isolatie en glas: bedragen per m²</h2>
+<div class="tbl"><table><thead><tr><th>Maatregel</th><th>2026</th><th>2027</th><th>Oppervlak</th></tr></thead><tbody>
+${Object.entries(ISDE_ISOLATIE).map(isde27Rij).join('\n')}
 </tbody></table></div>
-<p>De bedragen per kW voor andere soorten warmtepompen blijven gelijk. De bonus voor een slimme warmtepomp krijg je één keer.</p>
-<h2>Rekenvoorbeeld van RVO</h2>
-<p>Slimme lucht-waterwarmtepomp van 4 kW met A+++-label in 2027: € 1.025 + 4 × € 120 + € 250 + € 200 = <strong>€ 1.955</strong>. Volgens de bedragen van 2026 is dat € 1.025 + 4 × € 225 + € 200 = € 2.125.</p>
-<h2>Kopen vóór 1 januari 2027: overgangsregeling</h2>
-<ul><li>Koop je een warmtepomp uiterlijk 31 december 2026 en laat je hem in 2027 installeren? Dan krijg je € 225 per kW (2026) in plaats van € 120.</li><li>Hetzelfde geldt voor triple- of vacuümglas in nieuwe kozijnen: € 111 in plaats van € 55 per m².</li><li>Je levert bewijs van aankoop in 2026 mee, zoals een getekende offerte of opdrachtbevestiging.</li><li>Bij een warmtepomp gekocht in 2026 krijg je niet de slimme bonus en niet de hogere A+++-bonus.</li></ul>
-<p>Hr++-glas en spouwmuurisolatie worden in 2027 juist hoger gesubsidieerd. Meer over glas: <a href="/glasisolatie-kosten/">glasisolatie kosten</a>.</p>
-<p>Ga je in 2026 nog isoleren? Hoe je de ISDE dan aanvraagt en het bedrag verdubbelt, lees je in <a href="/blog/isde-isolatie-aanvragen/">ISDE voor isolatie aanvragen in 2026</a>.</p>
-<h2>Elektrische kookvoorziening</h2><p>Gekocht vóór 1 januari 2027? Dan kun je nog subsidie aanvragen, binnen 24 maanden na aanschaf.</p>
-<p>De bedragen en voorwaarden van nu staan op <a href="/subsidie-isde/">ISDE-subsidie 2026</a>. Wat een warmtepomp kost: <a href="https://warmtepompenmatch.nl/hybride-warmtepomp-kosten/">hybride warmtepomp kosten</a> op WarmtepompenMatch. Alleen de warmtepomp-ISDE, inclusief 2027: <a href="https://warmtepompenmatch.nl/isde-subsidie-warmtepomp-2026/">ISDE-subsidie warmtepomp 2026</a> op WarmtepompenMatch.</p>
-<p>Wat een zonneboiler kost en hoeveel ISDE je ervoor krijgt, lees je in <a href="/blog/zonneboiler-kosten/">zonneboiler kosten</a>.</p>
-${matchCta}<p class="src bronregel">Bron: <a href="${SOURCES.isde2027.url}" rel="noopener">${esc(SOURCES.isde2027.title)}</a> (door RVO gecontroleerd op 27 november 2026). Door ons gecontroleerd op 3 december 2026.</p>${toolLinks('isde')}</article>`,
+<ul><li><strong>Het jaar van het werk telt</strong>, niet het jaar waarin je aanvraagt. Is je spouwmuur in 2026 geïsoleerd, dan krijg je het bedrag van 2026.</li><li><strong>Deuren en panelen</strong> tellen mee als je tegelijk glas vervangt. Je krijgt er in 2027 hetzelfde bedrag per m² voor als voor het glas.</li><li><strong>Spouwmuur:</strong> in het hogere bedrag zit een vergoeding voor nestkasten voor vleermuizen en gierzwaluwen.</li><li><strong>Biobased:</strong> voor isolatie van natuurlijk materiaal krijg je een bonus per m²: € 6 voor de gevel, € 5 voor het dak, € 2 voor de vloer, € 1,50 voor spouwmuur of zoldervloer en € 1 voor de bodem. Die verdubbelt niet mee.</li></ul>
+<h2>Warmtepomp: bedragen in 2027</h2>
+<div class="tbl"><table><thead><tr><th>Lucht-waterwarmtepomp</th><th>2026</th><th>2027</th></tr></thead><tbody>
+<tr><td>Vast bedrag</td><td>${euroHeel(ISDE_WP.vast)}</td><td>${euroHeel(WP_2027.vast)}</td></tr>
+<tr><td>Per kW</td><td>€ ${ISDE_WP.perKw}</td><td>€ ${WP_2027.perKw}</td></tr>
+<tr><td>Bonus A+++-label</td><td>€ ${ISDE_WP.aplus}</td><td>€ ${WP_2027.aplus}</td></tr>
+<tr><td>Bonus slimme warmtepomp (EEBus, S2 of Matter)</td><td>–</td><td>€ ${WP_2027.slim}</td></tr>
+</tbody></table></div>
+<p>Het rekenvoorbeeld van RVO: een slimme warmtepomp van 4 kW met A+++-label geeft in 2027 ${euroHeel(WP_2027.vast)} + 4 × € ${WP_2027.perKw} + € ${WP_2027.aplus} + € ${WP_2027.slim} = <strong>${euroHeel(ISDE27_VB[3][1].totaal)}</strong>. Met de bedragen van 2026 was dat € 2.125. De slimme bonus krijg je één keer. Voor andere soorten warmtepompen blijft het bedrag per kW gelijk.</p>
+<p>Alles over de warmtepomp: <a href="https://warmtepompenmatch.nl/isde-subsidie-warmtepomp-2026/">ISDE-subsidie warmtepomp</a> op WarmtepompenMatch. Daar lees je ook wat een <a href="https://warmtepompenmatch.nl/hybride-warmtepomp-kosten/">hybride warmtepomp kost</a>.</p>
+<h2>Zonneboiler, warmtenet en ventilatie</h2>
+<ul><li><strong>Zonneboiler:</strong> gemiddeld € 300 tot € 1.750, afhankelijk van de collector en het vat. Zie <a href="/blog/zonneboiler-kosten/">zonneboiler kosten</a>.</li><li><strong>Aansluiting op een warmtenet:</strong> € 3.775. Je woning moet daarna helemaal van het gas af zijn.</li><li><strong>Ventilatie:</strong> eenmalig € 400, alleen samen met isolatie.</li><li><strong>Elektrisch koken:</strong> geen subsidie meer. Kocht je de kookplaat vóór 1 januari 2027, dan kun je nog aanvragen, binnen 24 maanden na aanschaf.</li></ul>
+<h2>Zoveel krijg je in 2027: vijf voorbeelden</h2>
+<div class="tbl"><table><thead><tr><th>Wat je laat doen</th><th>Isolatie</th><th>Warmtepomp</th><th>Samen</th></tr></thead><tbody>
+${ISDE27_VB.map(([naam, r]) => `<tr><td>${naam}</td><td>${r.isolatie ? euroHeel(r.isolatie) + (r.dubbel ? ' (dubbel)' : '') : '–'}</td><td>${r.warmtepomp ? euroHeel(r.warmtepomp) : '–'}</td><td><strong>${euroHeel(r.totaal)}</strong></td></tr>`).join('\n')}
+</tbody></table></div>
+<p>Dubbel wordt het isolatiebedrag bij een tweede isolatiemaatregel, een warmtepomp, een zonneboiler of een warmtenet binnen 24 maanden. Alleen ventilatie erbij verdubbelt niets.</p>
+<h2>In 2026 gekocht, in 2027 geplaatst</h2>
+<ul><li><strong>Warmtepomp:</strong> kocht je hem uiterlijk 31 december 2026, dan krijg je nog € ${ISDE_WP.perKw} per kW. De slimme bonus en de hogere A+++-bonus krijg je dan niet.</li><li><strong>Triple- of vacuümglas in nieuwe kozijnen:</strong> ook dan geldt nog ${m2Bedrag(perM2('triple', '2026'))} per m² in plaats van ${m2Bedrag(perM2('triple', '2027'))}.</li><li><strong>Bewijs:</strong> stuur een getekende offerte of opdrachtbevestiging uit 2026 mee.</li></ul>
+<p>Voor hr++-glas en de spouwmuur geldt dit niet, want daarvoor is het bedrag in 2027 juist hoger. Meer over glas lees je in <a href="/glasisolatie-kosten/">glasisolatie kosten</a>.</p>
+<h2>Zo vraag je de ISDE aan op 5 januari</h2>
+<ol class="steps"><li><strong>Controleer de datum.</strong> Het werk is klaar en niet langer dan 24 maanden geleden uitgevoerd.</li><li><strong>Leg je papieren klaar.</strong> De factuur met meldcode, datum en aantal m², het betaalbewijs en bij isolatie een foto van het werk aan je woning.</li><li><strong>Test je DigiD.</strong> Je hebt de app of DigiD met sms-controle nodig.</li><li><strong>Vraag aan via rvo.nl</strong>, vanaf 12:00 uur. Een concept klaarzetten kan vooraf niet. RVO behandelt aanvragen op volgorde van binnenkomst.</li><li><strong>Wacht op de beslissing.</strong> RVO probeert die binnen 8 weken te nemen.</li></ol>
+<p>De eisen per maatregel en de fouten waardoor RVO een aanvraag afwijst, staan in <a href="/blog/isde-isolatie-aanvragen/">ISDE voor isolatie aanvragen</a>.</p>
+<h2>Wie krijgt ISDE?</h2>
+<ul><li>Je bent eigenaar van de woning en woont er zelf.</li><li>De woning is van vóór 1 januari 2019.</li><li>Een bedrijf doet het hele werk. Zelf isoleren of installeren telt niet.</li><li>Woon je in Groningen of in Aa en Hunze, Noordenveld of Tynaarlo? Dan loopt de subsidie voor isolatie en ventilatie niet via de ISDE, maar via een eigen regeling van SNN.</li></ul>
+<p>Veel gemeenten geven er nog iets bij. Kijk bij <a href="/subsidie-per-gemeente/">subsidie per gemeente</a>.</p>
+<h2>Alvast vooruitkijken: 2028</h2>
+<p>Vanaf 2028 krijg je geen subsidie meer voor monoblock-warmtepompen tot 50 kW en split-warmtepompen tot 12 kW met een koudemiddel dat een GWP boven 150 heeft. Die mogen dan ook niet meer worden verkocht. Vraag de installateur dus welk koudemiddel erin zit.</p>
+${matchCta}${faqHtml(ISDE27_FAQ)}<p class="src bronregel">Bron: <a href="${SOURCES.isde2027.url}" rel="noopener">${esc(SOURCES.isde2027.title)}</a>, <a href="${SOURCES.isdeIsolatie.url}" rel="noopener">${esc(SOURCES.isdeIsolatie.title)}</a>, <a href="${STCRT_2027.url}" rel="noopener">${STCRT_2027.title}</a>.</p>${toolLinks('isde')}</article>`,
 };
 
 // ---- Glasisolatie ----
