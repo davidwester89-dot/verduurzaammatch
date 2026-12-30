@@ -41,7 +41,7 @@ export const besparingPage = base({
 <p class="src">Hybride en volledig elektrisch sluiten elkaar uit; kies er één.</p></fieldset></form>
 <div class="out" id="out" aria-live="polite"><div class="nums"><div><b>${eur(besDef.kosten)}</b><span>kosten</span></div><div><b>${eur(besDef.subsidie)}</b><span>subsidie</span></div><div><b>${eur(besDef.besparing)}</b><span>besparing per jaar</span></div></div><p class="src">Voorbeeld: tussenwoning, spouwmuur- en dakisolatie.</p></div>
 <h2>Zo rekenen we</h2><ul><li>Kosten, subsidie en besparing zijn de gemiddelden van Milieu Centraal per woningtype; appartement = tussenwoning.</li><li>Besparing bij een gasprijs van € 1,37 per m³ (verwachting Milieu Centraal 2026-2040).</li><li>Glas en warmtepompen: cijfers voor een hoekwoning. Hr++-glas bespaart € 90 vanaf dubbel glas, tot € 350 vanaf enkel glas.</li><li>Stappen versterken elkaar soms: na isoleren bespaart een warmtepomp minder gas. De optelsom is dus een bovengrens.</li></ul>
-<p>Wat je bespaart, hangt ook af van de energiebelasting. Het kabinet wil die in 2027 op gas verhogen en op stroom verlagen. Wat dat voorstel betekent voor je besparing, lees je in <a href="/blog/energiebelasting-2027-isoleren/">energiebelasting 2027 en isoleren</a>.</p>
+<p>Wat je bespaart, hangt ook af van de energiebelasting. Die gaat in 2027 op gas omhoog en op stroom omlaag. Wat dat betekent voor je besparing, lees je in <a href="/blog/energiebelasting-2027-isoleren/">energiebelasting 2027 en isoleren</a>.</p>
 <p>Wil je weten welke stap eerst? <a href="/verduurzaam-match/">Doe de check</a> of <a href="/vergelijken/">vergelijk alle maatregelen</a>.</p>
 ${bron(['spouw', 'dak', 'vloer', 'glas', 'hybride', 'allelectric', 'zon'], CHECKED)}</article>`,
 });
@@ -62,7 +62,7 @@ ${woningSelect('t-woning')}
 </form>
 <div class="out" id="out" aria-live="polite"><div class="nums"><div><b>${jr(tvDef.met)}</b><span>met subsidie</span></div><div><b>${jr(tvDef.zonder)}</b><span>zonder subsidie</span></div><div><b>${eur(MAATREGELEN.spouw.besparing.tussen)}</b><span>besparing per jaar</span></div></div><p class="src">Voorbeeld: spouwmuurisolatie, tussenwoning, gemiddelde prijs.</p></div>
 <h2>Zo rekenen we</h2><ul><li>Terugverdientijd = (kosten − subsidie) ÷ besparing per jaar.</li><li>De besparing per jaar is altijd het gemiddelde van Milieu Centraal (gasprijs € 1,37 per m³). Een duurdere offerte bespaart niet meer.</li><li>Laat je subsidie leeg, dan rekenen we met het gemiddelde ISDE-bedrag. Precies uitrekenen? Gebruik de <a href="/isde-subsidie-berekenen/">ISDE-rekenhulp</a>.</li></ul>
-<p>De energiebelasting op gas bepaalt mee hoe snel je isolatie terugverdient. Wat het kabinet daarvoor in 2027 voorstelt, lees je in <a href="/blog/energiebelasting-2027-isoleren/">energiebelasting 2027: gas duurder, stroom goedkoper</a>.</p>
+<p>De energiebelasting op gas bepaalt mee hoe snel je isolatie terugverdient. Wat daarvoor in 2027 verandert, lees je in <a href="/blog/energiebelasting-2027-isoleren/">energiebelasting 2027: gas duurder, stroom goedkoper</a>.</p>
 <p>Nog geen offerte voor zonnepanelen? In <a href="/blog/zonnepanelen-kosten-2026/">zonnepanelen kosten in 2026</a> zie je wat een installatie nu kost.</p>
 <p>Alleen een warmtepomp? Reken met je eigen gasverbruik in de <a href="https://warmtepompenmatch.nl/terugverdientijd-berekenen/">terugverdientijd-rekenhulp voor warmtepompen</a> op WarmtepompenMatch.</p>
 ${bron(['spouw', 'dak', 'vloer', 'glas', 'hybride', 'allelectric', 'zon'], CHECKED)}</article>`,

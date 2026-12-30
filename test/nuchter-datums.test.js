@@ -2,12 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dateFields, readSitemap } from '../scripts/l7check.mjs';
-import { TAAL29_TEST, ZOEK21_TEST, TAAL24_TEST, PB18_TEST, OFFERTEKNOP_TEST, STIJL_PADEN, AUTEUR_TEST } from './nuchter-datums-helper.mjs';
+import { TAAL29_TEST, TAAL30_TEST, ZOEK21_TEST, TAAL24_TEST, PB18_TEST, OFFERTEKNOP_TEST, STIJL_PADEN, AUTEUR_TEST } from './nuchter-datums-helper.mjs';
 test('stijlrelease 13-11: exacte bijgewerkt-/lastmod-/dateModified-datums, uitsluitend op de vastgelegde pagina’s', () => {
   const out = 'dist';
   const sitemap = readSitemap(out);
   for (const pad of STIJL_PADEN) {
-    const dag = TAAL29_TEST.has(pad) ? '2026-12-29' /* taalronde 29-12 */ : TAAL24_TEST.has(pad) ? '2026-12-24' /* taalronde 24-12 */ : ZOEK21_TEST.has(pad) ? '2026-12-21' /* ISDE-budget op 21-12 */ : PB18_TEST.has(pad) ? '2026-12-18' /* partnerblog energiedirect 18-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : AUTEUR_TEST.has(pad) ? '2026-12-06' /* auteursnamen 6-12 */ : '2026-11-17';
+    const dag = TAAL30_TEST.has(pad) ? '2026-12-30' /* taalronde 30-12 */ : TAAL29_TEST.has(pad) ? '2026-12-29' /* taalronde 29-12 */ : TAAL24_TEST.has(pad) ? '2026-12-24' /* taalronde 24-12 */ : ZOEK21_TEST.has(pad) ? '2026-12-21' /* ISDE-budget op 21-12 */ : PB18_TEST.has(pad) ? '2026-12-18' /* partnerblog energiedirect 18-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : AUTEUR_TEST.has(pad) ? '2026-12-06' /* auteursnamen 6-12 */ : '2026-11-17';
     const file = pad.endsWith('.html') ? out + pad : out + pad + 'index.html';
     const fields = dateFields(readFileSync(file, 'utf8'));
     assert.equal(fields.visible, dag, pad + ': zichtbaar');
@@ -42,16 +42,16 @@ test('stijl-datumvloer regresseert een latere inhoudelijke paginadatum niet', ()
 });
 
 // Een gewijzigde dependency zonder andere zichtbare rekentool-output is geen paginarevisie.
-test('ongewijzigde rekentools behouden alle eigen datumvelden van 19 oktober', () => {
+test('rekentools: zin over de energiebelasting 2027 gewijzigd op 30 december, alle datumvelden gelijk', () => {
   const sitemap = readSitemap('dist');
   // /isde-subsidie-berekenen/ kreeg in wk47 een eigen bodywijziging (L7 2026-11-24); zie test hieronder.
   for (const pad of ['/besparing-berekenen/', '/terugverdientijd-berekenen/']) {
     assert.equal(STIJL_PADEN.has(pad), false);
     const fields = dateFields(readFileSync('dist' + pad + 'index.html', 'utf8'));
-    assert.equal(fields.visible, '2026-10-19', pad + ': zichtbaar');
-    assert.equal(sitemap.get(pad), '2026-10-19', pad + ': sitemap');
+    assert.equal(fields.visible, '2026-12-30', pad + ': zichtbaar');
+    assert.equal(sitemap.get(pad), '2026-12-30', pad + ': sitemap');
     assert.deepEqual(fields.ld, [], pad + ': net als parent geen eigen dateModified in dit template');
-    for (const date of [...fields.ld, ...fields.og]) assert.equal(date, '2026-10-19', pad + ': dateModified');
+    for (const date of [...fields.ld, ...fields.og]) assert.equal(date, '2026-12-30', pad + ': dateModified');
   }
 });
 
