@@ -1,5 +1,6 @@
 // Taalronde 14-12-2026: kleine taal- en stijlfixes in de lopende tekst. Bodywijziging, dus de pagina tilt mee (L7).
 export const TAAL_LIFT = {
+  '/blog/subsidie-isolatie-provincie-utrecht/': '2026-12-30', // taalronde 30-12
   '/blog/gevelisolatie-kosten/': '2026-12-29', // taalronde 29-12: 'nettoprijs'
   '/glasisolatie-kosten/': '2026-12-29', // taalronde 29-12: zin over het draaiende raam
   '/blog/subsidie-kozijnen/': '2026-12-26', // taalronde 26-12: 'wat erin zit'
@@ -12,7 +13,7 @@ export const TAAL_LIFT = {
   '/rekentools/': '2026-12-29', // kaart van de ISDE-rekentool
   '/isde-subsidie-berekenen/': '2026-12-29', // rekent ook met de bedragen van 2027 (eerder 26-12)
   '/blog/huis-isoleren-kosten/': '2026-12-26', // zoekronde 26-12: totaal per woning, veelgestelde vragen
-  '/blog/huis-verduurzamen-waar-beginnen/': '2026-12-26', // zoekronde 26-12: goedkoopste eerste stap
+  '/blog/huis-verduurzamen-waar-beginnen/': '2026-12-30', // taalronde 30-12; zoekronde 26-12: goedkoopste eerste stap
   // Nachtrun 29-12: nieuwe rente Warmtefonds, terugverdientijd zonnestroomboiler, prijzen Essent.
   '/blog/': '2026-12-29', // kaartteksten van drie posts
   '/blog/zonnestroomboiler/': '2026-12-29',

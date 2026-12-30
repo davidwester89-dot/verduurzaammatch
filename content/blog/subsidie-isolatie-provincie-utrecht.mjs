@@ -11,9 +11,9 @@ export default {
     ['Wie krijgt de provinciale isolatiesubsidie?', 'Eigenaar-bewoners van een slecht geïsoleerde grondgebonden woning in een gemeente die meedoet aan het programma Meerjarige Collectieve Ontzorging. Slecht geïsoleerd betekent energielabel D, E, F of G, of minstens twee bouwdelen die nog niet of slecht geïsoleerd zijn.'],
     ['Moet ik de subsidie zelf bij de provincie aanvragen?', 'Nee. Je meldt je aan via de isolatieaanpak van je gemeente. De intermediair met wie je gemeente samenwerkt, verleent de subsidie namens de provincie. Meestal gaat het bedrag meteen van de factuur af.'],
     ['Kan ik de provinciale subsidie combineren met de ISDE?', 'De provincie vult de subsidie van je gemeente aan. Of je daarnaast ISDE kunt aanvragen, hangt af van de route die je gemeente gebruikt. Vraag het na bij je gemeente voordat je tekent.'],
-    ['Tot wanneer kan ik aanvragen?', 'Aanvragen kan het hele jaar door, uiterlijk tot en met 31 december 2027. Het budget wordt verdeeld op volgorde van binnenkomst. Is het op, dan krijg je niets meer.'],
+    ['Tot wanneer kan ik aanvragen?', 'Aanvragen kan het hele jaar door, tot en met 31 december 2027. Het budget wordt verdeeld op volgorde van binnenkomst. Is het op, dan krijg je niets meer.'],
   ],
-  body: `<p><strong>Kort gezegd:</strong> woon je in de provincie Utrecht en isoleer je minstens twee onderdelen van je huis, dan geeft de provincie € 1.000 tot € 1.250 extra bovenop de subsidie van je gemeente. Kies je biobased isolatie, dan komt daar tot € 500 bij. Je vraagt aan via de isolatieaanpak van je gemeente, uiterlijk tot en met 31 december 2027.</p>
+  body: `<p><strong>Kort gezegd:</strong> woon je in de provincie Utrecht en isoleer je minstens twee onderdelen van je huis, dan geeft de provincie € 1.000 tot € 1.250 extra bovenop de subsidie van je gemeente. Kies je biobased isolatie, dan komt daar tot € 500 bij. Je vraagt aan via de isolatieaanpak van je gemeente, uiterlijk op 31 december 2027.</p>
 <p>Hieronder lees je voor wie de regeling is, welke maatregelen meetellen en hoe je aanvraagt.</p>
 <p>Weet je nog niet welke isolatie het meeste oplevert? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
 <h2>Hoeveel subsidie geeft de provincie Utrecht?</h2>
@@ -21,7 +21,7 @@ export default {
 <tr><td>Twee isolatiemaatregelen</td><td>€ 1.000 tot € 1.250</td></tr>
 <tr><td>Extra bij biobased isolatiemateriaal</td><td>tot € 500 per woning</td></tr>
 </tbody></table></div>
-<p>Bron: Subsidieregeling cofinanciering isolatie koopwoningen provincie Utrecht. De biobased bonus geldt voor aanvragen vanaf 1 september 2026. Biobased betekent dat minstens 70% van het materiaal uit biobased materiaal bestaat en dat het op de meldcodelijst van RVO staat.</p>
+<p>De biobased bonus geldt voor aanvragen vanaf 1 september 2026. Biobased betekent dat het isolatiemateriaal voor minstens 70% uit biobased grondstoffen bestaat en op de meldcodelijst van RVO staat.</p>
 <p>De provincie betaalt bovenop de subsidie van je gemeente. De gemeente steunt de eerste maatregel, de provincie de tweede. Kost het werk meer dan de subsidie, dan krijg je voor de rest een factuur.</p>
 <h2>Wie komt in aanmerking?</h2>
 <ul><li><strong>Je woont zelf in je koopwoning.</strong> Het gaat om een grondgebonden woning, dus geen appartement.</li>
@@ -44,7 +44,7 @@ export default {
 <li>Je ontvangt een bespaarplan met offertes.</li>
 <li>Teken je de offerte, dan is dat je aanvraag. De subsidie wordt voor je gereserveerd.</li>
 <li>Het bedrijf voert het werk uit en de subsidie gaat meteen van de factuur af. Je hoeft niets voor te schieten.</li></ol>
-<p>Kies je zelf een bedrijf, dan moet dat gecertificeerd zijn, bijvoorbeeld met SKG-IKOB of Insula. Je betaalt dan eerst zelf en vraagt achteraf aan met de offerte, factuur, betaalbewijs en foto's van voor en na. Isoleer je het dak zelf van binnenuit, dan kan dat ook, met foto's als bewijs.</p>
+<p>Kies je zelf een bedrijf, dan moet dat gecertificeerd zijn, bijvoorbeeld met SKG-IKOB of Insula. Je betaalt dan eerst zelf en vraagt achteraf aan met de offerte, de factuur, het betaalbewijs en foto's van voor en na. Isoleer je het dak zelf van binnenuit, dan kan dat ook, met foto's als bewijs.</p>
 <h2>Hoe lang loopt de regeling?</h2>
 <p>De regeling geldt tot en met 31 december 2027. Je kunt het hele jaar door aanvragen. Het geld gaat op volgorde van binnenkomst, dus wacht niet tot het eind. Het programma zelf loopt volgens Solar Magazine tot 2028 en kan twee jaar worden verlengd.</p>
 <h2>Subsidie in jouw gemeente</h2>
