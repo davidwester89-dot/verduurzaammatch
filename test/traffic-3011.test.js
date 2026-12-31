@@ -73,7 +73,7 @@ test('traffic 30-11: vloer en glas op het niveau van de andere kostengidsen, met
     for (const q of faq.mainEntity) assert.ok(main(pad).includes(`<h3>${q.name}</h3>`), q.name);
   }
   assert.equal(sm.get('/gidsen/'), JAAR27_DAG);
-  assert.equal(dateFields(html('/gidsen/')).visible, '2026-11-05');
+  assert.equal(dateFields(html('/gidsen/')).visible, JAAR27_DAG);
   assert.doesNotMatch(vloer + glas, /Hanneke|Albertine|slimste\b/i);
 });
 
