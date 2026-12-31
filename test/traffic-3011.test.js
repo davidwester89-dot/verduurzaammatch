@@ -1,4 +1,5 @@
 // Traffic 30-11: FAQ op zonneboiler, vloer- en glasisolatie uitgediept, inlink naar huis-isoleren-kosten.
+import { JAAR27_TEST, JAAR27_DAG } from './nuchter-datums-helper.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
@@ -16,14 +17,14 @@ const DAG = '2026-11-30';
 test('traffic 30-11: zonneboiler houdt title/meta en krijgt een zichtbare FAQPage', () => {
   const pad = '/blog/zonneboiler-kosten/';
   const h = html(pad);
-  assert.equal(h.match(/<title>([^<]*)<\/title>/)[1], 'Wat kost een zonneboiler? Prijs 2026: € 4.100' /* zoekronde 21-12: GSC 'wat kost een zonneboiler' */);
+  assert.equal(h.match(/<title>([^<]*)<\/title>/)[1], 'Wat kost een zonneboiler? Prijs 2027: € 4.100' /* zoekronde 21-12: GSC 'wat kost een zonneboiler' */);
   const meta = h.match(/<meta name="description" content="([^"]*)"/)[1];
-  assert.equal(meta, 'Wat kost een zonneboiler in 2026? Voor 3 personen ongeveer € 4.100 inclusief installatie en ongeveer € 1.200 ISDE. Met subsidie terug in 13 tot 16 jaar.');
+  assert.equal(meta, 'Wat kost een zonneboiler in 2027? Voor 3 personen ongeveer € 4.100 inclusief installatie en ongeveer € 1.200 ISDE. Met subsidie terug in 13 tot 16 jaar.');
   assert.ok(meta.length >= 120 && meta.length <= 155);
   const faq = ld(pad).find((x) => x['@type'] === 'FAQPage');
   const post = ld(pad).find((x) => x['@type'] === 'BlogPosting');
   assert.ok(faq && faq.mainEntity.length >= 3);
-  assert.equal(post.dateModified, '2026-12-21'); // zoekronde 21-12 (was 6-12: direct antwoord eerst)
+  assert.equal(post.dateModified, JAAR27_DAG); // zoekronde 21-12 (was 6-12: direct antwoord eerst)
   assert.equal(post.datePublished, '2026-10-27');
   for (const q of faq.mainEntity) {
     assert.ok(main(pad).includes(`<h3>${q.name}</h3>`), q.name);
@@ -42,7 +43,7 @@ test('traffic 30-11: vloer en glas op het niveau van de andere kostengidsen, met
     // Optimalisatieronde 3-12: offerteblok op vloer, vloer staat op 2026-12-03.
     // 4-12: offerteformulier (Slimster) actief op vloer en glas, datum naar 2026-12-04.
     // Prijzencheck (push 3-12): glas noemt ISDE 2027 nu definitief en staat op 2026-12-03.
-    const basis = TAAL29_TEST.has(pad) ? '2026-12-29' /* taalronde 29-12 */ : ZOEK26_TEST.has(pad) ? '2026-12-26' /* zoekronde 26-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/vloerisolatie-kosten/' ? '2026-12-06' : pad === '/glasisolatie-kosten/' ? '2026-12-06' : DAG; // offerteblok korte route 6-12
+    const basis = JAAR27_TEST.has(pad) ? JAAR27_DAG : TAAL29_TEST.has(pad) ? '2026-12-29' /* taalronde 29-12 */ : ZOEK26_TEST.has(pad) ? '2026-12-26' /* zoekronde 26-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/vloerisolatie-kosten/' ? '2026-12-06' : pad === '/glasisolatie-kosten/' ? '2026-12-06' : DAG; // offerteblok korte route 6-12
     const dag = pad === '/dakisolatie-kosten/' ? f.visible : basis;
     assert.ok(dag >= basis, pad + ' ' + dag);
     assert.equal(f.visible, dag, pad);
@@ -63,7 +64,7 @@ test('traffic 30-11: vloer en glas op het niveau van de andere kostengidsen, met
   assert.match(glas, /€ 7\.000/);
   assert.match(glas, /€ 19\.000/);
   assert.match(glas, /€ 28\.000/);
-  assert.match(glas, /22 × € 25 = € 550/);
+  assert.match(glas, /22 × € 30 = € 660/);
   assert.match(glas, /de isolatie-eisen voor een warmtepomp per bouwjaar/);
   assert.equal(ld('/glasisolatie-kosten/').find((x) => x['@type'] === 'Article').datePublished, '2026-10-16');
   for (const pad of ['/vloerisolatie-kosten/', '/glasisolatie-kosten/']) {
@@ -71,7 +72,7 @@ test('traffic 30-11: vloer en glas op het niveau van de andere kostengidsen, met
     assert.ok(faq && faq.mainEntity.length >= 3, pad);
     for (const q of faq.mainEntity) assert.ok(main(pad).includes(`<h3>${q.name}</h3>`), q.name);
   }
-  assert.equal(sm.get('/gidsen/'), '2026-11-05');
+  assert.equal(sm.get('/gidsen/'), JAAR27_DAG);
   assert.equal(dateFields(html('/gidsen/')).visible, '2026-11-05');
   assert.doesNotMatch(vloer + glas, /Hanneke|Albertine|slimste\b/i);
 });

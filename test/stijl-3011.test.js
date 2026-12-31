@@ -1,4 +1,5 @@
 // Stijl + title/meta 30-11 (checkrapport): nuchtere opening en title=H1, ISDE-bedragen i.p.v. "zie hierboven", zonneboiler-snippet met prijs en subsidie.
+import { JAAR27_TEST, JAAR27_DAG } from './nuchter-datums-helper.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
@@ -27,15 +28,15 @@ test('stijl 30-11: title en meta, zonder hype of een dode "hierboven"', () => {
   assert.doesNotMatch(html(hv), /slimste\b|iedereen roept|Gelukkig is de basis/i);
 
   const zb = '/blog/zonneboiler-kosten/';
-  assert.equal(title(zb), 'Wat kost een zonneboiler? Prijs 2026: € 4.100' /* zoekronde 21-12: GSC 'wat kost een zonneboiler' */);
+  assert.equal(title(zb), 'Wat kost een zonneboiler? Prijs 2027: € 4.100' /* zoekronde 21-12: GSC 'wat kost een zonneboiler' */);
   assert.ok(title(zb).length < 60, title(zb));
-  assert.equal(meta(zb), 'Wat kost een zonneboiler in 2026? Voor 3 personen ongeveer € 4.100 inclusief installatie en ongeveer € 1.200 ISDE. Met subsidie terug in 13 tot 16 jaar.');
+  assert.equal(meta(zb), 'Wat kost een zonneboiler in 2027? Voor 3 personen ongeveer € 4.100 inclusief installatie en ongeveer € 1.200 ISDE. Met subsidie terug in 13 tot 16 jaar.');
   assert.ok(meta(zb).length >= 120 && meta(zb).length <= 155, 'meta zonneboiler ' + meta(zb).length);
-  assert.match(html(zb), /<h1>Wat kost een zonneboiler in 2026\? Prijs, subsidie en terugverdientijd<\/h1>/ /* zoekronde 21-12 */);
+  assert.match(html(zb), /<h1>Wat kost een zonneboiler in 2027\? Prijs, subsidie en terugverdientijd<\/h1>/ /* zoekronde 21-12 */);
   assert.match(main(zb), /een zonneboiler voor 3 personen kost ongeveer € 4\.100 inclusief installatie, en je krijgt zo'n € 1\.200 subsidie/);
 
   const home = main('/').replace(/\u00a0/g, ' ');
-  assert.match(home, /Het bedrag voor lucht-waterwarmtepompen daalt dan van € 225 naar € 120 per kW\. Daarnaast komt er een bonus van € 200 voor slimme warmtepompen/);
+  assert.match(home, /Voor lucht-waterwarmtepompen daalde het bedrag van € 225 naar € 120 per kW\. Er kwam een bonus van € 200 voor slimme warmtepompen bij/);
   assert.doesNotMatch(home, /hierboven/i);
   assert.match(home, /href="\/isde-2027\/"/);
   assert.equal(title('/'), 'Huis verduurzamen: wat eerst? | VerduurzaamMatch');
@@ -44,7 +45,7 @@ test('stijl 30-11: title en meta, zonder hype of een dode "hierboven"', () => {
 test('stijl 30-11: dateModified, zichtbare stempel en lastmod op gewijzigde pagina\'s; /gidsen/ niet gelift', () => {
   const sm = readSitemap('dist');
   for (const pad of GEWIJZIGD) {
-    const DAG = TAAL31_TEST.has(pad) ? '2026-12-31' : TAAL30_TEST.has(pad) ? '2026-12-30' /* taalronde 30-12 */ : ZOEK26_TEST.has(pad) ? '2026-12-26' /* zoekronde 26-12 */ : BLOG25_TEST.has(pad) ? '2026-12-29' /* blogronde 25-12 */ : TAAL24_TEST.has(pad) ? '2026-12-24' /* taalronde 24-12 */ : ZOEK21_TEST.has(pad) ? '2026-12-21' /* zoekronde 21-12 */ : PB11_TEST.has(pad) ? '2026-12-11' /* partnerblog Huisassist 11-12 */ : PB10_TEST.has(pad) ? '2026-12-10' /* partnerblog P1 10-12 */ : PB9_TEST.has(pad) ? '2026-12-09' /* partnerblog Essent 9-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/blog/' ? BLOG_HUB : AEO6_PADEN.has(pad) ? AEO6_DAG : DAG_3011;
+    const DAG = JAAR27_TEST.has(pad) ? JAAR27_DAG : TAAL31_TEST.has(pad) ? '2026-12-31' : TAAL30_TEST.has(pad) ? '2026-12-30' /* taalronde 30-12 */ : ZOEK26_TEST.has(pad) ? '2026-12-26' /* zoekronde 26-12 */ : BLOG25_TEST.has(pad) ? '2026-12-29' /* blogronde 25-12 */ : TAAL24_TEST.has(pad) ? '2026-12-24' /* taalronde 24-12 */ : ZOEK21_TEST.has(pad) ? '2026-12-21' /* zoekronde 21-12 */ : PB11_TEST.has(pad) ? '2026-12-11' /* partnerblog Huisassist 11-12 */ : PB10_TEST.has(pad) ? '2026-12-10' /* partnerblog P1 10-12 */ : PB9_TEST.has(pad) ? '2026-12-09' /* partnerblog Essent 9-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/blog/' ? BLOG_HUB : AEO6_PADEN.has(pad) ? AEO6_DAG : DAG_3011;
     assert.equal(STIJL_PADEN.has(pad), false, pad + ' blijft niet op de 17-11-pin');
     const f = dateFields(html(pad));
     assert.equal(f.visible, DAG, pad + ': zichtbaar');
@@ -52,6 +53,6 @@ test('stijl 30-11: dateModified, zichtbare stempel en lastmod op gewijzigde pagi
     assert.ok(f.ld.includes(DAG), pad + ': dateModified ' + f.ld.join('/'));
     for (const d of [...f.ld, ...f.og]) assert.equal(d, DAG, pad + ': ' + d);
   }
-  assert.equal(sm.get('/gidsen/'), '2026-11-05');
-  assert.equal(dateFields(html('/gidsen/')).visible, '2026-11-05');
+  assert.equal(sm.get('/gidsen/'), JAAR27_DAG);
+  assert.equal(dateFields(html('/gidsen/')).visible, JAAR27_DAG);
 });

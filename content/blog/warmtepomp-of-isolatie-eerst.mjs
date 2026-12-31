@@ -43,7 +43,7 @@ export default {
 <ul><li>Milieu Centraal rekent met subsidie op ongeveer een derde van de aankoopprijs terug bij een hybride warmtepomp, en ongeveer een kwart bij een volledig elektrische.</li>
 <li>Ventilatie levert sinds 2026 ook ISDE op, maar alleen samen met isolatie. Isolatie plus alleen ventilatie verdubbelt het isolatiebedrag niet.</li>
 <li>Je vraagt de subsidie aan binnen 24 maanden na de installatie.</li></ul>
-<p>Alle bedragen en voorwaarden staan bij <a href="/subsidie-isde/">ISDE-subsidie 2026</a>.</p>
+<p>Alle bedragen en voorwaarden staan bij <a href="/isde-2027/">ISDE-subsidie 2027</a>.</p>
 <h2>Zo pak je het aan</h2>
 <ol class="steps"><li><strong>Kijk wat er al geïsoleerd is:</strong> dak, spouwmuur, vloer en glas. Het bouwjaar geeft een eerste indruk.</li>
 <li><strong>Doe de Verwarmingstest</strong> deze winter, met je cv-ketel op 50 graden.</li>

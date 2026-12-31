@@ -39,7 +39,7 @@ export default {
 <li>RVO tipt om het isolatieoppervlak en de isolatiewaarde van het materiaal op de factuur te laten zetten.</li>
 <li>Je vraagt de subsidie aan binnen 24 maanden na het uitvoeren van de werkzaamheden.</li>
 <li>Gemeentes, provincies en waterschappen geven soms ook subsidie. Milieu Centraal noemt de mogelijkheid om die sinds 2023 te combineren met de ISDE.</li></ul>
-<p>De bedragen staan op <a href="/subsidie-isde/">ISDE-subsidie 2026</a>, reken je eigen bedrag uit met <a href="/isde-subsidie-berekenen/">ISDE-subsidie berekenen</a> en de aanvraag stap voor stap lees je in <a href="/blog/isde-isolatie-aanvragen/">ISDE-subsidie voor isolatie aanvragen</a>.</p>
+<p>De bedragen staan op <a href="/isde-2027/">ISDE-subsidie 2027</a>, reken je eigen bedrag uit met <a href="/isde-subsidie-berekenen/">ISDE-subsidie berekenen</a> en de aanvraag stap voor stap lees je in <a href="/blog/isde-isolatie-aanvragen/">ISDE-subsidie voor isolatie aanvragen</a>.</p>
 <h2>Offertes vergelijken zonder alleen op de eindprijs te staren</h2>
 <p>Een lage eindprijs zegt weinig als de ene offerte minder m², een lagere isolatiewaarde of geen ventilatieroosters bevat. Zo leg je ze eerlijk naast elkaar:</p>
 <ol class="steps"><li><strong>Reken per m².</strong> Deel het totaalbedrag door het aantal m² op de offerte. Zo zie je of het verschil in prijs zit of in oppervlakte.</li>

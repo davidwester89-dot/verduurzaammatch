@@ -39,7 +39,7 @@ ${kaart}
 <li><strong>De juiste maat kiezen.</strong> Overweeg je een thuisbatterij of warmtepomp, dan weet je je echte verbruik per uur in plaats van een schatting.</li>
 </ul>
 <h2>Eerst meten, dan verduurzamen</h2>
-<p>Een P1 Meter bespaart zelf niets. Het inzicht helpt je wel om de juiste keuzes te maken, en in de goede volgorde. Waar je het beste begint, lees je in <a href="/blog/huis-verduurzamen-waar-beginnen/">huis verduurzamen: waar begin je?</a> Wat panelen kosten en opleveren, staat in <a href="/blog/zonnepanelen-kosten-2026/">zonnepanelen kosten 2026</a>.</p>
+<p>Een P1 Meter bespaart zelf niets. Het inzicht helpt je wel om de juiste keuzes te maken, en in de goede volgorde. Waar je het beste begint, lees je in <a href="/blog/huis-verduurzamen-waar-beginnen/">huis verduurzamen: waar begin je?</a> Wat panelen kosten en opleveren, staat in <a href="/blog/zonnepanelen-kosten-2026/">zonnepanelen kosten 2027</a>.</p>
 <h2>Samen met een thuisbatterij</h2>
 <p>De P1 Meter is ook nodig voor de Plug-In Battery van HomeWizard. Die thuisbatterij met stekker slaat je zonnestroom op voor de avond. Welke maat bij je past, lees je op ThuisaccuMatch: <a href="https://thuisaccumatch.nl/blog/thuisbatterij-5-kwh/" rel="noopener">thuisbatterij 5 kWh</a>.</p>
 ${knop('Bekijk de HomeWizard Plug-In Battery', 'blog_p1_batterij', HOMEWIZARD_URL)}
