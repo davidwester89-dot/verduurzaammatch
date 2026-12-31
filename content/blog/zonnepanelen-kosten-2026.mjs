@@ -1,19 +1,19 @@
 export default {
   slug: 'zonnepanelen-kosten-2026',
-  title: 'Zonnepanelen kosten 2026: prijs per paneel en installatie',
-  h1: 'Zonnepanelen kosten in 2026: prijs per paneel, installatie en terugverdientijd',
-  description: 'Wat kosten zonnepanelen in 2026? Prijs per paneel en per wattpiek, wat er in de installatie zit, de btw en hoe snel je ze terugverdient, ook na 2027.',
+  title: 'Zonnepanelen kosten 2027: prijs per paneel en installatie',
+  h1: 'Zonnepanelen kosten in 2027: prijs per paneel, installatie en terugverdientijd',
+  description: 'Wat kosten zonnepanelen in 2027? Prijs per paneel en per wattpiek, wat er in de installatie zit, de btw en hoe snel je ze terugverdient zonder saldering.',
   date: '2026-10-19',
   checked: '2026-10-19',
   updated: '2026-12-18',
   image: 'zonnepanelen-na-2027',
   alt: 'Zonnepanelen op een schuin dak met de zon erboven',
-  body: `<p>Je wilt zonnepanelen, maar je weet niet of een offerte van € 4.000 normaal is of veel te duur. En sinds bekend is dat salderen stopt, vraag je je af of ze nog wel lonen. Hier lees je de kosten die Milieu Centraal voor zonnepanelen in 2026 noemt, wat er in die prijs zit en hoe snel je ze terugverdient.</p>
-<p><strong>Kort gezegd:</strong> 6 panelen kosten zo'n € 2.500, 8 panelen € 3.200 en 10 panelen € 3.800, inclusief omvormer en installatie. Je betaalt 0% btw. Vanaf 2027 verdien je ze in ongeveer 15 tot 17 jaar terug (onze eigen rekensom: kosten gedeeld door besparing), bij een levensduur van 25 jaar.</p>
+  body: `<p>Je wilt zonnepanelen, maar je weet niet of een offerte van € 4.000 normaal is of veel te duur. En nu salderen is gestopt, vraag je je af of ze nog wel lonen. Hier lees je de kosten die Milieu Centraal voor zonnepanelen noemt, wat er in die prijs zit en hoe snel je ze terugverdient.</p>
+<p><strong>Kort gezegd:</strong> 6 panelen kosten zo'n € 2.500, 8 panelen € 3.200 en 10 panelen € 3.800, inclusief omvormer en installatie. Je betaalt 0% btw. Je verdient ze in ongeveer 15 tot 17 jaar terug (onze eigen rekensom: kosten gedeeld door besparing), bij een levensduur van 25 jaar.</p>
 <p>Weet je nog niet of zonnepanelen bij jouw huis de eerste stap zijn? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
-<h2>Wat kosten zonnepanelen in 2026?</h2>
+<h2>Wat kosten zonnepanelen in 2027?</h2>
 <p>Milieu Centraal geeft richtprijzen voor drie sets. Dat is de gemiddelde prijs van zonnepanelen en een omvormer, inclusief installatie. Milieu Centraal baseert die op de kostenkentallen van RVO.</p>
-<div class="tbl"><table><thead><tr><th>Panelen</th><th>Kosten</th><th>Opwek per jaar</th><th>Besparing per jaar vanaf 2027</th></tr></thead><tbody>
+<div class="tbl"><table><thead><tr><th>Panelen</th><th>Kosten</th><th>Opwek per jaar</th><th>Besparing per jaar</th></tr></thead><tbody>
 <tr><td>6</td><td>€ 2.500</td><td>2.300 kWh</td><td>€ 170</td></tr>
 <tr><td>8</td><td>€ 3.200</td><td>3.000 kWh</td><td>€ 190</td></tr>
 <tr><td>10</td><td>€ 3.800</td><td>3.800 kWh</td><td>€ 260</td></tr>
@@ -41,10 +41,10 @@ export default {
 <p>Sinds 1 januari 2023 betaal je 0% btw op zonnepanelen op of bij je woning. De Belastingdienst past dat toe op de levering én de installatie, en ook voor wat direct nodig is om de panelen te laten werken: kabels, montagemateriaal, omvormers, optimizers en het aanpassen van de meterkast.</p>
 <p>Voor een paar dingen betaal je wel 21% btw. Bijvoorbeeld voor het verstevigen van je dak, een nieuwe groepenkast, een vogelwering en een nieuwe omvormer als de oude kapot is. Zie je die op je offerte, dan hoort daar 21% btw bij.</p>
 <p>Je hebt 0% btw betaald, dus je hoeft niets terug te vragen. Heb je geen btw-identificatienummer en is het vermogen van je panelen niet meer dan 15.000 wattpiek? De Belastingdienst vraagt dan geen verdere actie. Een landelijke subsidie op zonnepanelen is er niet.</p>
-<h2>Terugverdientijd nu en na 2027</h2>
-<p>De salderingsregeling stopt per 1 januari 2027. Daarna krijg je voor teruggeleverde stroom nog maar weinig: Milieu Centraal rekent bij een vast of variabel contract op zo'n 1,25 cent per kWh. Zonnestroom loont dan vooral als je hem zelf gebruikt.</p>
-<p>Deel je de kosten door de besparing vanaf 2027, dan kom je uit op ongeveer 15 jaar voor 6 panelen, 17 jaar voor 8 en 15 jaar voor 10. Dat is onze eigen rekensom met de besparing van Milieu Centraal. Daarin is de vervanging van de omvormer al meegerekend. Zonnepanelen gaan zo'n 25 jaar mee, dus binnen die tijd verdien je ze terug.</p>
-<p>Milieu Centraal rekent vanaf 2027 met een stroomprijs van 21 cent per kWh, het uitgangspunt voor de jaren zonder saldering. Met een hogere stroomprijs verdien je je panelen sneller terug.</p>
+<h2>Terugverdientijd zonder saldering</h2>
+<p>De salderingsregeling is op 1 januari 2027 gestopt. Je krijgt voor teruggeleverde stroom nog maar weinig: Milieu Centraal rekent bij een vast of variabel contract op zo'n 1,25 cent per kWh. Zonnestroom loont nu vooral als je hem zelf gebruikt.</p>
+<p>Deel je de kosten door de besparing per jaar, dan kom je uit op ongeveer 15 jaar voor 6 panelen, 17 jaar voor 8 en 15 jaar voor 10. Dat is onze eigen rekensom met de besparing van Milieu Centraal. Daarin is de vervanging van de omvormer al meegerekend. Zonnepanelen gaan zo'n 25 jaar mee, dus binnen die tijd verdien je ze terug.</p>
+<p>Milieu Centraal rekent met een stroomprijs van 21 cent per kWh, het uitgangspunt voor de jaren zonder saldering. Met een hogere stroomprijs verdien je je panelen sneller terug.</p>
 <p>Zo haal je meer uit je panelen:</p>
 <ul><li>Leg ze oost-west als dat kan: je wekt dan ook 's ochtends en 's avonds op.</li>
 <li>Draai de wasmachine en vaatwasser overdag.</li>

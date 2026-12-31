@@ -3,7 +3,7 @@ export default {
   slug: 'isde-isolatie-aanvragen',
   title: 'ISDE isolatie aanvragen: stappen, eisen en valkuilen',
   h1: 'ISDE-subsidie voor isolatie aanvragen: zo doe je het goed',
-  description: 'ISDE voor isolatie aanvragen in 2026: wat je vóór, tijdens en na het werk regelt, welke Rd-waarde en m² nodig zijn en hoe je het bedrag verdubbelt.',
+  description: 'ISDE voor isolatie aanvragen in 2027: wat je vóór, tijdens en na het werk regelt, welke Rd-waarde en m² nodig zijn en hoe je het bedrag verdubbelt.',
   date: '2026-10-22',
   updated: '2026-11-17',
   checked: '2026-10-22',
@@ -22,18 +22,18 @@ ${ISDE_BUDGET_NOTE}
 <li>Heb je een tweede woning die je niet verhuurt? Dan ziet RVO je als zakelijke aanvrager, en zakelijk kun je geen ISDE voor isolatie krijgen.</li></ul>
 <h2>Stap 1: check de eisen per maatregel</h2>
 <p>Per soort isolatie geldt een minimaal en maximaal oppervlak en een minimale isolatiewaarde van het nieuwe materiaal. Isolatie die er al zat, mag je daarbij niet optellen.</p>
-<div class="tbl"><table><thead><tr><th>Maatregel</th><th>Subsidie per m²</th><th>Oppervlak</th><th>Eis materiaal</th></tr></thead><tbody>
-<tr><td><a href="/spouwmuurisolatie-kosten/">Spouwmuur</a></td><td>€ 5,25</td><td>10 – 170 m²</td><td>Rd minimaal 1,1</td></tr>
+<div class="tbl"><table><thead><tr><th>Maatregel</th><th>Subsidie per m² in 2027</th><th>Oppervlak</th><th>Eis materiaal</th></tr></thead><tbody>
+<tr><td><a href="/spouwmuurisolatie-kosten/">Spouwmuur</a></td><td>€ 6</td><td>10 – 170 m²</td><td>Rd minimaal 1,1</td></tr>
 <tr><td>Gevel (binnen of buiten)</td><td>€ 20,25</td><td>10 – 170 m²</td><td>Rd minimaal 3,5</td></tr>
 <tr><td><a href="/dakisolatie-kosten/">Dak</a></td><td>€ 16,25</td><td>20 – 200 m²</td><td>Rd minimaal 3,5</td></tr>
 <tr><td>Zolder- of vlieringvloer</td><td>€ 4</td><td>20 – 130 m²</td><td>Rd minimaal 3,5</td></tr>
 <tr><td><a href="/vloerisolatie-kosten/">Vloer</a></td><td>€ 5,50</td><td>20 – 130 m²</td><td>Rd minimaal 3,5</td></tr>
 <tr><td>Bodem</td><td>€ 3</td><td>20 – 130 m²</td><td>Rd of Rbf minimaal 3,5</td></tr>
-<tr><td><a href="/glasisolatie-kosten/">Hr++-glas</a></td><td>€ 25</td><td>3 – 45 m²</td><td>U maximaal 1,2</td></tr>
-<tr><td>Triple- of vacuümglas met nieuwe kozijnen</td><td>€ 111</td><td>3 – 45 m²</td><td>U maximaal 0,7</td></tr>
+<tr><td><a href="/glasisolatie-kosten/">Hr++-glas</a></td><td>€ 30</td><td>3 – 45 m²</td><td>U maximaal 1,2</td></tr>
+<tr><td>Triple- of vacuümglas met nieuwe kozijnen</td><td>€ 55</td><td>3 – 45 m²</td><td>U maximaal 0,7</td></tr>
 </tbody></table></div>
 <p>Wat het werk zelf kost, vóór subsidie, lees je per maatregel: <a href="/spouwmuurisolatie-kosten/">spouwmuurisolatie kosten</a>, <a href="/dakisolatie-kosten/">dakisolatie kosten</a> en <a href="/vloerisolatie-kosten/">vloerisolatie kosten</a>. Daar staat ook hoeveel ISDE-subsidie je ervoor krijgt.</p>
-<p>De bedragen gelden voor werk dat in 2025 of later is uitgevoerd. Isoleer je meer dan het maximum, dan krijg je subsidie tot dat maximum. Een paar regels die vaak over het hoofd worden gezien:</p>
+<p>De bedragen gelden voor werk dat in 2027 wordt uitgevoerd. Is het werk in 2025 of 2026 gedaan, dan krijg je voor de spouwmuur € 5,25, voor hr++-glas € 25 en voor triple glas € 111 per m². Isoleer je meer dan het maximum, dan krijg je subsidie tot dat maximum. Een paar regels die vaak over het hoofd worden gezien:</p>
 <ul><li><strong>Dak en zoldervloer, vloer en bodem.</strong> Liggen ze boven elkaar in dezelfde ruimte, dan krijg je voor maar één van de twee subsidie. Samen moeten ze minimaal 20 m² zijn, en je vraagt ze in één aanvraag aan.</li>
 <li><strong>Zoldervloer.</strong> De zolder moet onverwarmd zijn. Staat er een radiator, ook als je hem nooit gebruikt, dan telt hij niet.</li>
 <li><strong>Gevel.</strong> Binnenmuren en scheidingswanden tellen niet mee.</li>
@@ -63,11 +63,11 @@ ${ISDE_BUDGET_NOTE}
 <p>Na het indienen krijg je een ontvangstbevestiging met een referentienummer. RVO probeert binnen 8 weken te beslissen. Lukt dat niet, dan krijg je na ongeveer 7 weken een brief dat de termijn wordt verlengd. Wil je dat iemand anders de aanvraag doet? Dat kan met het machtigingsformulier van RVO. Dat hoef je niet mee te sturen, maar je moet het wel bewaren.</p>
 <h2>Het bedrag verdubbelen</h2>
 <p>Doe je binnen 24 maanden meer dan één isolatiemaatregel, of combineer je isolatie met een warmtepomp, zonneboiler of aansluiting op een warmtenet? Dan verdubbelt het subsidiebedrag voor isolatie. De volgende maatregel moet binnen 24 maanden na de vorige worden uitgevoerd.</p>
-<p>Een rekenvoorbeeld (onze eigen rekensom met de bedragen van RVO, zonder biobased bonus): je laat 60 m² spouwmuur en 50 m² dak isoleren.</p>
+<p>Een rekenvoorbeeld (onze eigen rekensom met de bedragen van RVO voor 2027, zonder biobased bonus): je laat 60 m² spouwmuur en 50 m² dak isoleren.</p>
 <div class="tbl"><table><thead><tr><th>Maatregel</th><th>Alleen deze maatregel</th><th>Samen binnen 24 maanden</th></tr></thead><tbody>
-<tr><td>Spouwmuur, 60 m² × € 5,25</td><td>€ 315</td><td>€ 630</td></tr>
+<tr><td>Spouwmuur, 60 m² × € 6</td><td>€ 360</td><td>€ 720</td></tr>
 <tr><td>Dak, 50 m² × € 16,25</td><td>€ 812,50</td><td>€ 1.625</td></tr>
-<tr><td><strong>Totaal</strong></td><td>€ 1.127,50</td><td>€ 2.255</td></tr>
+<tr><td><strong>Totaal</strong></td><td>€ 1.172,50</td><td>€ 2.345</td></tr>
 </tbody></table></div>
 <p>Reken je eigen situatie uit met de <a href="/isde-subsidie-berekenen/">ISDE-calculator</a>. RVO heeft ook een eigen ISDE-rekentool.</p>
 <h2>Dezelfde maatregel in delen? Wacht met aanvragen</h2>
@@ -82,7 +82,7 @@ ${ISDE_BUDGET_NOTE}
 <li>Foto tijdens het werk, per maatregel.</li>
 <li>Aanvragen binnen 24 maanden, met DigiD.</li>
 <li>Tweede maatregel binnen 24 maanden voor het dubbele bedrag.</li></ol>
-<p>Alle bedragen, ook voor warmtepompen, staan op <a href="/subsidie-isde/">ISDE-subsidie 2026</a>. Wat er volgend jaar verandert, lees je in <a href="/isde-2027/">ISDE 2027</a>. Geen spaargeld? Bekijk de <a href="/blog/energiebespaarlening-warmtefonds/">Energiebespaarlening van het Warmtefonds</a>.</p>
+<p>Alle bedragen, ook voor warmtepompen, staan op <a href="/isde-2027/">ISDE-subsidie 2027</a>. Geen spaargeld? Bekijk de <a href="/blog/energiebespaarlening-warmtefonds/">Energiebespaarlening van het Warmtefonds</a>.</p>
 <h2>Bronnen</h2>
 <ul class="src"><li><a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/isolatiemaatregelen" rel="noopener">RVO – ISDE: Isolatiemaatregelen woningeigenaren</a></li>
 <li><a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren" rel="noopener">RVO – ISDE: Subsidie voor verduurzaming van uw woning</a></li>

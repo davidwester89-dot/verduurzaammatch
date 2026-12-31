@@ -49,8 +49,8 @@ test('home-volgorde 2-12: partnerknoppen met tag, sponsored, en datums gelift', 
   const sp = [...main.matchAll(/<a [^>]*rel="sponsored nofollow noopener"[^>]*>/g)];
   assert.ok(sp.length >= 3);
   assert.ok(main.includes('<span class="ptag">Partner<svg'));
-  assert.ok(main.includes('Bijgewerkt op <time datetime="2026-12-27">')); // 27-12 nieuwe opbouw (was 24-12 taalronde)
+  assert.ok(main.includes('Bijgewerkt op <time datetime="2027-01-01">')); // 27-12 nieuwe opbouw (was 24-12 taalronde)
   const ld = [...h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
-  assert.equal(ld.find((x) => x['@type'] === 'FAQPage').dateModified, '2026-12-27');
-  assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /<loc>https:\/\/verduurzaammatch\.nl\/<\/loc>\s*<lastmod>2026-12-27<\/lastmod>/);
+  assert.equal(ld.find((x) => x['@type'] === 'FAQPage').dateModified, '2027-01-01');
+  assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /<loc>https:\/\/verduurzaammatch\.nl\/<\/loc>\s*<lastmod>2027-01-01<\/lastmod>/);
 });

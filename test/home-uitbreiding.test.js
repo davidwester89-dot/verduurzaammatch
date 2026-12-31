@@ -7,7 +7,7 @@ const h = readFileSync('dist/index.html', 'utf8');
 const main = h.slice(h.indexOf('<main'), h.indexOf('</main>')).replace(/\u00a0/g, ' '); // bedragen staan met een vaste spatie
 test('home: uitgebreid, ISDE 2027 definitief (RVO), FAQ zichtbaar + FAQPage, bronnen', () => {
   assert.ok(main.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length >= 600);
-  assert.ok(main.includes('Voor 2027 staan de wijzigingen vast: ze zijn op 27 november 2026 in de Staatscourant gepubliceerd. Het bedrag voor lucht-waterwarmtepompen daalt dan van € 225 naar € 120 per kW.'));
+  assert.ok(main.includes('Sinds 1 januari 2027 gelden nieuwe bedragen. Voor lucht-waterwarmtepompen daalde het bedrag van € 225 naar € 120 per kW.'));
   assert.ok(main.includes('Andere warmtepompen houden hetzelfde bedrag per kW.'));
   assert.ok(!main.includes('voorstel van RVO'));
   assert.ok(!main.includes('gaat waarschijnlijk omlaag'));

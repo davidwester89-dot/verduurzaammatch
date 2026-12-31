@@ -1,7 +1,7 @@
 export default {
   slug: 'gevelisolatie-kosten',
-  title: 'Gevelisolatie kosten 2026: per woningtype en ISDE per m²',
-  description: 'Wat kost gevelisolatie in 2026? Prijzen per woningtype voor de buitenkant, een voorzetwand aan de binnenkant, ISDE-subsidie per m² en terugverdientijd.',
+  title: 'Gevelisolatie kosten 2027: per woningtype en ISDE per m²',
+  description: 'Wat kost gevelisolatie in 2027? Prijzen per woningtype voor de buitenkant, een voorzetwand aan de binnenkant, ISDE-subsidie per m² en terugverdientijd.',
   date: '2026-11-03',
   checked: '2026-11-03',
   body: `<p>Je huis heeft geen spouw, of een spouw die niet te vullen is. Dan blijft gevelisolatie over: aan de buitenkant van je muren of met een voorzetwand aan de binnenkant. Maar wat kost dat, en is een offerte van € 20.000 normaal? Hier lees je de bedragen van Milieu Centraal, de ISDE-subsidie van RVO en hoe snel je het terugverdient.</p>
@@ -49,7 +49,7 @@ export default {
 <li>Voor binnenmuren en scheidingswanden krijg je geen subsidie.</li>
 <li>Een bouwbedrijf doet al het werk. Zelf isoleren telt niet.</li>
 <li>Met biobased materiaal krijg je € 6 per m² extra. Die bonus verdubbelt niet.</li></ul>
-<p>Het bedrag verdubbelt als je meer dan één isolatiemaatregel uitvoert, of isolatie combineert met een warmtepomp, zonneboiler of warmtenet. Je vraagt aan na het werk, binnen 24 maanden. Alle bedragen staan op <a href="/subsidie-isde/">ISDE-subsidie 2026</a>, de stappen in <a href="/blog/isde-isolatie-aanvragen/">ISDE voor isolatie aanvragen</a>.</p>
+<p>Het bedrag verdubbelt als je meer dan één isolatiemaatregel uitvoert, of isolatie combineert met een warmtepomp, zonneboiler of warmtenet. Je vraagt aan na het werk, binnen 24 maanden. Alle bedragen staan op <a href="/isde-2027/">ISDE-subsidie 2027</a>, de stappen in <a href="/blog/isde-isolatie-aanvragen/">ISDE voor isolatie aanvragen</a>.</p>
 <h2>Terugverdientijd</h2>
 <p>Milieu Centraal geeft de besparing voor een woning met een spouwmuur, een hr-combiketel en een gasprijs van € 1,37 per m³. In een huis met enkelsteens muren (bouwjaar vóór 1920) bespaar je zo'n 40 procent meer.</p>
 <div class="tbl"><table><thead><tr><th>Woningtype</th><th>Gevel</th><th>Minder gas per jaar</th><th>Besparing per jaar</th><th>Terugverdientijd met subsidie</th></tr></thead><tbody>

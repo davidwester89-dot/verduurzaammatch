@@ -37,7 +37,7 @@ export default {
 <li><strong>Combineer slim.</strong> Doe je twee isolatiemaatregelen binnen 24 maanden, dan verdubbelt de ISDE voor isolatie.</li></ol>
 <p>Twijfel je wat eerst moet? Lees <a href="/blog/huis-verduurzamen-waar-beginnen/">huis verduurzamen: waar beginnen?</a>.</p>
 <h2>Betalen: ISDE, Warmtefonds en extra hypotheek</h2>
-<ul><li><strong>ISDE-subsidie:</strong> van RVO, voor isolatie, (hybride) warmtepompen, zonneboilers en een aansluiting op een warmtenet. Alle bedragen staan in <a href="/subsidie-isde/">ISDE-subsidie 2026</a>.</li>
+<ul><li><strong>ISDE-subsidie:</strong> van RVO, voor isolatie, (hybride) warmtepompen, zonneboilers en een aansluiting op een warmtenet. Alle bedragen staan in <a href="/isde-2027/">ISDE-subsidie 2027</a>.</li>
 <li><strong>Warmtefonds:</strong> met de <a href="/blog/energiebespaarlening-warmtefonds/">Energiebespaarlening</a> leen je voor isolatie en een warmtepomp.</li>
 <li><strong>Extra hypotheek:</strong> voor energiebesparende maatregelen mag je extra lenen. Hoe slechter je label, hoe meer.</li></ul>
 <div class="tbl"><table><thead><tr><th>Energielabel</th><th>Extra lenen voor energiebesparende maatregelen</th></tr></thead><tbody>

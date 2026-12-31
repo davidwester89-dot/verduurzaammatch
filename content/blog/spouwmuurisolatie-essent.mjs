@@ -20,7 +20,7 @@ export default {
     ['Hoe lang duurt spouwmuurisolatie?', 'Meestal is het werk in één dag klaar.'],
     ['Hoeveel bespaar ik met spouwmuurisolatie?', 'Gemiddeld € 240 per jaar bij een tussenwoning en € 800 bij een vrijstaande woning, gerekend met een gasprijs van € 1,37 per m³.'],
     ['Moet ik klant zijn bij Essent?', 'Nee. Isolatie via Essent kan ook als je geen energieklant bent; je hoeft niet over te stappen.'],
-    ['Krijg ik subsidie op spouwmuurisolatie?', 'Ja, de ISDE: € 5,25 per m² bij één maatregel en het dubbele als je binnen 24 maanden een tweede maatregel laat doen. Je vraagt het aan nadat het werk klaar is.'],
+    ['Krijg ik subsidie op spouwmuurisolatie?', 'Ja, de ISDE: € 6 per m² in 2027, bij één maatregel en het dubbele als je binnen 24 maanden een tweede maatregel laat doen. Je vraagt het aan nadat het werk klaar is.'],
   ],
   body: `<p>Wil je je spouwmuur laten isoleren, dan kun je dat ook via Essent regelen. Een adviseur komt langs, je krijgt een offerte en een servicepartner doet het werk, vaak in één dag. Hier lees je hoe dat gaat, wat het kost en waar je op let.</p>
 <p><strong>Kort gezegd:</strong> spouwmuurisolatie via Essent kost € 15 tot € 30 per m². Essent noemt prijzen vanaf € 800 (tussenwoning) tot vanaf € 2.700 (vrijstaand). Je bespaart € 240 tot € 800 per jaar en krijgt € 200 tot € 700 ISDE-subsidie.</p>
@@ -51,7 +51,7 @@ ${knop('Vraag een adviesgesprek aan bij Essent', 'blog_essent_top')}
 <p>Glaswol is volgens Essent voordeliger, EPS-parels zijn duurder maar kunnen beter tegen vocht. Vraag in het adviesgesprek welk materiaal in de offerte staat.</p>
 ${kaart}
 <h2>Subsidie</h2>
-<p>Voor spouwmuurisolatie kun je ISDE-subsidie krijgen: € 5,25 per m². Doe je binnen 24 maanden een tweede isolatiemaatregel, of combineer je het met een warmtepomp of zonneboiler, dan verdubbelt het bedrag. Hoe dat werkt, lees je in <a href="/subsidie-isde/">ISDE-subsidie</a> en <a href="/blog/isde-isolatie-aanvragen/">ISDE aanvragen voor isolatie</a>. Laat de meldcode, het aantal m² en de isolatiewaarde op de factuur zetten. Essent heeft ook een subsidieservice die de aanvraag voor je doet.</p>
+<p>Voor spouwmuurisolatie kun je ISDE-subsidie krijgen: € 6 per m² in 2027. Doe je binnen 24 maanden een tweede isolatiemaatregel, of combineer je het met een warmtepomp of zonneboiler, dan verdubbelt het bedrag. Hoe dat werkt, lees je in <a href="/subsidie-isde/">ISDE-subsidie</a> en <a href="/blog/isde-isolatie-aanvragen/">ISDE aanvragen voor isolatie</a>. Laat de meldcode, het aantal m² en de isolatiewaarde op de factuur zetten. Essent heeft ook een subsidieservice die de aanvraag voor je doet.</p>
 <h2>Essent of offertes vergelijken?</h2>
 <p>Via Essent heb je één aanspreekpunt en een bekende naam. Wil je meer prijzen naast elkaar zien, vraag dan ook offertes van andere bedrijven aan. Hoe je dat slim doet, lees je in <a href="/blog/isolatie-offertes-vergelijken/">isolatie-offertes vergelijken</a>. Let bij elke offerte op het materiaal, de garantie en of vooraf een inspectie met camera wordt gedaan.</p>
 <p>Wil je daarna een warmtepomp? Een geïsoleerde spouwmuur helpt daarbij. Op WarmtepompenMatch lees je <a href="https://warmtepompenmatch.nl/is-mijn-huis-geschikt-voor-een-warmtepomp/">of je huis geschikt is voor een warmtepomp</a>.</p>

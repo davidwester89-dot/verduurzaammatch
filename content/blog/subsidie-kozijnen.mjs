@@ -2,18 +2,18 @@ export default {
   slug: 'subsidie-kozijnen',
   title: 'Subsidie kunststof kozijnen 2027: bedragen en voorwaarden',
   h1: 'Subsidie voor kunststof kozijnen in 2027: wat krijg je?',
-  description: 'Subsidie voor kozijnen krijg je via het glas: € 111 per m² triple glas in nieuwe kozijnen in 2026, € 55 in 2027. Zo werkt de ISDE en de 31-decemberregel.',
+  description: 'Subsidie voor kozijnen krijg je via het glas: € 55 per m² triple glas in nieuwe kozijnen in 2027. Kocht je nog in 2026, dan € 111. Zo werkt de ISDE.',
   date: '2026-12-25',
   updated: '2026-12-25',
   checked: '2026-12-25',
   faq: [
-    ['Krijg je subsidie voor kunststof kozijnen?', 'Niet voor het kozijn zelf. Je krijgt ISDE voor het isolatieglas. Laat je triple- of vacuümglas plaatsen in nieuwe kozijnen, dan is het bedrag hoger: € 111 per m² in 2026 en € 55 per m² in 2027 (RVO).'],
+    ['Krijg je subsidie voor kunststof kozijnen?', 'Niet voor het kozijn zelf. Je krijgt ISDE voor het isolatieglas. Laat je triple- of vacuümglas plaatsen in nieuwe kozijnen, dan is het bedrag hoger: € 55 per m² in 2027 (RVO). In 2026 was dat € 111.'],
     ['Hoeveel subsidie krijg je voor triple glas met nieuwe kozijnen in 2027?', 'RVO noemt € 55 per m² voor maatregelen vanaf 2027. In 2026 was dat € 111. Hr++-glas gaat van € 25 naar € 30 per m².'],
     ['Krijg ik nog het bedrag van 2026 als het glas in 2027 wordt geplaatst?', 'Ja, als je het triple- of vacuümglas met nieuwe kozijnen uiterlijk 31 december 2026 hebt gekocht. RVO noemt als bewijs bijvoorbeeld een getekende offerte of een opdrachtbevestiging uit 2026.'],
     ['Wanneer kan ik de subsidie aanvragen?', 'Het ISDE-budget voor 2026 is op. Aanvragen voor 2027 kan vanaf dinsdag 5 januari 2027 om 12:00 uur. Je vraagt aan binnen 24 maanden nadat het werk klaar is.'],
     ['Wat is de minimale oppervlakte voor ISDE op glas?', 'Minstens 3 m² glas en maximaal 45 m² per aanvraag. Verschillende soorten glas mag je bij elkaar optellen (RVO).'],
   ],
-  body: `<p><strong>Kort gezegd:</strong> voor het kozijn zelf krijg je geen subsidie, wel voor het isolatieglas erin. Triple- of vacuümglas in nieuwe kozijnen levert in 2026 € 111 per m² ISDE op. Vanaf 2027 is dat € 55 per m². Koop je uiterlijk 31 december 2026, dan krijg je nog het hoge bedrag, ook als het glas pas in 2027 wordt geplaatst.</p>
+  body: `<p><strong>Kort gezegd:</strong> voor het kozijn zelf krijg je geen subsidie, wel voor het isolatieglas erin. Triple- of vacuümglas in nieuwe kozijnen levert in 2027 € 55 per m² ISDE op. In 2026 was dat € 111 per m². Kocht je uiterlijk 31 december 2026, dan krijg je nog het hoge bedrag, ook als het glas pas in 2027 wordt geplaatst.</p>
 <p>Hieronder lees je welke bedragen gelden, aan welke eisen je moet voldoen en wat je nu het beste kunt doen.</p>
 <p>Weet je nog niet of nieuwe kozijnen de beste stap zijn voor jouw huis? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
 <h2>Krijg je subsidie voor kunststof kozijnen?</h2>
@@ -48,7 +48,7 @@ export default {
 <ol class="steps"><li>Vraag of de prijs per m² glas of per kozijn is, en wat erin zit: kozijn, glas, montage en afwerking.</li>
 <li>Laat de U-waarde van het glas en de meldcode op de offerte zetten.</li>
 <li>Vraag minstens 2 offertes en vergelijk op dezelfde oppervlakte.</li>
-<li>Teken je nog in 2026? Zorg voor een datum op de opdrachtbevestiging.</li></ol>
+<li>Tekende je nog in 2026? Bewaar dan de opdrachtbevestiging met de datum.</li></ol>
 <p>Wil je weten wat de subsidie voor jouw plan oplevert? Reken het uit met de <a href="/isde-subsidie-berekenen/">ISDE-calculator</a>.</p>
 <h2>Bronnen</h2>
 <ul class="src"><li><a href="https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027" rel="noopener">RVO – ISDE: wat wijzigt er vanaf 2027?</a></li>

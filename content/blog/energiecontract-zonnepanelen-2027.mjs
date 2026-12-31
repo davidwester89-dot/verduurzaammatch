@@ -5,7 +5,7 @@ export default {
   slug: 'energiecontract-zonnepanelen-2027',
   title: 'Energiecontract zonnepanelen na 2027: vast of dynamisch?',
   h1: 'Energiecontract met zonnepanelen na 2027: welk contract past?',
-  description: 'Salderen stopt op 1 januari 2027. Welk energiecontract past dan bij zonnepanelen: vast, variabel of dynamisch? Met terugleverkosten en rekenvoorbeeld.',
+  description: 'Salderen is op 1 januari 2027 gestopt. Welk energiecontract past nu bij zonnepanelen: vast, variabel of dynamisch? Met terugleverkosten en rekenvoorbeeld.',
   date: '2026-12-05',
   checked: '2026-12-05',
   updated: '2026-12-06',
@@ -17,7 +17,7 @@ export default {
     ['Krijg ik na 2027 nog iets voor teruggeleverde stroom?', 'Ja, een terugleververgoeding. Milieu Centraal rekent bij een vast of variabel contract met zo\'n 1,25 cent per kWh. Bij een dynamisch contract krijg je de beursprijs van dat moment, die bij veel zon laag of zelfs negatief kan zijn.'],
     ['Kan ik overstappen zonder boete?', 'Bij een variabel of dynamisch contract betaal je geen opzegvergoeding. Bij een vast contract dat nog loopt, kan je leverancier wel een opzegvergoeding rekenen.'],
   ],
-  body: `<p>Op 1 januari 2027 stopt de salderingsregeling. Je mag teruggeleverde zonnestroom dan niet meer wegstrepen tegen de stroom die je 's avonds van het net haalt. Daardoor maakt je energiecontract ineens veel meer uit: wat krijg je nog voor teruglevering, wat kost het, en past een dynamisch contract beter?</p>
+  body: `<p>Op 1 januari 2027 is de salderingsregeling gestopt. Je mag teruggeleverde zonnestroom niet meer wegstrepen tegen de stroom die je 's avonds van het net haalt. Daardoor maakt je energiecontract ineens veel meer uit: wat krijg je nog voor teruglevering, wat kost het, en past een dynamisch contract beter?</p>
 <p><strong>Kort gezegd:</strong> na 2027 verdien je vooral aan zonnestroom die je zelf gebruikt. Let bij een nieuw contract op drie dingen: de terugleverkosten, de terugleververgoeding en de prijs per kWh die je van het net haalt. Gebruik je veel stroom overdag (wasmachine, boiler, auto, thuisbatterij), dan kan een dynamisch contract het voordeligst zijn.</p>
 <h2>Leveranciers met een dynamisch contract</h2>
 <p>Deze leveranciers bieden een dynamisch stroomcontract, alfabetisch op naam. Vergelijk de opslag per kWh, de vaste kosten per maand en de terugleverkosten op hun tarievenblad:</p>
@@ -47,7 +47,7 @@ ${energieKaarten('blog_zon_contract')}${NOOT_HTML}
 <li>Laat een elektrische boiler of warmtepompboiler overdag opwarmen. Lees wat een <a href="/blog/zonneboiler-kosten/">zonneboiler kost</a> als alternatief.</li>
 <li>Laad je elektrische auto overdag als je thuis bent of thuiswerkt.</li>
 <li>Denk je aan een thuisbatterij? Op ThuisaccuMatch lees je <a href="https://thuisaccumatch.nl/blog/thuisbatterij-dynamisch-contract/">welke thuisbatterij werkt met een dynamisch contract</a>.</li></ul>
-<p>Meer over de opbrengst lees je in <a href="/zonnepanelen-na-2027/">zonnepanelen na 2027</a> en <a href="/blog/zonnepanelen-kosten-2026/">wat zonnepanelen kosten in 2026</a>. Reken je eigen situatie door met de <a href="/terugverdientijd-berekenen/">terugverdientijd-calculator</a>.</p>
+<p>Meer over de opbrengst lees je in <a href="/zonnepanelen-na-2027/">zonnepanelen na 2027</a> en <a href="/blog/zonnepanelen-kosten-2026/">wat zonnepanelen kosten in 2027</a>. Reken je eigen situatie door met de <a href="/terugverdientijd-berekenen/">terugverdientijd-calculator</a>.</p>
 <h2>Bronnen</h2>
 <ul class="src"><li><a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling" rel="noopener">Rijksoverheid – Salderingsregeling stopt in 2027</a></li>
 <li><a href="https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/" rel="noopener">Milieu Centraal – Kosten en opbrengst zonnepanelen</a></li>

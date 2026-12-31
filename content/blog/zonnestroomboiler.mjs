@@ -31,7 +31,7 @@ export default {
 <h3>Wat kost een zonnestroomboiler bij Vattenfall?</h3>
 <p>Vattenfall noemt gemiddeld € 3.100 tot € 3.600 voor de meest gekozen maten, 80 en 120 liter. Daarin zitten de installatie, een nieuwe elektrische groep, bekabeling tot 10 meter en de aansluiting op je koudwaterleiding en cv-ketel. De prijzen komen uit de folder van augustus 2026.</p>
 <h2>Terugverdientijd van een zonnestroomboiler</h2>
-<p>Bij saldering leverde een zonnestroomboiler weinig op. Vanaf 2027 krijg je voor teruggeleverde stroom netto nog zo'n 1,25 cent per kWh, schrijft Milieu Centraal. Dan is het gunstiger om er water mee te verwarmen. Zo rekenen we:</p>
+<p>Bij saldering leverde een zonnestroomboiler weinig op. Nu krijg je voor teruggeleverde stroom netto nog zo'n 1,25 cent per kWh, schrijft Milieu Centraal. Dan is het gunstiger om er water mee te verwarmen. Zo rekenen we:</p>
 <ul><li>1 kWh zonnestroom in de boiler bespaart ongeveer 0,1 m³ gas (Energiethuisadvies).</li>
 <li>Een m³ gas kost € 1,37, de prijs waar Milieu Centraal mee rekent.</li>
 <li>Voor de stroom in de boiler loop je 1,25 cent per kWh aan vergoeding mis.</li></ul>
@@ -50,7 +50,7 @@ export default {
 <p>De ISDE-subsidie voor een zonneboiler geldt volgens RVO voor een systeem met zonnecollectoren, een boilervat en een circulatiepomp. Een zonnestroomboiler heeft geen collectoren en staat niet op die ISDE-pagina. Ook Milieu Centraal schrijft dat je er geen subsidie voor krijgt. Reken dus zonder ISDE.</p>
 <p>Voor een gewone <a href="/blog/zonneboiler-kosten/">zonneboiler</a> krijg je wel ISDE: gemiddeld € 300 tot € 1.750. Let op: het ISDE-budget voor 2026 is op. Aanvragen voor 2027 kan weer vanaf 5 januari 2027 om 12:00 uur (RVO). Sommige gemeenten hebben een eigen regeling; kijk bij <a href="/subsidie-per-gemeente/">subsidie per gemeente</a>.</p>
 <h2>Is een zonnestroomboiler rendabel?</h2>
-<p>Vaak maar net of niet: hij gaat ongeveer 20 jaar mee, en zo lang duurt het ook om hem terug te verdienen. Tot en met 2026 mag je teruggeleverde stroom wegstrepen tegen je verbruik. De Rijksoverheid stopt deze salderingsregeling op 1 januari 2027. Daarna krijg je voor teruggeleverde stroom minder, en veel energieleveranciers rekenen terugleverkosten. Stroom die je zelf gebruikt, levert dan meer op. Daar zit de winst van een zonnestroomboiler.</p>
+<p>Vaak maar net of niet: hij gaat ongeveer 20 jaar mee, en zo lang duurt het ook om hem terug te verdienen. Tot en met 2026 mocht je teruggeleverde stroom wegstrepen tegen je verbruik. Die salderingsregeling is op 1 januari 2027 gestopt. Nu krijg je voor teruggeleverde stroom minder, en veel energieleveranciers rekenen terugleverkosten. Stroom die je zelf gebruikt, levert daardoor meer op. Daar zit de winst van een zonnestroomboiler.</p>
 <ul><li><strong>Gunstig:</strong> je houdt in de zomer veel zonnestroom over, je gebruikt flink wat warm water en je stookt warm water nu met gas.</li>
 <li><strong>Minder gunstig:</strong> in de winter leveren je panelen weinig, dan doet de cv-ketel het meeste werk. Gaslicht.com noemt dat een nadeel.</li>
 <li><strong>Niet logisch:</strong> heb je een volledig elektrische warmtepomp, dan maakt die al zuinig warm water. Wil je later een warmtepomp, dan noemt Milieu Centraal een zonnestroomboiler geen slimme investering: een boiler die aan je cv-ketel hangt, kun je niet aan een warmtepomp koppelen.</li></ul>
