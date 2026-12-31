@@ -22,12 +22,12 @@ export default {
 <ul><li>overal in huis minimaal gewoon dubbel glas;</li>
 <li>een dunne laag isolatie onder het dak of in de vloer;</li>
 <li>een geïsoleerde spouwmuur.</li></ul>
-<p>Heb je ergens nog enkel glas? Milieu Centraal noemt dat geen reden om te wachten. Vervang het glas tegelijk met het plaatsen van de warmtepomp. Je krijgt dan ook meer subsidie.</p>
+<p>Heb je ergens nog enkel glas? Volgens Milieu Centraal is dat geen reden om te wachten. Vervang het glas tegelijk met het plaatsen van de warmtepomp. Je krijgt dan ook meer subsidie.</p>
 <p>Milieu Centraal geeft met het bouwjaar een eerste indruk:</p>
 <ul><li><strong>Gebouwd vóór 1975, na de bouw niets geïsoleerd:</strong> een hybride is geschikt. Start met isoleren en stap over als je cv-ketel stukgaat.</li>
-<li><strong>Gebouwd vóór 1975 en deels na-geïsoleerd, of gebouwd tussen 1975 en 1992:</strong> een hybride is geschikt. Verbeter ook je isolatie, bijvoorbeeld bij onderhoud of een verbouwing.</li>
-<li><strong>Gebouwd vanaf 1992, of overal goed na-geïsoleerd:</strong> geschikt voor een volledig elektrische warmtepomp. Vervang wel nog dubbel glas door hr++- of triple glas.</li></ul>
-<p>Wil je later toch helemaal van het gas af? Dan noemt Milieu Centraal een all-electric ready warmtepomp een slimme tussenstap. Dat is een hybride met extra vermogen. Is je isolatie op orde, dan komt er een voorraadvat bij en kan de cv-ketel eruit. Komt er misschien een warmtenet in je wijk? Kijk dan eerst naar de tijdsplanning van je gemeente.</p>
+<li><strong>Gebouwd vóór 1975 en deels nageïsoleerd, of gebouwd tussen 1975 en 1992:</strong> een hybride is geschikt. Verbeter ook je isolatie, bijvoorbeeld bij onderhoud of een verbouwing.</li>
+<li><strong>Gebouwd vanaf 1992, of overal goed nageïsoleerd:</strong> geschikt voor een volledig elektrische warmtepomp. Vervang wel nog dubbel glas door hr++- of triple glas.</li></ul>
+<p>Wil je later toch helemaal van het gas af? Dan noemt Milieu Centraal een all-electric-ready warmtepomp een slimme tussenstap. Dat is een hybride met extra vermogen. Is je isolatie op orde, dan komt er een voorraadvat bij en kan de cv-ketel eruit. Komt er misschien een warmtenet in je wijk? Kijk dan eerst naar de tijdsplanning van je gemeente.</p>
 <p>Welke warmtepomp bij jouw huis past, zoek je uit met de <a href="https://warmtepompenmatch.nl/warmtepomp-keuzehulp/">warmtepomp keuzehulp</a> op WarmtepompenMatch, ook van ons.</p>
 <h2>Wat je huis nodig heeft voor all-electric</h2>
 <p>Milieu Centraal noemt vijf punten. Kun je ze alle vijf afvinken, dan is je huis geschikt voor een volledig elektrische warmtepomp:</p>

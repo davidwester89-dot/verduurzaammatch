@@ -213,7 +213,7 @@ ${matchCta}${faqHtml(VLOER_FAQ)}
 <tr><td>10</td><td>€ 3.800</td><td>3.800 kWh</td><td>€ 260</td><td>15 jaar</td></tr>
 </tbody></table></div>
 <p>Bij 30% eigen verbruik en panelen van 435 Wp (Milieu Centraal, huidige voorbeelden). Zonnepanelen gaan zo'n 25 jaar mee. Er is geen subsidie; je betaalt 0% btw. Op ThuisaccuMatch zie je ook een ouder Milieu Centraal-voorbeeld met ongeveer 3.500 kWh voor 10 panelen; beide voorbeelden zijn geldig, met ander wattpiek.</p>
-<p>Ook de energiebelasting telt mee in wat zelf verbruikte stroom je bespaart. Die op stroom gaat in 2027 iets omlaag en die op gas iets omhoog; meer in <a href="/blog/energiebelasting-2027-isoleren/">energiebelasting 2027: wat het betekent</a>.</p>
+<p>Ook de energiebelasting telt mee in wat zelf verbruikte stroom je bespaart. Die op stroom gaat in 2027 iets omlaag en die op gas iets omhoog. Lees meer in <a href="/blog/energiebelasting-2027-isoleren/">energiebelasting 2027: wat het betekent</a>.</p>
 <p>Wat een installatie nu kost, per paneel en per wattpiek, lees je in <a href="/blog/zonnepanelen-kosten-2026/">zonnepanelen kosten in 2026</a>. Panelen kopen kan ook via je energieleverancier, bijvoorbeeld <a href="/blog/zonnepanelen-energiedirect/">zonnepanelen via energiedirect</a>.</p>
 <h2>Zo haal je er meer uit</h2>
 <ol class="steps"><li>Leg panelen oost-west: meer stroom in de ochtend en avond.</li><li>Verschuif verbruik naar de middag (wasmachine, vaatwasser, auto laden). Met een <a href="/blog/homewizard-p1-meter/">HomeWizard P1 Meter</a> zie je live wanneer je teruglevert.</li><li>Kijk naar je contract: terugleververgoeding en terugleverkosten verschillen sterk. Meer daarover lees je bij <a href="https://thuisaccumatch.nl/salderingsregeling-stopt-2027/">het einde van salderen</a>, de <a href="https://thuisaccumatch.nl/einde-salderen-berekenen/">rekentool einde salderen</a> en <a href="https://thuisaccumatch.nl/terugleverkosten/">terugleverkosten</a> op ThuisaccuMatch.</li></ol>
@@ -366,15 +366,15 @@ const ISDE27_VB = [
 ].map(([naam, inv]) => [naam, isdeJaar({ ...inv, jaar: '2027' })]);
 const ISDE27_FAQ = [
   ['Wanneer kan ik ISDE-subsidie voor 2027 aanvragen?', 'Vanaf dinsdag 5 januari 2027, 12:00 uur, via rvo.nl. RVO behandelt de aanvragen op volgorde van binnenkomst. Je hebt na de installatie 24 maanden de tijd.'],
-  ['Hoeveel ISDE-subsidie is er in 2027?', 'Voor woningeigenaren is er € 544 miljoen. In 2026 was het budget voor het einde van het jaar op.'],
-  ['Ik heb in 2026 geïsoleerd en vraag in 2027 aan. Welk bedrag krijg ik?', `Het bedrag van het jaar waarin het werk is gedaan. Voor een spouwmuur die in 2026 is geïsoleerd is dat ${m2Bedrag(perM2('spouw', '2026'))} per m², ook als je de aanvraag in 2027 doet.`],
+  ['Hoeveel ISDE-subsidie is er in 2027?', 'Voor woningeigenaren is er € 544 miljoen. In 2026 was het budget vóór het einde van het jaar op.'],
+  ['Ik heb in 2026 geïsoleerd en vraag in 2027 aan. Welk bedrag krijg ik?', `Het bedrag van het jaar waarin het werk is gedaan. Voor een spouwmuur die in 2026 is geïsoleerd, is dat ${m2Bedrag(perM2('spouw', '2026'))} per m², ook als je de aanvraag in 2027 doet.`],
   ['Mijn aanvraag is in 2026 afgewezen omdat het budget op was. Wat nu?', 'Vraag opnieuw aan in 2027. RVO bewaart afgewezen aanvragen niet. Is de installatie korter dan 24 maanden geleden, dan kan dat gewoon vanaf 5 januari.'],
   ['Hoeveel subsidie krijg ik voor een warmtepomp in 2027?', `Voor een lucht-waterwarmtepomp ${euroHeel(WP_2027.vast)} plus € ${WP_2027.perKw} per kW, plus € ${WP_2027.aplus} bij label A+++ en € ${WP_2027.slim} als hij slim aan te sturen is. Een slimme warmtepomp van 4 kW met A+++ komt op ${euroHeel(ISDE27_VB[3][1].totaal)}.`],
   ['Krijg ik in 2027 subsidie voor zonnepanelen of een thuisbatterij?', 'Nee, daarvoor is er geen ISDE. Ook voor een elektrische kookplaat die je vanaf 2027 koopt, krijg je niets meer.'],
 ];
 export const isde2027 = {
-  schema: [redactieArticle('/isde-2027/', 'ISDE-subsidie 2027: alle bedragen', 'subsidie-isde', '2026-10-16', '2026-12-30'), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ISDE27_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
-  path: '/isde-2027/', title: 'ISDE-subsidie 2027: alle bedragen en zo vraag je aan', h1: 'ISDE-subsidie 2027', crumb: 'ISDE 2027', og: 'subsidie-isde', lastmod: '2026-12-30', stamp: { checked: '2026-12-30', updated: '2026-12-30' },
+  schema: [redactieArticle('/isde-2027/', 'ISDE-subsidie 2027: alle bedragen', 'subsidie-isde', '2026-10-16', '2026-12-31'), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ISDE27_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
+  path: '/isde-2027/', title: 'ISDE-subsidie 2027: alle bedragen en zo vraag je aan', h1: 'ISDE-subsidie 2027', crumb: 'ISDE 2027', og: 'subsidie-isde', lastmod: '2026-12-31', stamp: { checked: '2026-12-31', updated: '2026-12-31' },
   parents: [['/subsidie-isde/', 'ISDE-subsidie']],
   description: 'Alle ISDE-bedragen voor 2027: isolatie en glas per m², warmtepomp, zonneboiler en ventilatie. Aanvragen kan vanaf 5 januari 2027, 12:00 uur.',
   body: `<article><h1>ISDE-subsidie 2027: alle bedragen</h1>${BYLINE}

@@ -46,7 +46,7 @@ export default {
 <li><strong>1975 tot 1992:</strong> matige isolatie. Vraag een isolatiebedrijf of bijvullen kan.</li>
 <li><strong>1992 tot 2000:</strong> redelijke isolatie.</li>
 <li><strong>Vanaf 2000:</strong> redelijk tot goede isolatie.</li></ul>
-<p>Vorige bewoners kunnen al na-geïsoleerd hebben. Vraag het na, kijk in bouwtekeningen of laat de spouw met een camera inspecteren. Voor vloerisolatie heb je een kruipruimte nodig van minstens 35 cm hoog onder de balken, met een luik waar je door kunt.</p>
+<p>Vorige bewoners kunnen al nageïsoleerd hebben. Vraag het na, kijk in bouwtekeningen of laat de spouw met een camera inspecteren. Voor vloerisolatie heb je een kruipruimte nodig van minstens 35 cm hoog onder de balken, met een luik waar je door kunt.</p>
 <p>Isoleer je flink, vergeet dan ventileren niet. Een dichter huis heeft verse lucht nodig, anders krijg je vocht, schimmel en houtrot.</p>
 <h2>Subsidie: ISDE en Warmtefonds</h2>
 <p>Met de ISDE krijg je als eigenaar-bewoner een vast bedrag per m² terug. De bedragen voor 2026:</p>
