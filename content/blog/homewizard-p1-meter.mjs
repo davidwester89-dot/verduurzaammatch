@@ -27,7 +27,7 @@ export default {
 ${knop('Bekijk de HomeWizard P1 Meter', 'blog_p1_top')}
 <h2>Wat is een P1 Meter?</h2>
 <p>Je slimme meter heeft een poort met de naam P1. De HomeWizard P1 Meter is een klein blokje dat je in die poort steekt. Hij leest elke seconde je stroomverbruik en teruglevering uit, en ook je gasverbruik. Via wifi stuurt hij dat naar de app op je telefoon.</p>
-<p>Aansluiten duurt een paar minuten en je hebt geen installateur nodig. De meter werkt met vrijwel alle slimme meters in Nederland. Op nieuwere slimme meters krijgt hij zijn stroom uit de meter zelf; bij oudere meters gebruik je een USB-voeding.</p>
+<p>Aansluiten duurt een paar minuten en je hebt geen installateur nodig. De meter werkt met vrijwel alle slimme meters in Nederland. Bij nieuwere slimme meters krijgt hij zijn stroom uit de meter zelf; bij oudere meters gebruik je een USB-voeding.</p>
 <h2>Wat kost hij?</h2>
 <p>De P1 Meter kost € 24,95. De app is gratis en je ziet daarin twaalf maanden geschiedenis. Een abonnement is niet nodig. Wil je meer, zoals een langere geschiedenis en meldingen bij opvallend verbruik, dan kun je Energy+ nemen voor € 0,99 per maand.</p>
 ${kaart}

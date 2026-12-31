@@ -1,8 +1,10 @@
 // Taalronde 14-12-2026: kleine taal- en stijlfixes in de lopende tekst. Bodywijziging, dus de pagina tilt mee (L7).
 export const TAAL_LIFT = {
   // 30-12: Belastingplan 2027 aangenomen, tarieven in de Staatscourant.
+  '/blog/warmtepomp-of-isolatie-eerst/': '2026-12-31', // taalronde 31-12
+  '/blog/homewizard-p1-meter/': '2026-12-31', // taalronde 31-12
   '/blog/energiebelasting-2027-isoleren/': '2026-12-30',
-  '/zonnepanelen-na-2027/': '2026-12-30',
+  '/zonnepanelen-na-2027/': '2026-12-31', // taalronde 31-12
   '/besparing-berekenen/': '2026-12-30',
   '/terugverdientijd-berekenen/': '2026-12-30',
   '/blog/subsidie-isolatie-provincie-utrecht/': '2026-12-30', // taalronde 30-12
@@ -14,10 +16,10 @@ export const TAAL_LIFT = {
   '/blog/spouwmuurisolatie-essent/': '2026-12-29', // eerder 21-12
   // ISDE-budget 2026 op (RVO, 21-12): melding met bron op de ISDE-pagina's.
   '/subsidie-isde/': '2026-12-30', // link naar alle bedragen van 2027 (eerder 24-12)
-  '/isde-2027/': '2026-12-30', // volledig overzicht van de bedragen 2027 (eerder 24-12)
+  '/isde-2027/': '2026-12-31', // volledig overzicht van de bedragen 2027 (eerder 24-12)
   '/rekentools/': '2026-12-29', // kaart van de ISDE-rekentool
   '/isde-subsidie-berekenen/': '2026-12-29', // rekent ook met de bedragen van 2027 (eerder 26-12)
-  '/blog/huis-isoleren-kosten/': '2026-12-26', // zoekronde 26-12: totaal per woning, veelgestelde vragen
+  '/blog/huis-isoleren-kosten/': '2026-12-31', // zoekronde 26-12: totaal per woning, veelgestelde vragen
   '/blog/huis-verduurzamen-waar-beginnen/': '2026-12-30', // taalronde 30-12; zoekronde 26-12: goedkoopste eerste stap
   // Nachtrun 29-12: nieuwe rente Warmtefonds, terugverdientijd zonnestroomboiler, prijzen Essent.
   '/blog/': '2026-12-30', // kaarttekst energiebelasting 2027 (eerder 29-12)
