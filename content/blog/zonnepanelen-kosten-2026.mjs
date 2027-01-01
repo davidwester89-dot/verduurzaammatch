@@ -19,7 +19,7 @@ export default {
 <tr><td>10</td><td>€ 3.800</td><td>3.800 kWh</td><td>€ 260</td></tr>
 </tbody></table></div>
 <p>Milieu Centraal rekent met panelen van 435 wattpiek, op het zuiden, onder een hoek van 36 graden. De besparing geldt als je zelf 30% van je zonnestroom gebruikt, bijvoorbeeld voor de koelkast en de wifirouter die altijd aanstaan.</p>
-<p>Zonnepanelen werden de afgelopen jaren goedkoper. Milieu Centraal berekent een prijsdaling in tien jaar van zo'n 42 procent. In 2022 lag hij even flink hoger, daarna zakte hij weer. Toch zie je verschillen tussen bedrijven, dus vraag meerdere offertes aan.</p>
+<p>Zonnepanelen werden de afgelopen jaren goedkoper. Milieu Centraal berekent een prijsdaling in tien jaar van zo'n 42 procent. In 2022 lag de prijs even flink hoger, daarna zakte hij weer. Toch zie je verschillen tussen bedrijven, dus vraag meerdere offertes aan.</p>
 <h2>Prijs per paneel en per wattpiek</h2>
 <p>Op een offerte zie je vaak één totaalbedrag. Om offertes te vergelijken, reken je dat om naar een prijs per paneel of per wattpiek (Wp). Wattpiek is het vermogen van een paneel: hoeveel stroom het maximaal levert. Milieu Centraal rekent nu met 435 Wp voor een gangbaar paneel.</p>
 <p>Uit de bedragen van Milieu Centraal volgt dit (onze eigen deling: totaalprijs gedeeld door het aantal panelen, of door het totale vermogen):</p>
@@ -36,7 +36,7 @@ export default {
 <li><strong>Montage.</strong> Bevestigingsmateriaal en het werk op het dak. Een eventuele steiger hoort in de offerte te staan.</li>
 <li><strong>Meterkast.</strong> De aansluiting op je meterkast, vaak met een aparte groep. Vraag je netbeheerder vóór de installatie of je meter geschikt is om teruggeleverde stroom te registreren.</li>
 <li><strong>De rest.</strong> Monitoring, het afvoeren van afval en een schets van hoe de panelen op je dak komen en waar de omvormer hangt.</li></ul>
-<p>Valt er schaduw op je dak? Dan noemt Milieu Centraal micro-omvormers, met één omvormer per paneel. Check ook of de omvormer op de lijst van Netbeheer Nederland staat: alleen die omvormers zijn toegestaan.</p>
+<p>Valt er schaduw op je dak? Dan zijn micro-omvormers volgens Milieu Centraal een optie, met één omvormer per paneel. Check ook of de omvormer op de lijst van Netbeheer Nederland staat: alleen die omvormers zijn toegestaan.</p>
 <h2>Btw op zonnepanelen</h2>
 <p>Sinds 1 januari 2023 betaal je 0% btw op zonnepanelen op of bij je woning. De Belastingdienst past dat toe op de levering én de installatie, en ook voor wat direct nodig is om de panelen te laten werken: kabels, montagemateriaal, omvormers, optimizers en het aanpassen van de meterkast.</p>
 <p>Voor een paar dingen betaal je wel 21% btw. Bijvoorbeeld voor het verstevigen van je dak, een nieuwe groepenkast, een vogelwering en een nieuwe omvormer als de oude kapot is. Zie je die op je offerte, dan hoort daar 21% btw bij.</p>
