@@ -23,8 +23,8 @@ export default {
 <p>Deze leveranciers bieden een dynamisch stroomcontract, alfabetisch op naam. Vergelijk de opslag per kWh, de vaste kosten per maand en de terugleverkosten op hun tarievenblad:</p>
 ${energieKaarten('blog_zon_contract')}${NOOT_HTML}
 <p>Weet je nog niet of zonnepanelen, isolatie of een warmtepomp bij jouw huis de eerste stap is? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
-<h2>Wat verandert er op 1 januari 2027?</h2>
-<p>Tot en met 2026 mag je alle stroom die je teruglevert aftrekken van de stroom die je afneemt. Daarna kan dat niet meer. Voor elke kWh die je teruglevert, krijg je alleen nog de terugleververgoeding van je leverancier. Voor elke kWh die je van het net haalt, betaal je de volle prijs met energiebelasting en btw.</p>
+<h2>Wat is er op 1 januari 2027 veranderd?</h2>
+<p>Tot en met 2026 mocht je alle stroom die je terugleverde aftrekken van de stroom die je afnam. Dat kan nu niet meer. Voor elke kWh die je teruglevert, krijg je alleen nog de terugleververgoeding van je leverancier. Voor elke kWh die je van het net haalt, betaal je de volle prijs met energiebelasting en btw.</p>
 <p>Een voorbeeld met 10 panelen die volgens Milieu Centraal zo'n 3.800 kWh per jaar opwekken:</p>
 <div class="tbl"><table><thead><tr><th>Situatie</th><th>Zelf gebruikt</th><th>Teruggeleverd</th></tr></thead><tbody>
 <tr><td>Weinig thuis overdag</td><td>30% (1.140 kWh)</td><td>70% (2.660 kWh)</td></tr>
