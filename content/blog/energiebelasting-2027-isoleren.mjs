@@ -2,16 +2,16 @@ export default {
   slug: 'energiebelasting-2027-isoleren',
   title: 'Energiebelasting 2027: gas duurder, stroom goedkoper',
   h1: 'Energiebelasting 2027: wat het betekent voor isoleren en je warmtepomp',
-  description: 'De energiebelasting op gas gaat in 2027 omhoog en die op stroom omlaag. Wat dat betekent voor isoleren en een (hybride) warmtepomp.',
+  description: 'De energiebelasting op gas is in 2027 omhooggegaan en die op stroom omlaag. Wat dat betekent voor isoleren en een (hybride) warmtepomp.',
   date: '2026-10-22',
   updated: '2026-12-30',
   checked: '2026-12-30',
   image: 'hybride-warmtepomp-kosten',
   alt: 'Buitenunit van een warmtepomp naast een woning met cv-ketel binnen',
-  body: `<p>Twijfel je of je dit jaar nog gaat isoleren, of een hybride warmtepomp neemt? Dan wil je weten wat je energierekening de komende jaren doet. Vanaf 1 januari 2027 gelden er nieuwe tarieven voor de energiebelasting: gas wordt iets duurder, stroom iets goedkoper. Hier lees je wat er verandert en wat het betekent voor jouw plannen.</p>
-<p><strong>Kort gezegd:</strong> de energiebelasting op gas stijgt in 2027 naar 61,63 cent per m³. Die op stroom daalt naar 8,80 cent per kWh. De vaste vermindering energiebelasting wordt € 519,58 per jaar. Alle bedragen zijn zonder btw. De Eerste Kamer nam het Belastingplan 2027 op 15 december 2026 aan.</p>
+  body: `<p>Twijfel je of je gaat isoleren of een hybride warmtepomp neemt? Dan wil je weten wat je energierekening de komende jaren doet. Sinds 1 januari 2027 gelden er nieuwe tarieven voor de energiebelasting: gas is iets duurder, stroom iets goedkoper. Hier lees je wat er is veranderd en wat het betekent voor jouw plannen.</p>
+<p><strong>Kort gezegd:</strong> de energiebelasting op gas is in 2027 61,63 cent per m³. Die op stroom is 8,80 cent per kWh. De vaste vermindering energiebelasting is € 519,58 per jaar. Alle bedragen zijn zonder btw. De Eerste Kamer nam het Belastingplan 2027 op 15 december 2026 aan.</p>
 <p>Wil je weten welke stap voor jouw huis het meeste oplevert? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
-<h2>Wat verandert er in 2027?</h2>
+<h2>Wat is er in 2027 veranderd?</h2>
 <p>De tarieven voor gas en stroom in 2027 staan in de Staatscourant van 22 december 2026. De vermindering energiebelasting komt uit de gecorrigeerde fiscale sleuteltabel van het ministerie van Financiën.</p>
 <p>De tarieven van 2026 zie je ernaast. Het gaat om de tarieven voor een gewoon huishouden: gas tot 170.000 m³ en stroom tot 10.000 kWh per jaar.</p>
 <div class="tbl"><table><thead><tr><th>Energiebelasting (zonder btw)</th><th>2026</th><th>2027</th><th>Verschil</th></tr></thead><tbody>
@@ -22,7 +22,7 @@ export default {
 <p>De verschillen in de laatste kolom zijn onze eigen rekensom: het tarief voor 2027 min dat van 2026. De officiële tarieven hebben vijf decimalen: voor gas € 0,60066 per m³ in 2026 en € 0,61628 in 2027, voor stroom € 0,09161 per kWh in 2026 en € 0,08802 in 2027. Wij hebben ze hier afgerond.</p>
 <p>Een deel van het energieverbruik ziet de overheid als basisbehoefte. Daarom gaat er per elektriciteitsaansluiting van een woning of ander gebouw met een verblijfsfunctie een vast bedrag per jaar af van de energiebelasting: de vermindering energiebelasting. Die blijft in 2027 vrijwel gelijk. Omdat het een vast bedrag is, verandert hij niet als je minder gas of stroom gebruikt.</p>
 <h2>Is het al zeker?</h2>
-<p>Ja. De Eerste Kamer nam het pakket Belastingplan 2027 op 15 december 2026 aan. De tarieven voor gas en stroom staan sinds 22 december 2026 in de Staatscourant en gelden vanaf 1 januari 2027.</p>
+<p>Ja. De Eerste Kamer nam het pakket Belastingplan 2027 op 15 december 2026 aan. De tarieven voor gas en stroom staan sinds 22 december 2026 in de Staatscourant en gelden sinds 1 januari 2027.</p>
 <h2>Wat betekent het voor isoleren?</h2>
 <p>Isoleer je je spouwmuur, dak of vloer, dan stook je minder gas. Elke m³ gas die je niet gebruikt, scheelt je ook de energiebelasting op die m³. In 2027 is dat 61,63 cent per m³, zonder btw. Dat is iets meer dan in 2026.</p>
 <p>Een rekenvoorbeeld, alleen om te laten zien hoe het werkt. Stel dat je na het isoleren 100 m³ gas per jaar minder gebruikt:</p>
@@ -36,7 +36,7 @@ export default {
 <ul><li>Elke m³ gas die je minder stookt, scheelt 61,63 cent energiebelasting, 1,56 cent meer dan in 2026.</li>
 <li>Elke kWh stroom die de warmtepomp extra gebruikt, kost 8,80 cent energiebelasting, 0,36 cent minder dan in 2026.</li></ul>
 <p>Hoeveel dat in euro's scheelt, hangt af van hoeveel gas je warmtepomp vervangt en hoeveel stroom hij daarvoor gebruikt. Dat verschilt per huis, dus daar noemen we geen bedrag voor. Wel geldt: hoe meer gas je vervangt door stroom, hoe meer je hebt aan deze verschuiving.</p>
-<p>Wat een hybride warmtepomp kost, hoeveel subsidie je krijgt en hoe snel je hem terugverdient, lees je in <a href="https://warmtepompenmatch.nl/hybride-warmtepomp-kosten/">hybride warmtepomp kosten</a> (WarmtepompenMatch). Let ook op de ISDE: het kabinet wil de subsidie voor warmtepompen in 2027 aanpassen. Wat er verandert, staat in <a href="/isde-2027/">ISDE 2027</a>.</p>
+<p>Wat een hybride warmtepomp kost, hoeveel subsidie je krijgt en hoe snel je hem terugverdient, lees je in <a href="https://warmtepompenmatch.nl/hybride-warmtepomp-kosten/">hybride warmtepomp kosten</a> (WarmtepompenMatch). Let ook op de ISDE: de subsidie voor warmtepompen is per 1 januari 2027 aangepast. Wat er is veranderd, staat in <a href="/isde-2027/">ISDE 2027</a>.</p>
 <h2>Hoe rekenen onze rekentools?</h2>
 <p>Onze <a href="/besparing-berekenen/">besparingscalculator</a> en <a href="/terugverdientijd-berekenen/">terugverdientijd-calculator</a> gebruiken de besparingen van Milieu Centraal. Milieu Centraal rekent daarin met een gasprijs van € 1,37 per m³: de verwachting voor 2026 tot 2040. Dat is de hele gasprijs, dus niet alleen de energiebelasting. De nieuwe tarieven voor 2027 veranderen die uitkomsten daarom niet.</p>
 <h2>Wat kun je nu doen?</h2>

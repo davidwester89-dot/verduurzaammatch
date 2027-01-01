@@ -29,7 +29,7 @@ export const TAAL_LIFT = {
   '/vloerisolatie-kosten/': '2027-01-01',
   '/zonnepanelen-na-2027/': '2027-01-01',
   // 30-12: Belastingplan 2027 aangenomen, tarieven in de Staatscourant.
-  '/blog/energiebelasting-2027-isoleren/': '2026-12-30',
+  '/blog/energiebelasting-2027-isoleren/': '2027-01-01',
   '/besparing-berekenen/': '2026-12-30',
   '/blog/subsidie-isolatie-provincie-utrecht/': '2026-12-30', // taalronde 30-12
   // ISDE-budget 2026 op (RVO, 21-12): melding met bron op de ISDE-pagina's.
