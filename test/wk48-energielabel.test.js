@@ -1,4 +1,4 @@
-import { JAAR27_TEST, JAAR27_DAG } from './nuchter-datums-helper.mjs';
+import { TAAL0201_TEST, JAAR27_TEST, JAAR27_DAG } from './nuchter-datums-helper.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -22,13 +22,13 @@ test('wk48 energielabel: title, meta, byline met auteursnaam (Person)', () => {
 test('wk48 energielabel: L7 26-11 op de nieuwe post; bronpost en /blog/ later op 30-11', () => {
   const sm = readSitemap('dist');
   const f = dateFields(html(P));
-  const dagP = JAAR27_TEST.has(P) ? JAAR27_DAG : AUTEUR_TEST.has(P) ? '2026-12-06' /* auteursnamen 6-12 */ : '2026-11-26';
+  const dagP = TAAL0201_TEST.has(P) ? '2027-01-02' : JAAR27_TEST.has(P) ? JAAR27_DAG : AUTEUR_TEST.has(P) ? '2026-12-06' /* auteursnamen 6-12 */ : '2026-11-26';
   assert.equal(f.visible, dagP, P + ': zichtbaar');
   assert.equal(sm.get(P), dagP, P + ': sitemap');
   for (const d of [...f.ld, ...f.og]) assert.equal(d, dagP, P + ': dateModified');
   // Stijlronde 30-11 herschrijft de bronpost en de kaarttekst op /blog/; die eigen wijziging draagt de pushdatum.
   for (const pad of ['/blog/huis-verduurzamen-waar-beginnen/', '/blog/']) {
-    const want = JAAR27_TEST.has(pad) ? JAAR27_DAG : TAAL31_TEST.has(pad) ? '2026-12-31' : TAAL30_TEST.has(pad) ? '2026-12-30' /* taalronde 30-12 */ : ZOEK26_TEST.has(pad) ? '2026-12-26' /* zoekronde 26-12 */ : BLOG25_TEST.has(pad) ? '2026-12-29' /* blogronde 25-12 */ : TAAL24_TEST.has(pad) ? '2026-12-24' /* taalronde 24-12 */ : ZOEK21_TEST.has(pad) ? '2026-12-21' /* zoekronde 21-12 */ : PB11_TEST.has(pad) ? '2026-12-11' /* partnerblog Huisassist 11-12 */ : PB10_TEST.has(pad) ? '2026-12-10' /* partnerblog P1 10-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/blog/' ? '2026-12-18' /* nieuwste post 18-12 */ : AEO6_PADEN.has(pad) ? AEO6_DAG : '2026-11-30';
+    const want = TAAL0201_TEST.has(pad) ? '2027-01-02' : JAAR27_TEST.has(pad) ? JAAR27_DAG : TAAL31_TEST.has(pad) ? '2026-12-31' : TAAL30_TEST.has(pad) ? '2026-12-30' /* taalronde 30-12 */ : ZOEK26_TEST.has(pad) ? '2026-12-26' /* zoekronde 26-12 */ : BLOG25_TEST.has(pad) ? '2026-12-29' /* blogronde 25-12 */ : TAAL24_TEST.has(pad) ? '2026-12-24' /* taalronde 24-12 */ : ZOEK21_TEST.has(pad) ? '2026-12-21' /* zoekronde 21-12 */ : PB11_TEST.has(pad) ? '2026-12-11' /* partnerblog Huisassist 11-12 */ : PB10_TEST.has(pad) ? '2026-12-10' /* partnerblog P1 10-12 */ : OFFERTEKNOP_TEST.has(pad) ? '2026-12-08' /* offerteknop 8-12 */ : pad === '/blog/' ? '2026-12-18' /* nieuwste post 18-12 */ : AEO6_PADEN.has(pad) ? AEO6_DAG : '2026-11-30';
     const g = dateFields(html(pad));
     assert.equal(g.visible, want, pad + ': zichtbaar');
     assert.equal(sm.get(pad), want, pad + ': sitemap');

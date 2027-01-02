@@ -26,7 +26,7 @@ export default {
 <tr><td><a href="/vloerisolatie-kosten/">Vloerisolatie</a></td><td>€ 2.150 (subsidie € 260)</td><td>€ 4.200 (subsidie € 500)</td></tr>
 </tbody></table></div>
 <p><strong>Glas:</strong> <a href="/glasisolatie-kosten/">hr++-glas</a> voor alle ramen van een gemiddelde hoekwoning (22 m²) kost ongeveer € 4.700, met € 550 subsidie.</p>
-<p><strong>Hybride warmtepomp:</strong> voor een matig geïsoleerde hoekwoning ongeveer € 6.200, met € 2.125 ISDE.</p>
+<p><strong>Hybride warmtepomp:</strong> voor een matig geïsoleerde hoekwoning ongeveer € 6.200, met € 1.755 ISDE in 2027 (4 kW, A+++).</p>
 <p><strong>Zonnepanelen:</strong> 8 panelen kosten ongeveer € 3.200. Daarvoor is geen ISDE.</p>
 <p>Alle woningtypes en de optelsom voor volledig isoleren staan in <a href="/blog/huis-isoleren-kosten/">huis isoleren kosten</a>. Wat een maatregel jou per jaar scheelt, reken je uit met <a href="/besparing-berekenen/">besparing berekenen</a>.</p>
 <h2>Van D naar B of van C naar A</h2>

@@ -40,7 +40,7 @@ export default {
 <p>Reken ook op bijkomende kosten. Moeten er grotere radiatoren komen, dan rekent Milieu Centraal met zo'n € 3.500 extra. De binnenunit met voorraadvat is ongeveer zo groot als een hoge koelkast. En soms moet je stroomaansluiting zwaarder, naar 3x25 ampère.</p>
 <h2>Subsidie: ISDE voor isolatie en warmtepomp</h2>
 <p>De volgorde maakt ook uit voor je subsidie. RVO verdubbelt het ISDE-bedrag voor isolatie als je die combineert met een warmtepomp, een zonneboiler of een aansluiting op een warmtenet. Of met een tweede isolatiemaatregel. Voorwaarde: je voert de volgende maatregel uit binnen 24 maanden na de vorige.</p>
-<ul><li>Milieu Centraal rekent met subsidie op ongeveer een derde van de aankoopprijs terug bij een hybride warmtepomp, en ongeveer een kwart bij een volledig elektrische.</li>
+<ul><li>Voor een hybride warmtepomp van 4 kW met A+++-label krijg je in 2027 € 1.755 ISDE, ruim een kwart van de gemiddelde prijs van € 6.200. Bij een volledig elektrische van 8 kW is het € 2.235, bijna een vijfde van € 12.000.</li>
 <li>Ventilatie levert sinds 2026 ook ISDE op, maar alleen samen met isolatie. Isolatie plus alleen ventilatie verdubbelt het isolatiebedrag niet.</li>
 <li>Je vraagt de subsidie aan binnen 24 maanden na de installatie.</li></ul>
 <p>Alle bedragen en voorwaarden staan bij <a href="/isde-2027/">ISDE-subsidie 2027</a>.</p>
