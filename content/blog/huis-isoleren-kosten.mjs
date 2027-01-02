@@ -45,7 +45,7 @@ export default {
 <li><strong>1920 tot 1975</strong>, dus ook een jaren 30-woning: grote kans op een spouwmuur, maar bij de bouw zonder isolatie. Woningen tot 1975 hebben bij de bouw niet of nauwelijks isolatie gekregen.</li>
 <li><strong>1975 tot 1992:</strong> matige isolatie. Vraag een isolatiebedrijf of bijvullen kan.</li>
 <li><strong>1992 tot 2000:</strong> redelijke isolatie.</li>
-<li><strong>Vanaf 2000:</strong> redelijk tot goede isolatie.</li></ul>
+<li><strong>Vanaf 2000:</strong> redelijke tot goede isolatie.</li></ul>
 <p>Vorige bewoners kunnen al nageïsoleerd hebben. Vraag het na, kijk in bouwtekeningen of laat de spouw met een camera inspecteren. Voor vloerisolatie heb je een kruipruimte nodig van minstens 35 cm hoog onder de balken, met een luik waar je door kunt.</p>
 <p>Isoleer je flink, vergeet dan ventileren niet. Een dichter huis heeft verse lucht nodig, anders krijg je vocht, schimmel en houtrot.</p>
 <h2>Subsidie: ISDE en Warmtefonds</h2>
