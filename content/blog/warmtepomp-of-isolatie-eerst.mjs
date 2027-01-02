@@ -9,7 +9,7 @@ export default {
   image: 'hybride-warmtepomp-kosten',
   alt: 'Buitenunit van een warmtepomp naast een woning met cv-ketel binnen',
   body: `<p>Je wilt van het gas af, maar wat doe je eerst: isoleren of een warmtepomp? Het antwoord hangt af van welke warmtepomp je wilt en hoe goed je huis nu al geïsoleerd is.</p>
-<p><strong>Kort gezegd:</strong> voor een volledig elektrische warmtepomp moet je huis eerst redelijk tot goed geïsoleerd zijn. Milieu Centraal noemt een hybride warmtepomp ook geschikt voor een matig geïsoleerd huis. Dan isoleer je daarna stap voor stap verder.</p>
+<p><strong>Kort gezegd:</strong> voor een volledig elektrische warmtepomp moet je huis eerst redelijk tot goed geïsoleerd zijn. Volgens Milieu Centraal is een hybride warmtepomp ook geschikt voor een matig geïsoleerd huis. Dan isoleer je daarna stap voor stap verder.</p>
 <p>Wil je weten wat bij jouw huis eerst komt? Doe de <a href="/verduurzaam-match/">VerduurzaamMatch</a>.</p>
 <h2>Waarom isoleren meestal eerst komt</h2>
 <p>Een volledig elektrische warmtepomp verwarmt met water van maximaal 55 graden. Een cv-ketel levert water tot wel 80 graden. Milieu Centraal waarschuwt dat die lage temperatuur niet genoeg is om het binnen warm te krijgen als je huis te veel warmte lekt.</p>
