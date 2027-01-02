@@ -3,11 +3,11 @@ export const TAAL_LIFT = {
   // Jaarwissel 1-1-2027: ISDE-bedragen 2027, salderen gestopt, 2027 in titels en links.
   '/blog/energiebespaarlening-warmtefonds/': '2027-01-01',
   '/blog/energiecontract-zonnepanelen-2027/': '2027-01-01',
-  '/blog/energielabel-verbeteren-kosten/': '2027-01-01',
+  '/blog/energielabel-verbeteren-kosten/': '2027-01-02',
   '/blog/gevelisolatie-kosten/': '2027-01-01',
   '/blog/homewizard-p1-meter/': '2027-01-01',
   '/blog/huis-isoleren-kosten/': '2027-01-02',
-  '/blog/huis-verduurzamen-waar-beginnen/': '2027-01-01',
+  '/blog/huis-verduurzamen-waar-beginnen/': '2027-01-02',
   '/blog/': '2027-01-01',
   '/blog/isde-isolatie-aanvragen/': '2027-01-01',
   '/blog/isolatie-offertes-vergelijken/': '2027-01-01',
